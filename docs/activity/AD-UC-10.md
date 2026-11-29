@@ -2,18 +2,18 @@
 
 | Field | Value |
 |---|---|
-| AD ID | `AD-UC-10` |
-| Use case | `UC-10 Receive and verify collected UCO at warehouse` |
-| Feature | `F-04 Warehouse & Traceability` |
+| AD ID | AD-UC-10 |
+| Use case | UC-10 Receive and verify collected UCO at warehouse |
+| Feature | F-04 Warehouse & Traceability |
 | Primary actor | Warehouse Staff |
 | Lanes | Warehouse Staff · ReFeed system |
-| Inputs (L3-L5) | Context Diagram v1.0 · Use Case Diagram v1.0 · Sequence: `SD-UC-10` · Architecture/ADR used · W1 rows (FR-04-01 to FR-04-05) |
+| Inputs (L3-L5) | Context Diagram v2 (Warehouse Staff) · Use Case Diagram v2 · Sequence: SD-UC-10 · Architecture v2 · W1 rows FR-04-01 to FR-04-05 |
 | Trigger | Collected Used Cooking Oil (UCO) batch arrives at the warehouse for receiving and verification |
-| Preconditions | The UCO collection transaction has been recorded and signed in the system |
-| Success end state | The received quantity is recorded, verified against collection records, and status is updated to Received while keeping signed transaction amount unchanged |
-| Failure end state(s) | N/A (Discrepancies log an internal alert for reconciliation without halting receiving) |
-| FRs covered | `FR-04-01`, `FR-04-02`, `FR-04-03`, `FR-04-04`, `FR-04-05` |
-| Business rules applied | `BR-04-01` |
+| Preconditions | The UCO collection transaction has been recorded and signed in the system. |
+| Success end state | The received quantity is recorded, verified against collection records, and status is updated to `Received` while keeping the signed transaction amount unchanged. |
+| Failure end state | N/A (Discrepancies log an internal alert for reconciliation without halting receiving). |
+| FRs covered | FR-04-01 Record received quantity · FR-04-02 Compare received quantity with collection record · FR-04-03 Log discrepancy alert for internal reconciliation · FR-04-04 Keep signed transaction amount unchanged · FR-04-05 Update collection status to Received |
+| Business rules applied | BR-04-01 (Warehouse receiving quantity tolerance & discrepancy reconciliation) |
 | Version / status | v0.1 · Reviewed |
 | Author | Vu Quynh Tho - 2411560045 | Group D |
 
