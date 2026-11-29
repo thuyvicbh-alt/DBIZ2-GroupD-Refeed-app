@@ -17,7 +17,7 @@
 
 **Shown when:** the warehouse staff logs in successfully, or returns to home after completing UCO receiving (S-F04-01) or batch management (S-F04-02).
 
-**The user leaves this screen when:** they tap the notifications icon, tap "Kiểm tra" on a weight discrepancy alert, tap "Quét mã thu gom" to receive UCO (S-F04-01), or tap "Quản lý lô hàng" to view/update batches (S-F04-02).
+**The user leaves this screen when:** they tap "Kiểm tra" on a weight discrepancy alert, tap "Quét mã thu gom" to receive UCO (S-F04-01), or tap "Quản lý lô hàng" to view/update batches (S-F04-02).
 
 ## 2. Mockup
 
@@ -74,8 +74,8 @@ All colours, fonts and corners come from the design tokens in
 
 | # | Element | User action | System response | Goes to screen |
 |---|---|---|---|---|
-| 1 | Notifications (Bell icon) | tap | Opens the notifications list for warehouse staff | S-F00-04 (Notifications) |
-| 2 | Kiểm tra (Discrepancy banner) | tap | Opens the discrepancy inspection/resolution detail for `COL-00891` | S-F04-01 (or Discrepancy detail) |
+| 1 | Notifications (Bell icon) | tap | Opens the notifications popover/drawer for warehouse staff | stays (notifications overlay) |
+| 2 | Kiểm tra (Discrepancy banner) | tap | Opens the discrepancy inspection/resolution detail for `COL-00891` | S-F04-01 (Receive UCO) |
 | 3 | Quét mã thu gom | tap | Opens the QR scanner / UCO receiving flow | S-F04-01 (Receive UCO) |
 | 4 | Quản lý lô hàng | tap | Opens the batch management and reconciliation screen | S-F04-02 (Batch management) |
 | 5 | Thử lại (Error banner) | tap | Re-fetches warehouse dashboard metrics and alerts | stays (loading, then default/empty or error state) |
@@ -85,19 +85,19 @@ All colours, fonts and corners come from the design tokens in
 
 | Rule ID | Rule | Source |
 |---|---|---|
-| SR-001 | Warehouse staff only view inbound routes, discrepancies, and batches belonging to their assigned `warehouse.id`. | FR-06-03 |
-| SR-002 | Even when inbound routes today = 0 (Empty state), the current active batch (`LÔ HIỆN TẠI`) and both task buttons ("Quét mã thu gom", "Quản lý lô hàng") remain active so staff can process unscheduled walk-ins or manage existing batches. | FR-04-01, FR-04-02 |
+| SR-001 | Warehouse staff only view inbound routes, discrepancies, and batches belonging to their assigned `warehouse.id`. | FR-06-04 |
+| SR-002 | Even when inbound routes today = 0 (Empty state), the current active batch (`LÔ HIỆN TẠI`) and both task buttons ("Quét mã thu gom", "Quản lý lô hàng") remain active so staff can process unscheduled walk-ins or manage existing batches. | FR-04-01, FR-04-08, FR-04-09 |
 | SR-003 | If fetching fresh data fails, the app falls back to the last locally cached data and displays the exact sync timestamp (`HH:mm`) in the error banner. | Offline resilience convention |
-| SR-004 | Weight discrepancy alerts remain pinned above "TÁC VỤ KHO" until acknowledged or resolved. | FR-04-01 |
+| SR-004 | Weight discrepancy alerts remain pinned above "TÁC VỤ KHO" until acknowledged or resolved. | FR-04-01, FR-04-03 |
 | SR-005 | All status banners (warning, error, success) use an icon + bold title + descriptive text, never colour alone. | ui-conventions §5 |
 
 ## 7. Linked requirements
 
 | FR ID | What this screen does for it |
 |---|---|
-| FR-04-01 | Displays inbound route summary, surfaces weight discrepancy warnings, and provides primary entry to UCO receiving ("Quét mã thu gom") |
-| FR-04-02 | Displays the current active batch summary (`B001`, total weight, collection count) and provides entry to batch management ("Quản lý lô hàng") |
-| FR-06-03 | Scopes all displayed metrics, alerts, and batches to the signed-in warehouse staff's assigned warehouse |
+| FR-04-01, FR-04-03 | Displays inbound route summary, surfaces weight discrepancy warnings, and provides primary entry to UCO receiving ("Quét mã thu gom") |
+| FR-04-08, FR-04-09 | Displays the current active batch summary (`B001`, total weight, collection count) and provides entry to batch management ("Quản lý lô hàng") |
+| FR-06-04 | Scopes all displayed metrics, alerts, and batches to the signed-in warehouse staff's assigned warehouse |
 
 ## 8. Responsive and accessibility notes
 
@@ -114,14 +114,12 @@ All colours, fonts and corners come from the design tokens in
 | 2 | [NEEDS CLARIFICATION: When there are multiple unresolved weight discrepancies, does the banner stack multiple cards, show a carousel, or summarize "Có N chênh lệch khối lượng"?] | No | Open. Default: shows the most recent unresolved discrepancy with a link to inspect. |
 | 3 | [NEEDS CLARIFICATION: How long does the green success banner ("Đã nhập kho COL-00891") stay visible on S-F00-03 before auto-dismissing or reverting to default?] | No | Open. Default: remains until the next screen refresh or navigation action. |
 
----
-
 ## Completion checklist
 
 - [x] The mockup is a separate cropped image file, named with the Screen ID, at the frame width.
 - [x] The numbered image exists, and its numbers match the # column of the element inventory.
 - [x] Every visible element in the mockup appears in the element inventory.
-- [ ] Every colour in the mockup is a design token from ui-conventions.md.
+- [x] Every colour in the mockup is a design token from ui-conventions.md.
 - [x] Every input element has a validation rule or an explicit "none".
 - [x] All five states are filled in.
 - [x] Every navigation target is a Screen ID that exists in the Screen List.
