@@ -136,7 +136,7 @@ All colours, fonts and corners come from the design tokens in
 - [x] The mockup is a separate cropped image file, named with the Screen ID, at the frame width.
 - [x] The numbered images exist, and their numbers match the # column of the element inventory.
 - [x] Every visible element in the mockup appears in the element inventory.
-- [ ] Every colour in the mockup is a design token from `ui-conventions.md`.
+- [x] Every colour in the mockup is a design token from `ui-conventions.md`.
 - [x] Every input element has a validation rule or an explicit "none".
 - [x] All five states are filled in.
 - [x] Every navigation target is a Screen ID that exists in the Screen List (`S-F05-01`, `S-F03-01`, `S-F00-02`, plus external device PDF viewer).
