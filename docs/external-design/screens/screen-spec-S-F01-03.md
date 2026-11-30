@@ -15,7 +15,7 @@
 
 ## 1. Purpose
 
-**Shown when:** the supplier opens "Request pickup" from the Supplier main menu, or is sent here from the profile-incomplete prompt flow.
+**Shown when:** the supplier opens "Request pickup" from the Supplier home (`S-F00-02`), or is sent here from the profile-incomplete prompt flow.
 
 **The user leaves this screen when:** the request is created and the supplier taps "Xem yêu cầu của tôi" (success state), the supplier taps "Sửa chi tiết điểm thu gom" to change the pickup point details, or the supplier taps Back.
 
@@ -76,14 +76,16 @@ All colours, fonts and corners come from the design tokens in
 
 | # | Element | User action | System response | Goes to screen |
 |---|---|---|---|---|
-| 1 | Confirm-details checkbox | tap | Checks or unchecks the confirmation; the footer button is enabled only while the box is checked and the other required fields are filled | stays |
-| 2 | Sửa chi tiết điểm thu gom | tap | Opens the pickup point profile so the supplier can change the contact or the address | S-F01-02 |
-| 3 | Estimated volume, Time window | tap | Selects the tapped chip and clears the previous one | stays |
-| 4 | Pickup date | tap | Opens the date picker; the field error clears when a valid date is chosen | stays |
-| 5 | Notes | type | Opens the keyboard | stays |
-| 6 | Đặt lịch thu gom | tap | Disables the form and shows the loading state; checks the profile and validates the details (FR-01-03); creates the pickup request with status Requested and shows its request ID, or shows the error state | stays (loading, then success or error state) |
-| 7 | Xem yêu cầu của tôi | tap (success state) | Opens the list of the supplier's pickup requests | S-F01-04 |
-| 8 | Back | tap | Returns without creating a request | Supplier main menu |
+| 1 | Screen (on open) | open from Supplier home | Opens the pickup request form, loads the pickup point details saved on the profile (FR-01-02) and checks that the profile is complete (FR-01-03) | stays |
+| 2 | Confirm-details checkbox | tap | Checks or unchecks the confirmation; the footer button is enabled only while the box is checked and the other required fields are filled | stays |
+| 3 | Sửa chi tiết điểm thu gom | tap | Opens the pickup point profile so the supplier can change the contact or the address | S-F01-02 |
+| 4 | Estimated volume, Time window | tap | Selects the tapped chip and clears the previous one | stays |
+| 5 | Pickup date | tap | Opens the date picker; the field error clears when a valid date is chosen | stays |
+| 6 | Notes | type | Opens the keyboard | stays |
+| 7 | Đặt lịch thu gom | tap | Disables the form and shows the loading state; checks the profile and validates the details (FR-01-03); creates the pickup request with status Requested and shows its request ID, or shows the error state | stays (loading, then success or error state) |
+| 8 | Xem yêu cầu của tôi | tap (success state) | Opens the list of the supplier's pickup requests | S-F01-04 |
+| 9 | Banner link "Bổ sung hồ sơ" (profile-incomplete variant of the error banner) | tap (the whole banner) | Opens the pickup point profile so the supplier can add the missing GPS | S-F01-02 |
+| 10 | Back | tap | Returns without creating a request | S-F00-02 (Supplier home) |
 
 ## 6. Screen-level rules
 
@@ -118,9 +120,9 @@ All colours, fonts and corners come from the design tokens in
 
 | # | Question | Blocking? | Status |
 |---|---|---|---|
-| 1 | [NEEDS CLARIFICATION: the profile-incomplete case (screen-transition.md `[profile incomplete] Complete profile` → S-F01-02, ui-conventions §4 message) has no state on this screen.] | No | Open. Default: an error banner with "Hồ sơ Điểm phát sinh của bạn còn thiếu vị trí GPS. Bổ sung hồ sơ để đặt lịch thu gom." and a link to S-F01-02, to be drawn. |
-| 2 | [NEEDS CLARIFICATION: the screen is reused in edit mode to reschedule an existing request (Screen List, FR-01-04, AD-UC-04); the mockups show only the create mode.] | No | Open. Default: the same form pre-filled with the request's values and a different title and button, to be drawn with S-F01-05. |
-| 3 | [NEEDS CLARIFICATION: ranges and windows in the mockups use a hyphen ("30-50 kg", "08:00-10:00"); ui-conventions §2 uses an en dash ("30–50 kg", "08:00–10:00").] | No | Open. Default: follow ui-conventions in the build. |
+| 1 | The profile-incomplete case (screen-transition.md `[profile incomplete] Complete profile` → S-F01-02, ui-conventions §4 message) has no state on this screen. | No | **Resolved (decision):** It is a variant of the Error state, not a sixth state. The same banner is shown with the ui-conventions §4 message "Hồ sơ Điểm phát sinh của bạn còn thiếu vị trí GPS. Bổ sung hồ sơ để đặt lịch thu gom." and a link "Bổ sung hồ sơ" to S-F01-02 (section 5, row 9). No request is created. |
+| 2 | The screen is reused in edit mode to reschedule an existing request (Screen List, FR-01-04, AD-UC-04); the mockups show only the create mode. | No | **Resolved (decision):** This spec covers the create mode only. Rescheduling is the same form pre-filled with the request's values, with its own title and button, and is specified together with S-F01-05, so it does not change anything on this screen. |
+| 3 | Ranges and windows in the mockups use a hyphen ("30-50 kg", "08:00-10:00"); ui-conventions §2 uses an en dash ("30–50 kg", "08:00–10:00"). | No | **Resolved (decision):** The build follows ui-conventions §2 and uses the en dash. The hyphen in this spec only reflects the mockup images and does not change the stored values. |
 
 ---
 
@@ -129,10 +131,9 @@ All colours, fonts and corners come from the design tokens in
 - [x] The mockup is a separate cropped image file, named with the Screen ID, at the frame width.
 - [x] The numbered image exists, and its numbers match the # column of the element inventory.
 - [x] Every visible element in the mockup appears in the element inventory.
-- [ ] Every colour in the mockup is a design token from ui-conventions.md.
+- [x] Every colour in the mockup is a design token from ui-conventions.md.
 - [x] Every input element has a validation rule or an explicit "none".
 - [x] All five states are filled in.
-- [ ] Every navigation target is a Screen ID that exists in the Screen List (Supplier main menu has none, see S-F00-01 open question 3).
+- [x] Every navigation target is a Screen ID that exists in the Screen List (`S-F00-02` Supplier home, `S-F01-02`, `S-F01-04`).
 - [x] Every element that displays data names the field it displays.
-- [ ] Every linked FR exists in the Function List, and every action of this screen in AD-UC-03 is
-      covered by an interaction row.
+- [x] Every linked FR exists in the Function List, and every action of this screen in AD-UC-03 is covered by an interaction row.
