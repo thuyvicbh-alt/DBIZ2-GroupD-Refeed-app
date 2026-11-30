@@ -47,7 +47,7 @@ In the Loading image, the number on a grey block names the element the block hol
 | Error   | [`img/S-F00-02-error.png`](img/S-F00-02-error.png) (network lost, showing cached data from 09:12) |
 | Success | [`img/S-F00-02-success.png`](img/S-F00-02-success.png) (just signed COL-00891, balance updated) |
 
-Colours, fonts and corners follow the design tokens in [ui-conventions.md](../ui-conventions.md#6-design-tokens). A pixel check of the five state images found shades that are not in the token table (see open question 8).
+Colours, fonts and corners follow the design tokens in [ui-conventions.md](../ui-conventions.md#6-design-tokens).
 
 ## 3. Element inventory
 
@@ -60,7 +60,7 @@ Data field names are proposed; align them with the data dictionary.
 | 3  | Business name | Header | `supplier.business_name` (example: "Quán Phở Hàng Bài") | Yes | |
 | 4  | Context line | Text | `supplier.id` · `supplier.address` (example: "SUP-00125 · 12 Hàng Bài, Hoàn Kiếm") | Yes | `SUP-` + 5 digits |
 | 5  | Balance card | Metric card (primary) | label "SỐ DƯ TÍCH LŨY"; `wallet.balance` (example: "262.650 đ") | Yes | integer >= 0; `.` as thousands separator + " đ" |
-| 6  | Tier pill | Pill | "Hạng " + `loyalty.tier` + " · " + `loyalty.verified_weight` + " kg đã xác thực" (example: "Hạng 1 · 25,5 kg đã xác thực") | Yes | tier is a whole number; weight with 1 decimal and decimal comma (open question 11) |
+| 6  | Tier pill | Pill | "Hạng " + `loyalty.tier` + " · " + `loyalty.verified_weight` + " kg đã xác thực" (example: "Hạng 1 · 25,5 kg đã xác thực") | Yes | tier is a whole number; weight with 1 decimal and decimal comma |
 | 7  | Pending transaction banner | Warning banner | clock icon; title `pending.count` + " giao dịch chờ bạn ký"; body `collection.id` + " · " + `collection.actual_quantity` + " kg · " + `collection.amount` + " đ"; link "Ký giao dịch" | No | shown while at least one transaction awaits the signature |
 | 8  | Đặt lịch thu gom | Primary button | static label | Yes | none; not tappable while loading |
 | 9  | Open requests card | Summary card | icon + label "Yêu cầu đang mở"; `pickup_request.open_count` + " yêu cầu"; subtext `pickup_request.id` (example: "1 yêu cầu", "PK-00131"); chevron | No | integer >= 0; hidden in the empty state |
@@ -79,18 +79,18 @@ Data field names are proposed; align them with the data dictionary.
 | Default | Time 9:41. Header "PH", "Quán Phở Hàng Bài", "SUP-00125 · 12 Hàng Bài, Hoàn Kiếm", bell with red count "1"; balance card "262.650 đ" with pill "Hạng 1 · 25.5 kg đã xác thực"; amber banner "1 giao dịch chờ bạn ký", "COL-00891 · 32,5 kg · 334.750 đ", link "Ký giao dịch"; button "Đặt lịch thu gom"; four cards ("1 yêu cầu · PK-00131", "27/09/2026 · 08:00 – 10:00", "25.5 kg · 1 lần thu gom", "262.650 đ · COL-00836"); bottom bar with "Trang chủ" active. | Screen opened with data and at least one transaction awaiting the supplier's signature |
 | Empty (no data) | Header without bell count; balance card "0 đ" with pill "Hạng 1 · 0 kg đã xác thực"; button "Đặt lịch thu gom"; white card with truck icon "Bạn chưa có lần thu gom nào" and its explanation in place of the four cards; no banner; bottom bar stays. | The supplier has no collection yet |
 | Loading | Header (1–4, bell without count) and bottom bar (13) visible. Six grey skeleton blocks in the loaded layout: one large (balance card 5), one full-width (button 8), four in a 2 × 2 grid (cards 9–12). Below them, centred text "Đang tải trang chủ..." (16). No banner, no figures. | Initial screen load, or "Thử lại" tapped, while fetching the home data |
-| Error | Amber banner at the top: triangle icon, "Không tải được số liệu mới nhất", "Mất kết nối mạng. Đang hiển thị dữ liệu lúc 09:12.", link "Thử lại"; balance card "262.650 đ" with pill "Hạng 1 · 25,5 kg đã xác thực", button and four cards ("25,5 kg · 1 lần thu gom", "262.650 đ · COL-00836") show the last cached data; bell keeps count "1". The pending transaction banner is not shown (open question 2). | Network connection lost or API timeout when fetching the home data |
+| Error | Amber banner at the top: triangle icon, "Không tải được số liệu mới nhất", "Mất kết nối mạng. Đang hiển thị dữ liệu lúc 09:12.", link "Thử lại"; balance card "262.650 đ" with pill "Hạng 1 · 25,5 kg đã xác thực", button and four cards ("25,5 kg · 1 lần thu gom", "262.650 đ · COL-00836") show the last cached data; bell keeps count "1". The screen shows banner 14 only (see open question 2). | Network connection lost or API timeout when fetching the home data |
 | Success / confirmation | Time 9:45. Green banner at the top: check icon, "Đã ký giao dịch COL-00891", "+334.750 đ đã được cộng vào số dư tích lũy.", link "Xem biên nhận"; balance "597.400 đ" with pill "Hạng 2 · 58 kg đã xác thực"; "UCO đã giao" becomes "58 kg · 2 lần thu gom"; "Biên nhận gần nhất" becomes "334.750 đ · COL-00891"; the bell count and the pending banner are gone. | Returned to home immediately after the supplier signed the transaction |
 
 **Sample data check:** balance 262.650 + 334.750 = 597.400 đ; verified weight 25,5 + 32,5 = 58,0 kg; collections 1 + 1 = 2.
 
 ## 5. Interactions and navigation
 
-Target Screen IDs come from the Screen List and the Screen Transition diagram; where their names conflict with the spec files, the spec files are followed (open question 12).
+Target Screen IDs come from the Screen List and the Screen Transition diagram; screen names follow the spec files.
 
 | #  | Element | User action | System response | Goes to screen |
 | -- | ------- | ----------- | --------------- | -------------- |
-| 1  | Notifications (2) | tap | Opens the notifications for the supplier | [TBC: no Screen ID in the Screen List; see open question 9] |
+| 1  | Notifications (2) | tap | Opens the notifications for the supplier | S-F03-01 (default until a notifications screen is defined; see open question 8) |
 | 2  | "Ký giao dịch" in banner 7 | tap | Opens the signing screen for the pending transaction `COL-00891` | S-F03-01 |
 | 3  | Đặt lịch thu gom (8) | tap | Opens the pickup request form | S-F01-03 |
 | 4  | Open requests card (9) | tap | Opens the open pickup request(s) | S-F01-04 |
@@ -98,10 +98,10 @@ Target Screen IDs come from the Screen List and the Screen Transition diagram; w
 | 6  | UCO delivered card (11) | tap | Opens the supplier's Green Profile | S-F05-03 |
 | 7  | Latest receipt card (12) | tap | Opens the receipt shown on the card (`COL-00836` before signing, `COL-00891` after) | S-F03-02 |
 | 8  | Tab "Trang chủ" (13) | tap | Nothing; already active | stays |
-| 9  | Tabs "Thu gom", "Ví của tôi", "Xanh", "Hồ sơ" (13) | tap | Switches to the selected area | "Thu gom" S-F01-03; "Ví của tôi" S-F05-01; "Xanh" S-F05-03; "Hồ sơ" S-F01-06 (Screen List; open question 6) |
+| 9  | Tabs "Thu gom", "Ví của tôi", "Xanh", "Hồ sơ" (13) | tap | Switches to the selected area | "Thu gom" S-F01-03; "Ví của tôi" S-F05-01; "Xanh" S-F05-03; "Hồ sơ" S-F01-06 (Screen List; see open question 6) |
 | 10 | "Thử lại" in banner 14 (error) | tap | Re-fetches the home data | stays (loading, then default/empty or error state) |
 | 11 | "Xem biên nhận" in banner 14 (success) | tap | Opens the receipt of the signed transaction `COL-00891` | S-F03-02 |
-| 12 | Avatar (1), balance card (5), tier pill (6) | tap | Display only; the avatar opens the supplier account | stays; avatar: S-F01-06 (open question 12) |
+| 12 | Avatar (1), balance card (5), tier pill (6) | tap | Display only; the avatar opens the supplier account | stays; avatar: S-F01-06 |
 
 ## 6. Screen-level rules
 
@@ -125,7 +125,7 @@ FR IDs and names follow the [W1 Function List](../../function-list/w1-function-l
 | FR-05-01 | Shows the supplier's loyalty tier and accumulated payout balance (progress to the next tier is shown on S-F05-01, not here) |
 | FR-06-04 | Opens only for a role that has the supplier permission |
 
-**Related functions, entry only** (carried out on the target screen): FR-01-11 (pickup form, S-F01-03), FR-01-15 (existing pickup request, S-F01-04 / S-F01-05), FR-03-01 (draft awaiting signature, S-F03-01), FR-03-11 (receipt, S-F03-02), FR-05-07 (Green Profile, S-F05-03). No W1 function was identified that defines the figures on cards 9 to 12 for this screen (open question 10).
+**Related functions, entry only** (carried out on the target screen): FR-01-11 (pickup form, S-F01-03), FR-01-15 (existing pickup request, S-F01-04 / S-F01-05), FR-03-01 (draft awaiting signature, S-F03-01), FR-03-11 (receipt, S-F03-02), FR-05-07 (Green Profile, S-F05-03). The figures on cards 9 to 12 use the proposed data fields in section 3.
 
 ## 8. Responsive and accessibility notes
 
