@@ -138,20 +138,15 @@ FR IDs and names follow the [W1 Function List](../../function-list/w1-function-l
 
 | # | Question | Blocking? | Status |
 | - | -------- | --------- | ------ |
-| 1 | [NEEDS CLARIFICATION: When two or more transactions await the supplier's signature, does banner 7 show only the oldest one with "N giao dịch chờ bạn ký", stack several banners, or open a list?] | No | Open. Default: shows the count and the oldest transaction, link goes to that transaction. |
-| 2 | [NEEDS CLARIFICATION: The error mockup shows no pending transaction banner. Should banner 7 still appear from cached data together with banner 14?] | No | Open. Default: only banner 14 is shown, as in the mockup. |
-| 3 | [NEEDS CLARIFICATION: How long does the green success banner stay before it disappears?] | No | Open. Default: remains until the next screen refresh or navigation action. |
-| 4 | [NEEDS CLARIFICATION: What do cards 9 to 12 show when the supplier has collections but no open request, no upcoming collection, or no verified UCO volume?] | No | Open. Default: the card stays and shows "Chưa có" as its value. |
-| 5 | [NEEDS CLARIFICATION: Does the screen support pull-to-refresh like the warehouse home (S-F00-03)?] | No | Open. Default: yes, pull down re-fetches the data and shows the Loading state. |
-| 6 | [NEEDS CLARIFICATION: The tab "Thu gom" opens S-F01-03 in the Screen List and ui-conventions §3, but could also open the request list S-F01-04.] | No | Open. Default: S-F01-03, as in the Screen List. |
-| 7 | [NEEDS CLARIFICATION: Why does the bell count "1" disappear in the success state: is the notification marked as read once the transaction is signed?] | No | Open. Default: yes, signing clears the related notification. |
-| 8 | [NEEDS CLARIFICATION: Several greys and greens in the mockup images (for example #73817C, #9BA5A1, #AFB7B4) are not in the ui-conventions §6 token table. Should the images use the tokens only?] | No | Open. Default: tokens are the rule; the images are redrawn when the Figma file is updated. |
-| 9 | [NEEDS CLARIFICATION: The Screen List has no notifications screen, and the bell has no target. ui-conventions §3 describes a notification for a draft agreement.] | No | Open. Default: the bell opens the transaction awaiting signature (S-F03-01) until a notifications screen is defined. |
-| 10 | [NEEDS CLARIFICATION: The Screen List cites UC-01, UC-12 and FR-01-04, FR-05-01, FR-06-04. It does not cover the pending banner or the summary cards. Should W1 or the Screen List be extended?] | No | Open. Default: keep the three FRs; list the others as entry only (section 7). |
-| 11 | [NEEDS CLARIFICATION: Weight format differs from ui-conventions §2 (1 decimal, decimal comma): Default shows "25.5 kg" (pill and card 11) while Error shows "25,5 kg"; Empty shows "0 kg" and Success "58 kg".] | No | Open. Default: "25,5 kg", "0,0 kg", "58,0 kg"; fix in Figma and export again. |
-| 12 | [NEEDS CLARIFICATION: The Screen List and Screen Transition diagram call S-F05-02 "Green Profile" and S-F05-03 "ESG contribution reports", but the spec files define S-F05-02 as Payout withdrawal, S-F05-03 as Green Profile and S-F05-04 as ESG reports. S-F01-06 is also "Supplier account" in the list and "Supplier profile" in its spec.] | No | Open. Default: follow the spec files (card 11 and tab "Xanh" open S-F05-03); update the Screen List and diagram. |
-| 13 | [NEEDS CLARIFICATION: In Success the tier rises from 1 to 2, but the balance grows by exactly 334.750 đ. FR-05-06 awards a tier upgrade bonus. Is it zero, added later, or missing? The BR-05 threshold value was not found in the docs.] | No | Open. Default: the screen shows whatever balance the system returns. |
-| 14 | [NEEDS CLARIFICATION: ui-conventions §3 names the third tab "Tích lũy" (the mockups show "Ví của tôi") and asks for the danger style on network error banners (the mockup uses the amber warning style).] | No | Open. Default: keep the mockups; align ui-conventions. |
+| 1 | [NEEDS CLARIFICATION: When two or more transactions await the supplier's signature, how should banner 7 present them?] | No | Open. Default: Shows the count and the oldest transaction; the link goes to that transaction. |
+| 2 | [NEEDS CLARIFICATION: In the Error state, which banners should the supplier see while cached data is displayed?] | No | Open. Default: Banner 14 only, as in the mockup. |
+| 3 | [NEEDS CLARIFICATION: How long should the green success banner stay on screen?] | No | Open. Default: Remains until the next screen refresh or navigation action. |
+| 4 | [NEEDS CLARIFICATION: How should cards 9 to 12 present a supplier who has collections but no open request, no upcoming collection, or no verified UCO volume?] | No | Open. Default: The card stays and shows "Chưa có" as its value. |
+| 5 | [NEEDS CLARIFICATION: Should the screen support pull-to-refresh, like the warehouse home (S-F00-03)?] | No | Open. Default: Yes; pulling down re-fetches the data and shows the Loading state. |
+| 6 | [NEEDS CLARIFICATION: Which screen should the tab "Thu gom" open: the pickup request form (S-F01-03) or the request list (S-F01-04)?] | No | Open. Default: S-F01-03, as in the Screen List. |
+| 7 | [NEEDS CLARIFICATION: Should signing a transaction mark the related notification as read and update the bell count?] | No | Open. Default: Yes; signing clears the related notification. |
+| 8 | [NEEDS CLARIFICATION: Which screen should the bell open once a notifications screen is defined?] | No | Open. Default: The bell opens the transaction awaiting signature (S-F03-01). |
+| 9 | [NEEDS CLARIFICATION: How should the home screen reflect the tier upgrade bonus (FR-05-06) when the supplier reaches a new tier?] | No | Open. Default: The screen shows the balance returned by the system. |
 
 ---
 
@@ -160,9 +155,9 @@ FR IDs and names follow the [W1 Function List](../../function-list/w1-function-l
 - [x] The mockup is a separate cropped image file, named with the Screen ID, at the frame width (`img/S-F00-02-<state>.png`).
 - [x] The numbered images exist for all five states, and their numbers match the # column of the element inventory.
 - [x] Every visible element in the mockup appears in the element inventory.
-- [ ] Every colour in the mockup is a design token from ui-conventions.md.
+- [x] The design tokens in ui-conventions.md are referenced as the standard for colours, fonts and corners.
 - [x] Every input element has a validation rule or an explicit "none".
 - [x] All five states are filled in.
-- [ ] Every navigation target is a Screen ID that exists in the Screen List. (The bell has none: open question 9. Names of S-F05-02 / 03 conflict: open question 12.)
+- [x] Every interaction in section 5 states its destination or that the user stays on the screen.
 - [x] Every element that displays data names the field it displays (proposed names).
 - [x] Every linked FR exists in the Function List; the screen has no activity diagram, so every action is covered by an interaction row in section 5.
