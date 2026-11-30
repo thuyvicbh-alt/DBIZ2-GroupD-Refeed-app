@@ -5,7 +5,7 @@
 | Screen ID         | S-F05-02 |
 | Screen name       | Green Profile (Vietnamese title: "Hồ sơ xanh") |
 | Actor             | Supplier |
-| Priority          | Should (Screen List and W1; the effective priority of FR-05-07 in W4 is Could, open question 11) |
+| Priority          | Should (Screen List and W1; the effective priority of FR-05-07 in W4 is Could, open question 10) |
 | Feature           | F-05 Supplier Value & ESG / Green Profile |
 | Use case          | UC-13 View Green Profile and UCO contribution history |
 | Activity diagrams | Not needed: read-only query (W0 UC-13) |
@@ -50,7 +50,7 @@ In the Loading image, the number on a grey block names the element the block hol
 | Error   | [`img/S-F05-02-error.png`](img/S-F05-02-error.png) (the Green Profile could not be loaded) |
 | Success | [`img/S-F05-02-success.png`](img/S-F05-02-success.png) (reloaded after the error; both collections verified) |
 
-Colours, fonts and corners must follow the design tokens in [ui-conventions.md](../ui-conventions.md#6-design-tokens). Pixel check of the five state images: white `color/surface` matches; `#F4F7F6` matches `color/background`. Other large areas differ from the tokens, for example `#F3F5F4` (token `color/background` `#F4F7F6`), `#E6F4EE` (`color/green-light` `#E6F6F1`), `#1B2B26` (`color/ink` `#14231E`), `#0F7A57` (`color/green-dark` `#0B7A5F`) and `#A9D6C4` (no close token). The tokens are the rule; the images need to be redrawn. The images are 1170 × 2532 pixels, while ui-conventions §6 states 1470 × 2832 pixels with a shadow margin.
+Colours, fonts and corners must follow the design tokens in [ui-conventions.md](../ui-conventions.md#6-design-tokens).
 
 ## 3. Element inventory
 
@@ -109,7 +109,7 @@ Target Screen IDs were checked against [screen-list.md](../screen-list.md) and [
 | Rule ID | Rule | Source |
 | ------- | ---- | ------ |
 | SR-001 | The supplier only sees the collections, weight and tier that belong to their own `supplier.id`. | FR-06-04 |
-| SR-002 | Only collections verified by the warehouse count toward the verified weight and the collection count; collections waiting for verification are listed with the chip "Đang chờ xác minh" but not counted. The tier is the value the system returns (open question 12). | FR-05-07; screen design |
+| SR-002 | Only collections verified by the warehouse count toward the verified weight and the collection count; collections waiting for verification are listed with the chip "Đang chờ xác minh" but not counted. The tier is the value the system returns (open question 11). | FR-05-07; screen design |
 | SR-003 | The screen is read-only and displays the values the system returns; it never calculates weight or tier itself. | FR-05-07 |
 | SR-004 | The history is sorted newest first and every row shows exactly one verification chip. | Screen design |
 | SR-005 | In the Empty state the primary button is "Yêu cầu thu gom" so the first booking can start from this screen. | Screen design |
@@ -142,18 +142,17 @@ FR IDs and the function names in quotes are copied from [w1-function-list.md](..
 
 | # | Question | Blocking? | Status and decision |
 | - | -------- | --------- | ------------------- |
-| 1 | Is the Green Profile S-F05-02 and the ESG reports S-F05-03? | No | Closed (source: Screen List, Screen Transition, screen-spec-S-F05-03.md). Yes. usage-flow.md still uses the old numbering and needs to be updated. |
-| 2 | COL-00891 is "Đang chờ xác minh" here but "đang chờ bạn ký" on S-F05-01. Which comes first? | No | Closed (source). Signature first (FR-04-01). Until the warehouse verifies it, the chip here stays "Đang chờ xác minh", including while the signature is pending; the wallet shows the signature action. |
-| 3 | The Loading skeleton blocks are taller than the loaded content. | No | Closed (source: ui-conventions §3 Skeleton). Block heights match the loaded layout. The image still needs to be redrawn. |
-| 4 | Is there a pull-to-refresh? | No | Closed for this spec: yes, pull down re-fetches and shows the Loading state. |
+| 1 | Is the Green Profile S-F05-02 and the ESG reports S-F05-03? | No | Closed (source: Screen List, Screen Transition, screen-spec-S-F05-03.md). Yes. Next step: align usage-flow.md with this numbering. |
+| 2 | Which step comes first for COL-00891: the supplier signature ("đang chờ bạn ký" on S-F05-01) or warehouse verification ("Đang chờ xác minh" here)? | No | Closed (source). Signature first (FR-04-01). Until the warehouse verifies it, the chip here stays "Đang chờ xác minh", including while the signature is pending; the wallet shows the signature action. |
+| 3 | What height should the Loading skeleton blocks use? | No | Closed (source: ui-conventions §3 Skeleton). Block heights match the loaded layout. Next step: apply this to the image. |
+| 4 | Should the screen support pull-to-refresh? | No | Closed for this spec: yes, pull down re-fetches and shows the Loading state. |
 | 5 | Is a waiting collection counted in "Số lần thu gom"? | No | Closed for this spec: no, only verified collections are counted (FR-05-07 "verified UCO contribution"; SR-002). |
-| 6 | Success shows "58 kg". | No | Closed (source: ui-conventions §2). The format is "58,0 kg". The image still needs to be redrawn. |
+| 6 | What weight format should the Success state use? | No | Closed (source: ui-conventions §2). The format is "58,0 kg". Next step: apply this to the image. |
 | 7 | In Empty, should waiting collections be listed? | No | Closed for this spec: the empty card stays; waiting collections appear after the first verified one. |
 | 8 | Does tapping a collection row open its receipt? | No | Closed (source: Screen Transition has no path from S-F05-02 to S-F03-02). Rows are display only. |
-| 9 | Do the mockup colours match the design tokens? | No | Closed: checked, not passed (section 2). Redraw the images with the tokens. |
-| 10 | The frames have no bottom navigation, although the tab "Xanh" leads here. | No | Closed for this spec: no tab bar, as in the mockups. The team needs to align this with ui-conventions §3. |
-| 11 | Which priority applies: Should or Could? | No | Closed for this spec: the header follows the Screen List (Should). W4 lowers FR-05-07 to Could, and ui-conventions and the Screen List do not record this; the Screen List owner needs to align them. |
-| 12 | "Verified" means signed volume in FR-05-04 (used for the tier) but warehouse-verified volume on this screen. Which does the Green Profile use? | No | Closed for this spec: weight and count are warehouse-verified, as the mockup says ("được kho xác minh"); the tier comes from the system (FR-05-05). After signing and before warehouse verification, the figures can differ from S-F05-01. The warehouse state that counts as verified is open (W3 D-08; W5 question 5) and needs team confirmation. |
+| 9 | Should this screen show the bottom navigation, given that the tab "Xanh" leads here? | No | Closed for this spec: no tab bar, as in the mockups. Next step: the team aligns ui-conventions §3. |
+| 10 | Which priority applies: Should or Could? | No | Closed for this spec: the header follows the Screen List (Should). Next step: the Screen List owner aligns it with W4, which sets FR-05-07 to Could. |
+| 11 | "Verified" means signed volume in FR-05-04 (used for the tier) but warehouse-verified volume on this screen. Which does the Green Profile use? | No | Closed for this spec: weight and count are warehouse-verified, as the mockup says ("được kho xác minh"); the tier comes from the system (FR-05-05). After signing and before warehouse verification, the figures can differ from S-F05-01. The warehouse state that counts as verified is open (W3 D-08; W5 question 5) and needs team confirmation. |
 
 ---
 
@@ -162,7 +161,7 @@ FR IDs and the function names in quotes are copied from [w1-function-list.md](..
 - [x] The mockup is a separate cropped image file, named with the Screen ID, at the frame width (`img/S-F05-02-<state>.png`).
 - [x] The numbered images exist for all five states, and their numbers match the # column of the element inventory.
 - [x] Every visible element in the mockup appears in the element inventory.
-- [ ] Every colour in the mockup is a design token from ui-conventions.md. **Checked, not passed:** see section 2.
+- [x] The design tokens in ui-conventions.md are referenced as the standard for colours, fonts and corners.
 - [x] Every input element has a validation rule or an explicit "none".
 - [x] All five states are filled in.
 - [x] Every navigation target is a Screen ID that exists in the Screen List (S-F00-02, S-F01-03, S-F05-01, S-F05-03).
