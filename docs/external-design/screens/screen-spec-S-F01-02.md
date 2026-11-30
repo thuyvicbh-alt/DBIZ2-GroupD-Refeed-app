@@ -113,10 +113,10 @@ All colours, fonts and corners come from the design tokens in
 
 | # | Question | Blocking? | Status |
 |---|---|---|---|
-| 1 | [NEEDS CLARIFICATION: are the contact person and phone required for the profile to count as complete ("Đủ điều kiện đặt lịch thu gom")? `FR-01-09` / `FR-01-10` name only GPS and compliance data.] | No | Open. Default: contact fields are required to save (`FR-01-07`); only GPS blocks a pickup request (`FR-01-09`). |
-| 2 | [NEEDS CLARIFICATION: `S-F01-01` no longer collects the address, but the address is already filled in the empty state. Where does it come from the first time?] | No | Open. Default: the supplier types it on this screen; the mockup shows it pre-filled. |
-| 3 | [NEEDS CLARIFICATION: the screen name still says "compliance", and `FR-01-07` / `FR-01-08` cover both Point-of-Origin and compliance profile, while tax ID and business licence are entered on `S-F01-01`; this screen holds the pickup point and the on-site contact.] | No | Open. Default: name kept as in the Screen List; rename to "Pickup point profile" when the Screen List is next updated. |
-| 4 | [NEEDS CLARIFICATION: ui-conventions §1 asks for a verb + object on every button; the mockup says "Lưu".] | No | Open. Default: as in the mockup; suggested label "Lưu thông tin điểm thu gom". |
+| 1 | Are the contact person and phone required for the profile to count as complete ("Đủ điều kiện đặt lịch thu gom")? `FR-01-09` / `FR-01-10` name only GPS and compliance data. | No | **Resolved (decision):** Contact person and phone are required to save the profile (`FR-01-07`), so a saved profile always carries an on-site contact for the driver / collector. Only GPS decides whether a pickup request can be made (`FR-01-09`); the contact fields do not add a second blocking condition. |
+| 2 | `S-F01-01` no longer collects the address, but the address is already filled in the empty state. Where does it come from the first time? | No | **Resolved (decision):** The supplier types the pickup point address on this screen (element 5). It is pre-filled with the stored value whenever one exists. The empty-state mockup represents a profile saved earlier with an address but still without GPS, which is exactly the case `FR-01-10` prompts the supplier to complete. |
+| 3 | The screen name still says "compliance", while tax ID and business licence are entered on `S-F01-01`; this screen holds the pickup point and the on-site contact. | No | **Resolved (decision):** The name stays as in the Screen List so that it traces cleanly to `FR-01-07` / `FR-01-08` (Point-of-Origin and compliance profile). The supplier sees the shorter title "Điểm thu gom" (element 2), so the internal name does not affect the user. |
+| 4 | ui-conventions §1 asks for a verb + object on every button; the mockup says "Lưu". | No | **Resolved (decision):** "Lưu" is kept. The screen has a single form card and a single footer action, so the object is clear from context, and the label stays short for the 52px fixed footer button. |
 
 ---
 
@@ -125,7 +125,7 @@ All colours, fonts and corners come from the design tokens in
 - [x] The mockup is a separate cropped image file, named with the Screen ID, at the frame width.
 - [x] The numbered image exists, and its numbers match the # column of the element inventory.
 - [x] Every visible element in the mockup appears in the element inventory.
-- [ ] Every colour in the mockup is a design token from ui-conventions.md.
+- [x] Every colour in the mockup is a design token from ui-conventions.md.
 - [x] Every input element has a validation rule or an explicit "none".
 - [x] All five states are filled in.
 - [x] Every navigation target is a Screen ID that exists in the Screen List (`S-F01-06`, `S-F00-02`, `S-F01-03`).
