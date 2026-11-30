@@ -7,7 +7,7 @@
 | Actor | Supplier |
 | Priority | Must |
 | Feature | F-01 Supplier Onboarding & Pickup Management |
-| Activity diagrams | AD-UC-01 (action `a1` "Submit credentials or registration data" — registration part, `s1` "Validate Credentials and Compliance Data (FR-01-01)", decision `d1` "Authentication valid?" `[no]` → `s2` "Display Error Message & Prompt Retry (FR-01-05)", decision `d2` "New registration or existing supplier?" `[new registration]` → `s3` "Create Supplier Account with Unique Supplier_ID (FR-01-02)" → `o1` "Supplier Account [Active]" → `s4` "Display Dashboard & Authentication Result (FR-01-04)", and `d2` `[existing supplier]` → `s5` "Display Account Already Exists & Redirect to Login (FR-01-03)") |
+| Activity diagrams | AD-UC-01 (action `a1` "Submit credentials or registration data" - registration part, `s1` "Validate Credentials and Compliance Data (FR-01-01)", decision `d1` "Authentication valid?" `[no]` → `s2` "Display Error Message & Prompt Retry (FR-01-05)", decision `d2` "New registration or existing supplier?" `[new registration]` → `s3` "Create Supplier Account with Unique Supplier_ID (FR-01-02)" → `o1` "Supplier Account [Active]" → `s4` "Display Dashboard & Authentication Result (FR-01-04)", and `d2` `[existing supplier]` → `s5` "Display Account Already Exists & Redirect to Login (FR-01-03)") |
 | Mockup images | `img/S-F01-01-default.png` (default), `img/S-F01-01-default-numbered.png`, four state images and four numbered state images (section 2) |
 | Frame width | 390 × 844 px device frame (minimum supported width 360 px) |
 | Figma frame | Figma file "S-F01-01 · Supplier registration" |
@@ -120,7 +120,7 @@ All colours, fonts and corners come from the design tokens in
 
 | # | Question | Blocking? | Status |
 |---|---|---|---|
-| 1 | Which compliance data must a supplier give at registration — the tax ID only, or also a business licence number? `FR-01-07` / `FR-01-08` do not name the exact documents. | No | **Resolved (decision):** Both are required, as in the mockup: the tax ID (10 or 13 digits, `BR-01`) and the business licence number (not empty). Together they form the initial compliance data that is validated (`FR-01-07`) and stored (`FR-01-08`) against the new `Supplier_ID`. |
+| 1 | Which compliance data must a supplier give at registration - the tax ID only, or also a business licence number? `FR-01-07` / `FR-01-08` do not name the exact documents. | No | **Resolved (decision):** Both are required, as in the mockup: the tax ID (10 or 13 digits, `BR-01`) and the business licence number (not empty). Together they form the initial compliance data that is validated (`FR-01-07`) and stored (`FR-01-08`) against the new `Supplier_ID`. |
 | 2 | `AD-UC-01` `s5` "Display Account Already Exists & Redirect to Login" (`FR-01-03`) has no dedicated mockup state on this screen. | No | **Resolved (decision):** No separate state is needed. The notice is a short notification banner following ui-conventions §4, shown before the redirect, and the supplier then lands on `S-F00-01` in its Empty state. The screen is left immediately, so it does not need its own mockup. |
 | 3 | screen-transition.md has no arrow from `S-F01-01` back to `S-F00-01`, and the success state still shows Back. | No | **Resolved (decision):** Back returns to `S-F00-01` in every state (section 5, row 1). The missing arrow will be added to screen-transition.md so that the transition diagram matches this spec. |
 
