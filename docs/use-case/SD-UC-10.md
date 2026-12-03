@@ -7,7 +7,6 @@ Lesson 4, analysis level: how the parts of ReFeed talk to each other when wareho
 | Use case | UC-10 Receive and verify collected UCO at warehouse |
 | Version | v1.0 (from AD-UC-10 v0.1) |
 | FRs | FR-04-01, FR-04-02, FR-04-03, FR-04-04, FR-04-05 |
-| Business Rules | BR-04 |
 
 ```mermaid
 sequenceDiagram
