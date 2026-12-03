@@ -12,7 +12,7 @@
 | Preconditions | The UCO collection transaction has been recorded and signed in the system. |
 | Success end state | The received quantity is recorded, verified against collection records, and status is updated to `Received` while keeping the signed transaction amount unchanged. |
 | Failure end state | N/A (Discrepancies log an internal alert for reconciliation without halting receiving). |
-| FRs covered | FR-04-01 Record received quantity · FR-04-02 Compare received quantity with collection record · FR-04-03 Log discrepancy alert for internal reconciliation · FR-04-04 Keep signed transaction amount unchanged · FR-04-05 Update collection status to Received |
+| FRs covered | FR-04-01, FR-04-02, FR-04-03, FR-04-04, FR-04-05 |
 | Business rules applied | BR-04-01 (Warehouse receiving quantity tolerance & discrepancy reconciliation) |
 | Version / status | v0.1 · Reviewed |
 | Author | Vu Quynh Tho - 2411560045 | Group D |
