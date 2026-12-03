@@ -19,8 +19,28 @@
 
 ## 1. Diagram
 
-[Giữ nguyên đoạn code Mermaid và phần Diagram hiện tại của bạn]
-
+```mermaid
+swimlane-beta LR
+  subgraph WHS["Warehouse Staff"]
+    start@{ shape: sm-circ }
+    a1("Initiate warehouse receiving for collected UCO")
+    a2("Review verification and discrepancy result")
+    stop1@{ shape: fr-circ }
+  end
+  subgraph SYS["ReFeed system"]
+    s1("Record received quantity (FR-04-01)")
+    s2("Compare received quantity with collection record (FR-04-02)")
+    d1{" "}
+    s3("Log discrepancy alert for internal reconciliation (FR-04-03)")
+    m1{" "}
+    s4("Keep signed transaction amount unchanged (FR-04-04)")
+    s5("Update collection status to Received (FR-04-05)")
+  end
+  start --> a1 --> s1 --> s2 --> d1
+  d1 -->|"[difference exceeds tolerance limit]"| s3 --> m1
+  d1 -->|"[within tolerance limit]"| m1
+  m1 --> s4 --> s5 --> a2 --> stop1
+```
 Reading notes:
 
 - Discrepancy alerts trigger only when the difference between recorded collection volume and actual received volume exceeds the predefined tolerance threshold.
