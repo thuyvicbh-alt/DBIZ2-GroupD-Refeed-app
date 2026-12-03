@@ -20,9 +20,9 @@ sequenceDiagram
   WService->>D: Record received quantity & fetch collection record by Batch_ID (FR-04-01)
   D-->>WService: Collection record (Collected_Volume, Signed_Amount, Tolerance_Threshold)
   
-  WService->>WService: Compare received quantity with collection record & check tolerance (FR-04-02, BR-04)
+  WService->>WService: Compare received quantity with collection record & check tolerance (FR-04-02)
 
-  alt difference exceeds tolerance limit (BR-04-01)
+  alt difference exceeds tolerance limit 
     WService->>D: Log discrepancy alert for internal reconciliation (FR-04-03)
     D-->>WService: Discrepancy alert logged
     WService->>D: Keep signed transaction amount unchanged (FR-04-04) & update status to [Received] (FR-04-05)
