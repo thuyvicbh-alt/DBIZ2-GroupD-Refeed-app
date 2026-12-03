@@ -10,30 +10,25 @@ Lesson 4, analysis level: how the parts of ReFeed talk to each other when wareho
 
 ```mermaid
 sequenceDiagram
-  actor W as Warehouse Staff
-  participant P as Mobile portal
-  participant WService as Warehouse service
+  actor S as Warehouse Staff
+  participant M as Mobile portal
+  participant W as Warehouse service
   participant D as ReFeed database
-
-  W->>P: Submit received UCO quantity (Batch_ID, Received_Volume)
-  P->>WService: receiveAndVerifyUCO(Batch_ID, Received_Volume)
-  WService->>D: Record received quantity & fetch collection record by Batch_ID (FR-04-01)
-  D-->>WService: Collection record (Collected_Volume, Signed_Amount, Tolerance_Threshold)
-  
-  WService->>WService: Compare received quantity with collection record & check tolerance (FR-04-02)
-
-  alt difference exceeds tolerance limit 
-    WService->>D: Log discrepancy alert for internal reconciliation (FR-04-03)
-    D-->>WService: Discrepancy alert logged
-    WService->>D: Keep signed transaction amount unchanged (FR-04-04) & update status to [Received] (FR-04-05)
-    D-->>WService: Record updated
-    WService-->>P: Success with discrepancy alert notification (FR-04-03, FR-04-05)
-    P-->>W: Display receiving confirmation & discrepancy alert
+  S->>M: Submit received UCO quantity (Batch_ID, Received_Volume)
+  M->>W: receiveAndVerifyUCO(Batch_ID, Received_Volume)
+  W->>D: Record received quantity & fetch collection record by Batch_ID (FR-04-01)
+  D-->>W: Collection record (Collected_Volume, Signed_Amount, Tolerance_Threshold)
+  W->>W: Compare received quantity with collection record & check tolerance (FR-04-02)
+  alt difference exceeds tolerance limit
+    W->>D: Log discrepancy alert for internal reconciliation (FR-04-03)
+    D-->>W: Discrepancy alert logged
+    W->>D: Keep signed transaction amount unchanged (FR-04-04) & update status to [Received] (FR-04-05)
+    D-->>W: Record updated
+    W-->>M: Success with discrepancy alert notification (FR-04-03, FR-04-05)
   else difference within tolerance limit
-    WService->>D: Keep signed transaction amount unchanged (FR-04-04) & update status to [Received] (FR-04-05)
-    D-->>WService: Record updated
-    WService-->>P: Success confirmation (FR-04-05)
-    P-->>W: Display receiving verification success result
+    W->>D: Keep signed transaction amount unchanged (FR-04-04) & update status to [Received] (FR-04-05)
+    D-->>W: Record updated
+    W-->>M: Success confirmation (FR-04-05)
   end
 ```
 
