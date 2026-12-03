@@ -20,7 +20,7 @@
 ## 1. Diagram
 
 ```mermaid
-swimlane-beta LR
+swimlane-beta TB
   subgraph WHS["Warehouse Staff"]
     start@{ shape: sm-circ }
     a1("Initiate warehouse receiving for collected UCO")
@@ -54,9 +54,9 @@ Every action in the system lane cites a requirement. Every decision cites the ru
 |---|---|---|---|
 | s1 | Action | Record received quantity | FR-04-01 |
 | s2 | Action | Compare received quantity with collection record | FR-04-02 |
-| d1 | Decision | Difference exceeds tolerance limit? | FR-04-02, BR-04-01 |
-| s3 | Action | Log discrepancy alert for internal reconciliation | FR-04-03, BR-04-01 |
-| s4 | Action | Keep signed transaction amount unchanged | FR-04-04, BR-04-01 |
+| d1 | Decision | Difference exceeds tolerance limit? | FR-04-02, BR-04 |
+| s3 | Action | Log discrepancy alert for internal reconciliation | FR-04-03, BR-04 |
+| s4 | Action | Keep signed transaction amount unchanged | FR-04-04, BR-04 |
 | s5 | Action | Update collection status to Received | FR-04-05 |
 
 ## 3. Branches and acceptance tests
