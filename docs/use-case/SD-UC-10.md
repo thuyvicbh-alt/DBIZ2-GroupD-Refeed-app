@@ -5,10 +5,9 @@ Lesson 4, analysis level: how the parts of ReFeed talk to each other when wareho
 | Field | Value |
 |---|---|
 | Use case | UC-10 Receive and verify collected UCO at warehouse |
-| Feature | F-04 Warehouse & Traceability |
 | Version | v1.0 (from AD-UC-10 v0.1) |
 | FRs | FR-04-01, FR-04-02, FR-04-03, FR-04-04, FR-04-05 |
-| Business Rules | BR-04-01 |
+| Business Rules | BR-04 |
 
 ```mermaid
 sequenceDiagram
@@ -22,7 +21,7 @@ sequenceDiagram
   WService->>D: Record received quantity & fetch collection record by Batch_ID (FR-04-01)
   D-->>WService: Collection record (Collected_Volume, Signed_Amount, Tolerance_Threshold)
   
-  WService->>WService: Compare received quantity with collection record & check tolerance (FR-04-02, BR-04-01)
+  WService->>WService: Compare received quantity with collection record & check tolerance (FR-04-02, BR-04)
 
   alt difference exceeds tolerance limit (BR-04-01)
     WService->>D: Log discrepancy alert for internal reconciliation (FR-04-03)
@@ -39,4 +38,4 @@ sequenceDiagram
   end
 ```
 
-The alt fragments here are outcomes decided inside the system (tolerance evaluation per BR-04-01), so they belong in a sequence diagram. The actor's initial action of submitting received batch data is shown in the activity diagram instead.
+The alt fragments here are outcomes decided inside the system (tolerance evaluation per BR-04), so they belong in a sequence diagram. The actor's initial action of submitting received batch data is shown in the activity diagram instead.
