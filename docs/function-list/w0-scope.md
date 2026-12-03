@@ -57,3 +57,17 @@ Feature count: 6. PASS.
 | Map & Optimized Route Data (Google Maps API) | EIF | Read from the external map provider's API for distance calculation and routing. Never written or modified by the system. | 10 |
 | External Compliance/Audit Standards | EIF | Read from governmental/environmental agency documents for Standard Compliance (UC-16). The system does not alter this original data. | 7 |
 | **Total data-function points** | | | **77** |
+
+## Business rules
+
+| BR | Rule |
+|---|---|
+| BR-01 | Each supplier account must have a unique `Supplier_ID` and valid compliance/Tax ID data before becoming `Active` (UC-01). |
+| BR-02 | A supplier must have complete GPS Point-of-Origin and compliance data in their profile before submitting a UCO pickup request (UC-03). |
+| BR-03 | A pickup request can only be modified or cancelled while in `Requested` status; once a driver is dispatched (`Driver Assigned`), changes are locked (UC-04). |
+| BR-04 | Total estimated volume of grouped pickups in a planned collection route must not exceed the assigned vehicle capacity (UC-05). |
+| BR-05 | Transaction amount is calculated as `(Actual Quantity × Base Price) + Loyalty Bonus` and becomes locked together with the document hash upon the supplier's electronic signature (UC-07, UC-08). |
+| BR-06 | If the warehouse received quantity differs from the recorded collection quantity beyond the configured tolerance limit, the system logs an internal reconciliation alert without halting receiving or altering the signed transaction amount (UC-10). |
+| BR-07 | Component collections linked into a warehouse UCO batch must be verified (`Received`), non-duplicate, and preserve mass-balance traceability (UC-11). |
+| BR-08 | Only signed transactions increase a supplier's verified UCO volume and accumulated payout balance; reaching a higher verified volume threshold upgrades the loyalty tier and awards the tier-upgrade bonus (UC-12). |
+| BR-09 | A balance withdrawal request is eligible only when the requested amount does not exceed the available balance, meets the minimum withdrawal threshold, and the supplier profile/bank details are verified (UC-13). |
