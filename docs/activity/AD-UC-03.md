@@ -15,7 +15,7 @@
 | FRs covered | `FR-01-09`, `FR-01-10`, `FR-01-11`, `FR-01-12`, `FR-01-13`, `FR-01-14` |
 | Business rules applied | Profile-completeness rule inside `FR-01-09` and `FR-01-10`: a pickup request is accepted only when the supplier profile holds GPS and compliance data. No separate business-rule ID is listed in W1. |
 | Version / status | v0.1 · Draft |
-| Author | ReFeed Group D |
+| Author | ReFeed Group D - Linh |
 
 ## 1. Diagram
 
