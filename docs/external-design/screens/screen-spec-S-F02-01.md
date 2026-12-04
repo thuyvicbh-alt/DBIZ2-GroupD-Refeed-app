@@ -7,17 +7,19 @@
 | Actor | ReFeed Staff |
 | Priority | Must |
 | Feature | F-02 Collection Operations & Handover |
-| Activity diagrams | AD-UC-05 a1, s1–s3; SD-UC-05 (route proposal before confirmation) |
+| Diagrams | [AD-UC-05](../../activity/AD-UC-05.md) a1, s1–s3 and [SD-UC-05](../../use-case/SD-UC-05.md) |
 | Mockup images | `img/S-F02-01-default.png` (default), `img/S-F02-01-default-numbered.png`, four state images and four numbered state images (section 2) |
 | Frame width | 370px screen inside a 390 × 844 device frame; minimum 360px. The five supplied PNG exports are 1680 × 3120 pixels, including the surrounding margin and state caption; retained at their original size. |
 | Figma frame | Five supplied exports captioned "S-F02-01 · Trạng thái 1/5" through "5/5"; corresponding Figma node links were not supplied for these images. |
-| Status | Draft |
+| Status | Draft · W0/W1 reviewed at [3fead6e](https://github.com/thuyvicbh-alt/DBIZ2-GroupD-Refeed-app/tree/3fead6e707f5e4c01d313834b66c3c262fb095eb) |
 
 ## 1. Purpose
 
-**Shown when:** authorised ReFeed Staff open "Hàng chờ thu gom" from the Staff main menu or the pending-pickup drill-down on S-F06-01. The screen shows pending pickup requests for the selected collection area and date, their estimated quantities and waiting times, and available drivers and vehicles.
+Planning applies [W0 BR-04](../../function-list/w0-scope.md#business-rules) and [W1](../../function-list/w1-function-list.md) FR-02-01/02. FR-02-03 displays the same proposal on S-F02-02. [Screen Transition](../screen-transition.md#4-refeed-staff) identifies S-F06-01 as staff home.
 
-**The user leaves this screen when:** they select requests, obtain a proposed route and tap "Xem chi tiết" to review it on S-F02-02, or return to the Staff main menu. Route planning on this screen does not assign a driver or vehicle, change a pickup to Driver Assigned, or send a driver notification.
+**Shown when:** authorised ReFeed Staff open "Hàng chờ thu gom" from the dispatch shortcut or pending-pickup drill-down on S-F06-01, or return from S-F02-02. The screen shows pending pickup requests for the selected collection area and date, their estimated quantities and waiting times, and available drivers and vehicles.
+
+**The user leaves this screen when:** they select requests, obtain a proposed route and tap "Xem chi tiết" to review it on S-F02-02, or return to staff home S-F06-01. Route planning produces a proposal. Resource assignment, dispatch, pickup updates and driver notification begin after final confirmation on S-F02-02.
 
 ## 2. Mockup
 
@@ -58,13 +60,13 @@ Colours, fonts and corners are specified by the design tokens in
 | 12 | Estimated quantity | Text inside card | `pickup.estimated_volume_min`, `pickup.estimated_volume_max` | Conditional | Whole-kg range; minimum ≤ maximum; e.g. "30 - 50 kg"; do not convert to litres |
 | 13 | Selection summary | Fixed footer text | Selected count and sums of selected estimate bounds; "Đã chọn 2 điểm · 80 - 150 kg", "Đã chọn 0 điểm", or "Đang tải…" | Conditional | Default, Empty, Loading and Error; count selected requests only; while fetching show loading text without an invented zero count |
 | 14 | Lập tuyến | Primary button | Static: "Lập tuyến"; loading label "Đang tải hàng chờ…" | Conditional | Default, Empty, Loading and Error; enabled only with a nonempty, current, eligible selection and available planning inputs; disabled in Empty, Loading and Error; replaced by (20) in Success |
-| 15 | Return action | Secondary button | Empty: "Về menu nhân viên"; Success: "Về trang chủ" | Conditional | Empty and Success only; intended destination is Staff main menu; the Success label needs confirmation (section 9); no dispatch side effects |
+| 15 | Return action | Secondary button | Empty: "Về menu nhân viên"; Success: "Về trang chủ" | Conditional | Empty and Success only; both variants open staff home S-F06-01. The wording difference is recorded in §9 |
 | 16 | Empty message | Card with secondary button | Truck icon; "Chưa có yêu cầu đang chờ"; "Chọn khu vực khác hoặc tải lại danh sách."; "Tải lại danh sách" | Conditional | Shown only after a successful query returns no eligible requests; reload the active area, or choose another area |
 | 17 | Loading message | Text and skeleton cards | "Đang tải hàng chờ…" above three placeholder cards | Conditional | No interactive skeletons, queue totals or request selection; footer (13–14) also shows loading |
 | 18 | Error, retry and cache timestamp | Banner, secondary button and text | Warning icon; "Không tải được hàng chờ"; "Kiểm tra kết nối rồi tải lại danh sách."; "Tải lại danh sách"; `queue.loaded_at` as "Dữ liệu lúc 10:12 · 25/09/2026" | Conditional | Error only; keep the active area and cached selection; disable planning until the data is successfully refreshed |
 | 19 | Route-ready confirmation | Success card, summary card and guidance | Check icon; "Đã tạo tuyến"; `draft.area_name` · `draft.planning_date`; "Số điểm thu gom" / `draft.stop_count`; "Khối lượng ước tính" / summed estimate bounds; "Chưa phân tài xế. Chưa gửi thông báo."; next-step guidance | Conditional | Success only; example Hoàn Kiếm · 25/09/2026, 2 điểm, 80 - 150 kg; route proposal only, awaiting review and final dispatch confirmation |
 | 20 | Xem chi tiết | Primary button | Static label; returned draft-route reference | Success | Open the same proposed route on S-F02-02; do not create or dispatch a second route |
-| 21 | Back | Header icon button | Left chevron; accessible name "Về menu nhân viên" | Yes | At least 44 × 44px; present and usable in all five states; returns to Staff main menu as defined by Screen Transition |
+| 21 | Back | Header icon button | Left chevron; accessible name "Về trang chủ nhân viên" | Yes | At least 44 × 44px; present and usable in all five states; returns to staff home S-F06-01 |
 
 ## 4. States
 
@@ -82,33 +84,37 @@ Colours, fonts and corners are specified by the design tokens in
 |---|---|---|---|---|
 | 1 | Khu vực thu gom (4) | choose an authorised area | Update context; clear the old selection; fetch the new area's queue and resource inputs; show Loading, then Default, Empty or Error | stays |
 | 2 | Pickup card / checkbox (8–9) | tap while current data is available | Toggle that request once; update selected count, summed quantity bounds and planning-button eligibility; do not change its business status | stays |
-| 3 | Lập tuyến (14) | tap when enabled | Revalidate selected requests, date, area and capacity inputs; group demand within vehicle capacity and obtain the visiting order through the route-planning service; show Success when the proposal is ready; prevent duplicate submissions | stays (Success); subsequent "Xem chi tiết" opens S-F02-02 |
+| 3 | Lập tuyến (14) | tap when enabled | Revalidate request eligibility, date, area and planning capacity. Group eligible demand within the planner’s capacity under BR-04 (FR-02-01). Request an optimized stop order (FR-02-02) for a feasible group. If no group or usable order is available, keep the eligible selection and show planning feedback. Disable repeated submissions while waiting. | stays (proposal ready or planning error). “Xem chi tiết” opens S-F02-02. |
 | 4 | Tải lại danh sách (16 or 18) | tap | Reload the active-date, active-area queue and resource inputs; preserve selected IDs only if still eligible after revalidation; show the resulting state | stays |
-| 5 | Xem chi tiết (20) | tap in Success | Open the returned proposed route for reviewing stop order and selecting resources; final dispatch confirmation belongs there | S-F02-02 |
-| 6 | Về menu nhân viên / Về trang chủ (15) | tap in Empty or Success | Return without assignment, pickup-status changes or driver notification; Success wording remains open in section 9 | Staff main menu (existing role-menu node; no Screen ID assigned) |
+| 5 | Xem chi tiết (20) | tap in Success | Open the returned proposal and its optimized stop order for review (FR-02-03). | S-F02-02 |
+| 6 | Về menu nhân viên / Về trang chủ (15) | tap in Empty or Success | Return to staff home. A proposal on the queue remains unconfirmed. | S-F06-01 |
 | 7 | Queue list (8) | scroll | Reveal further pickup cards; keep the footer visible and the last card reachable above it | stays |
-| 8 | Back (21) | tap in any state | Return to the Staff main menu, including after entry from S-F06-01; ignore late fetch/planner navigation after leaving; no dispatch side effects | Staff main menu (existing role-menu node; no Screen ID assigned) |
+| 8 | Back (21) | tap in any state | Return to staff home. Ignore late fetch/planning results for the screen that was left. | S-F06-01 |
+| 9 | Return from route review / confirmed dispatch | open queue | Refresh the active queue and resource availability. After dispatch, any included pickups now Driver Assigned leave the Requested-only list. | stays |
 
 ## 6. Screen-level rules
 
 | Rule ID | Rule | Source |
 |---|---|---|
-| SR-001 | Only authorised ReFeed Staff may load the queue or request planning; area choices and pickup data follow their access permissions. | FR-06-03 |
+| SR-001 | Check staff permission for protected loads and planning requests. Limit input areas and requests to the user’s access and record a denied role check. | FR-06-04/05, screen access rule |
 | SR-002 | A proposal uses one active collection date and area. Revalidate eligibility before planning. Default pending eligibility is Requested only; broader status policy remains open. | FR-02-01; AD-UC-05; section 9 |
-| SR-003 | The queue summary counts all eligible requests in the active scope. The footer counts only selected requests. The selected cards in the Default illustration do not require automatic selection on entry. | FR-02-01; supplied Default mockup |
+| SR-003 | The queue summary counts all eligible requests in the active scope. The footer counts selected requests. Default illustrates a selection that staff have already made. | Screen design, supplied Default mockup |
 | SR-004 | Sum estimate minima and maxima separately in kg: the illustrated 30 - 50 kg and 50 - 100 kg yield 80 - 150 kg. Use the sum of upper bounds for capacity checking as a draft assumption until the demand-estimation policy is agreed. | UI conventions §2; FR-02-01; section 9 |
-| SR-005 | The collection service groups pickups within vehicle capacity before requesting an optimized visiting order from Google Maps. Resource counts alone do not prove feasibility; an infeasible proposal cannot proceed. | AD-UC-05 s1–s3; SD-UC-05 |
-| SR-006 | "Đã tạo tuyến" confirms a route proposal only. Driver/vehicle assignment, the Driver Assigned pickup status and driver notification occur only after the reviewed proposal is confirmed on S-F02-02. | AD-UC-05 confirmation gate; SD-UC-05; supplied Success mockup |
+| SR-005 | Group estimated demand within the planner’s capacity before requesting the optimized order from Google Maps. The total may equal capacity. Recheck the group against the confirmed vehicle on S-F02-02. | BR-04, FR-02-01/02, AD-UC-05 s1–s2 |
+| SR-006 | “Đã tạo tuyến” means the proposal is ready for S-F02-02 review. The post-confirmation sequence on S-F02-02 assigns resources, dispatches, updates included pickups and sends the notification. | FR-02-03 for review, FR-02-04–FR-02-07 for dispatch continuation |
 | SR-007 | Empty is a successful query with no eligible requests. A failed refresh is Error: show cache time, retain the cached selection for reference and disable "Lập tuyến" until refreshed. Do not present cached resource availability as current. | Supplied Empty and Error mockups; recovery behaviour specified for this screen |
 | SR-008 | While fetching, show the supplied skeletons and busy footer without fabricated counts. While a planning request is pending, prevent duplicate planning and retain the eligible selection; its detailed busy and failure presentation is not included in the five supplied images. | UI conventions §3; supplied Loading mockup; section 9 |
-| SR-009 | Header Back returns to Staff main menu as specified by Screen Transition, including when the screen was opened from S-F06-01. Return actions do not dispatch. Draft storage, expiry and reuse after leaving require confirmation. | Screen Transition §4; AD-UC-05 alternative end state; section 9 |
+| SR-009 | Back and the Empty/Success return actions open S-F06-01. Proposal storage, expiry and reuse after leaving remain open. | Screen Transition §4, AD-UC-05 §6 |
 
 ## 7. Linked requirements
 
 | FR ID | What this screen does for it |
 |---|---|
-| FR-02-01 | Shows pending pickups by area, estimated demand, waiting times and available resources; takes a selection and requests a capacity-constrained route proposal with an optimized visiting order. Opens S-F02-02 for review and dispatch confirmation. |
-| FR-06-03 | Restricts queue data, area choices and planning actions to authorised staff. |
+| FR-02-01 | Takes the area and pickup selection and groups pending pickups within vehicle capacity. The list, resource counts and filters are specified by the screen design. |
+| FR-02-02 | Uses the Google Maps integration (FR-02-02-INT) to obtain the optimized visiting order for the feasible group. |
+| FR-02-03 | Hands the same proposal to S-F02-02 for the full route display. |
+| FR-06-04 | Checks staff role permission for loading and planning. |
+| FR-06-05 | Records a denied protected action. |
 
 ## 8. Responsive and accessibility notes
 
@@ -125,9 +131,9 @@ Colours, fonts and corners are specified by the design tokens in
 | # | Question | Blocking? | Status |
 |---|---|---|---|
 | 1 | [NEEDS CLARIFICATION: should Success say "Đã tạo tuyến nháp" and "Xem tuyến nháp" to distinguish a proposal from confirmed dispatch?] | No for this spec | Open. Preserve the supplied "Đã tạo tuyến" and "Xem chi tiết"; the no-assignment/no-notification text and S-F02-02 review step define the current behaviour. |
-| 2 | [NEEDS CLARIFICATION: should Success "Về trang chủ" and Empty "Về menu nhân viên" share one label and destination? The Staff main menu also has no Screen ID in the Screen List.] | Yes for final navigation mapping | Open. Default: both return to the existing Staff main menu node, following the Back transition; do not silently substitute S-F06-01 or invent a Screen ID. |
+| 2 | Should both return labels be unified? | No | Empty “Về menu nhân viên” and Success “Về trang chủ” both open S-F06-01, per Screen Transition. The two mockup labels remain a copy decision. |
 | 3 | [NEEDS CLARIFICATION: which statuses qualify as pending, and what is the queue ordering and waiting-time rounding policy?] | Yes for queue implementation | Open. Default: Requested only, oldest `created_at` first, whole elapsed hours at the current data snapshot; confirm before implementation. |
-| 4 | [NEEDS CLARIFICATION: how are estimated quantity ranges converted into demand for vehicle-capacity checking, and which driver/vehicle availability rules apply?] | Yes for planner implementation | Open. Draft assumption: sum the upper bounds in kg; the example sums to 150 kg. No litre/kg conversion. Staff reviews/selects resources on S-F02-02; assignment remains behind final confirmation. |
+| 4 | How are quantity ranges converted to demand, and what vehicle-capacity input does the planner use before resource selection? | Yes for planner implementation | Upper-bound sum in kg is a draft assumption. W1 requires capacity-constrained grouping before optimization. Staff selects candidates in S-F02-02 and the chosen vehicle's capacity is rechecked there. The planner's capacity reference and availability rules need agreement. |
 | 5 | [NEEDS CLARIFICATION: what should staff see if planning fails, no grouping fits capacity, or the first queue load fails without cached data?] | Yes for complete failure handling | Open. These variants are not pictured. Default: explain the failure and allow recovery, retain still-eligible selection, prevent stale or infeasible planning, and perform no dispatch; final copy/layout remains to be designed. |
 | 6 | [NEEDS CLARIFICATION: is a route proposal stored before dispatch, and can it be recovered or reused after leaving this screen?] | Yes for draft lifecycle | Open in AD-UC-05. Do not claim the draft is saved, deleted or dispatched on return; the Success action opens the proposal returned by this planning attempt. |
 | 7 | [NEEDS CLARIFICATION: should the shared conventions document the supplied Back header and 1680 × 3120 export size, and do all raster colours match the token library?] | No for this spec | Open. Keep the supplied images and Back pattern unchanged; preserve the shared logical screen size and accessibility targets. Full token verification is pending. |
@@ -142,6 +148,6 @@ Colours, fonts and corners are specified by the design tokens in
 - [ ] Every colour in the mockups is a design token from ui-conventions.md.
 - [x] Every input element has a validation rule or an explicit "none".
 - [x] All five states are filled in.
-- [ ] Every navigation target is a Screen ID that exists in the Screen List (Staff main menu remains an unnamed role-menu node; section 9).
+- [x] Navigation targets use the current Screen List IDs.
 - [x] Every element that displays data names the field it displays.
 - [x] Every linked FR exists in the Function List; the queue/planning actions in AD-UC-05 a1, s1–s3 and SD-UC-05 are covered by interactions, with review and dispatch continuing on S-F02-02.

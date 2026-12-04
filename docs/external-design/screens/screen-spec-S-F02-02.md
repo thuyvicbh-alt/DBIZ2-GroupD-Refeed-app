@@ -7,23 +7,25 @@
 | Actor | ReFeed Staff |
 | Priority | Must |
 | Feature | F-02 Collection Operations & Handover |
-| Activity diagrams | AD-UC-05 a2, d1 and s4–s7; SD-UC-05 (review, confirm, assign driver/vehicle, save and dispatch, update included pickups, notify driver) |
+| Diagrams | [AD-UC-05](../../activity/AD-UC-05.md) s3, a2, d1, d4, s4–s7 and [SD-UC-05](../../use-case/SD-UC-05.md) |
 | Mockup images | `img/S-F02-02-default.png` (default), `img/S-F02-02-default-numbered.png`, four state images and four numbered state images (section 2) |
 | Frame width | 370px screen inside a 390 × 844 device frame (team convention). The five supplied exports are 1680 × 3120 pixels, including the surrounding margin and state caption. |
 | Figma frame | Supplied exports captioned "S-F02-02 · Trạng thái 1/5" to "S-F02-02 · Trạng thái 5/5"; these five images are the visual reference for this spec. Exact Figma frame/node not supplied. |
-| Status | Draft |
+| Status | Draft · W0/W1 reviewed at [3fead6e](https://github.com/thuyvicbh-alt/DBIZ2-GroupD-Refeed-app/tree/3fead6e707f5e4c01d313834b66c3c262fb095eb) |
 
 ## 1. Purpose
 
+This screen displays the S-F02-01 proposal (FR-02-03) and handles confirmation through notification (FR-02-04–FR-02-07) in [W1](../../function-list/w1-function-list.md). [W0 BR-04](../../function-list/w0-scope.md#business-rules) requires the estimated demand to fit the selected vehicle at final confirmation. [Screen Transition](../screen-transition.md#4-refeed-staff) shows queue entry and return.
+
 **Shown when:** authorised ReFeed staff open a proposed route from S-F02-01 after selecting pickup requests and requesting a route plan. They review the area, collection date, estimated quantity, vehicle capacity and optimized visiting order, then select or review a candidate driver and vehicle before dispatch.
 
-**The user leaves this screen when:** they return to S-F02-01 using Back, or tap "Về hàng chờ thu gom" in Empty or Success. "Xác nhận" opens the dispatch confirmation modal on this screen; only the final modal action assigns the driver/vehicle, saves and dispatches the route, updates included pickup statuses and notifies the driver.
+**The user leaves this screen when:** they return to S-F02-01 using Back, or tap "Về hàng chờ thu gom" in Empty or Success. “Xác nhận” opens the dispatch confirmation modal. The final “Điều phối tuyến” action submits the confirmed proposal for assignment, dispatch, pickup status updates and driver notification.
 
 ## 2. Mockup
 
 ![S-F02-02](img/S-F02-02-default.png)
 
-**Numbered:** each number is the # of the element inventory in section 3. Back (1), the header (2–3) and device status bar (22) appear in all five states. Default shows the capacity summary (4), ordered stops (5–9), map action (10), driver/vehicle selectors (11–12) and enabled confirmation button (13). Empty shows the empty message (15) and return button (14); Loading shows placeholders (16) and disabled button (13). Error shows the message (17), vehicle selector (12) before driver (11), the retained ordered stops (5–9) and disabled button (13); the capacity summary and map action are absent. Success replaces the review form with the dispatch confirmation (18), summary (19), assigned-pickups card (20), notification banner (21) and return button (14). Repeated stop elements are numbered on their first occurrence. Modal-only elements (23–25) are specified in section 5 and are not pictured in the five supplied states. Numbers and leaders are documentation annotations on copies of the supplied images; the caption below the phone is not product UI.
+**Numbered:** each number is the # of the element inventory in section 3. Back (1), the header (2–3) and device status bar (22) appear in all five states. Default shows the capacity summary (4), ordered stops (5–9), map action (10), driver/vehicle selectors (11–12) and enabled confirmation button (13). Empty shows the empty message (15) and return button (14); Loading shows placeholders (16) and disabled button (13). Error shows the message (17), vehicle selector (12) before driver (11), the retained ordered stops (5–9) and disabled button (13); the capacity summary and map action are absent. Success replaces the review form with the dispatch confirmation (18), summary (19), assigned-pickups card (20), notification banner (21) and return button (14). Repeated stop elements are numbered on their first occurrence. The separate dispatch overlay below shows modal elements (23–25). Numbers and leaders are documentation annotations on copies of the supplied images; the caption below the phone is not product UI.
 
 | Default, numbered | Empty, numbered | Loading, numbered | Error, numbered | Success, numbered |
 |---|---|---|---|---|
@@ -36,9 +38,10 @@
 | Loading | [`img/S-F02-02-loading.png`](img/S-F02-02-loading.png) |
 | Error | [`img/S-F02-02-error.png`](img/S-F02-02-error.png) (the selected vehicle is no longer available) |
 | Success | [`img/S-F02-02-success.png`](img/S-F02-02-success.png) (route dispatched and driver notification sent) |
+| Dispatch modal | [`img/S-F02-02-dispatch-modal.png`](img/S-F02-02-dispatch-modal.png) |
 
 Colours, fonts and corners follow the design tokens in
-[ui-conventions.md](../ui-conventions.md#6-design-tokens). The supplied images and Vietnamese wording are preserved. The generic label "Xác nhận", the Back-header pattern and the loading layout differ from the shared component guidance; section 9 records these points for review. IDs, dates, quantities and resource names shown below are mockup examples.
+[ui-conventions.md](../ui-conventions.md#6-design-tokens). The five state images and the separate modal use different parent-screen titles, confirmation labels and sample driver names. See §5 and §9 for the visual references. IDs, dates, quantities and driver names are mockup examples.
 
 ## 3. Element inventory
 
@@ -66,9 +69,9 @@ Colours, fonts and corners follow the design tokens in
 | 20 | Assigned pickups | Card with status badge | truck icon + "Đã phân tài xế"; included `pickup.id` values, example "PK-00125 · PK-00126" | No | reflects confirmed `pickup.status = Driver Assigned` for included pickups only |
 | 21 | Driver notification result | Success banner | check icon; "Đã gửi thông báo cho tài xế" — "Tài xế mở tuyến được giao để bắt đầu thu gom."; `dispatch.notification_status` | No | show the green sent message only after the system confirms sending; it does not mean the driver has read or accepted the route |
 | 22 | Status bar | Device chrome | static mockup time "10:31", three dots and the vertical battery indicator | Yes | none; device chrome, not route data |
-| 23 | Dispatch confirmation modal | Modal | "Xác nhận tuyến và điều phối?"; reviewed route, quantity/capacity, selected driver and vehicle; consequence described in section 5 | No | opens from #13; no dispatch on opening; summary matches the current proposal; not pictured in supplied states |
-| 24 | Về xem lại tuyến | Modal secondary button | draft static label | No | none; closes the modal without dispatching; available before submission begins |
-| 25 | Điều phối tuyến | Modal primary button | draft static label | No | revalidate current proposal, pickup eligibility, capacity, driver and vehicle; single submission; disable while the outcome is pending |
+| 23 | Dispatch confirmation modal | Modal | "Xác nhận tuyến và điều phối?"; reviewed route, quantity/capacity, selected driver and vehicle; consequence described in section 5 | No | opens from #13; no dispatch on opening; summary matches the current proposal, as illustrated by the separate modal mockup |
+| 24 | Về xem lại tuyến | Modal secondary button | static label | No | none; closes the modal without dispatching; available before submission begins |
+| 25 | Điều phối tuyến | Modal primary button | static label | No | revalidate current proposal, pickup eligibility, capacity, driver and vehicle; single submission; disable while the outcome is pending |
 
 ## 4. States
 
@@ -78,21 +81,23 @@ Colours, fonts and corners follow the design tokens in
 | Empty (no data) | Same title; context "Chưa chọn tuyến"; route-icon card "Chưa có tuyến để xem" — "Chọn yêu cầu từ hàng chờ trước."; footer "Về hàng chờ thu gom"; no capacity card, stops, map link, resource selectors or confirmation button | Screen opened without a valid proposal or the selected proposal is no longer available |
 | Loading | Same title and known context "Hoàn Kiếm · 25/09/2026 · 2 điểm"; "Đang tải tuyến..."; four cards of grey placeholders; "Xác nhận" disabled | Route details or candidate resources are being fetched; this supplied image depicts initial loading, not a dispatch result |
 | Error | Same title/context; red banner "Xe không còn sẵn sàng" — "Xe 29C-123.45 đã được sử dụng. Chọn lại xe trước khi điều phối."; "Xe và sức chứa" selector reset to "Chọn xe đang sẵn sàng", followed by the retained driver D018 · Trịnh Trần Phương Tuấn; same two ordered stops and estimates; "Xác nhận" disabled. Capacity summary and map link are not shown. | Availability validation rejects the previously selected vehicle before dispatch is committed |
-| Success / confirmation | Same title/context; check mark, "Điều phối tuyến thành công" — "RT-00125 · Hoàn Kiếm · 25/09/2026"; summary: Số điểm thu gom 2 điểm, Ước tính cả tuyến 80 - 150 kg, Tài xế D018 · Trịnh Trần Phương Tuấn, Xe 29C-123.45; truck badge "Đã phân tài xế" with PK-00125 · PK-00126; green banner "Đã gửi thông báo cho tài xế" — "Tài xế mở tuyến được giao để bắt đầu thu gom."; footer "Về hàng chờ thu gom"; no editable selectors or confirmation button | The route and assignments are saved and dispatched, included pickups are updated to Driver Assigned, and sending the notification is confirmed (FR-02-01) |
+| Success / confirmation | Same title/context; check mark, "Điều phối tuyến thành công" — "RT-00125 · Hoàn Kiếm · 25/09/2026"; summary: Số điểm thu gom 2 điểm, Ước tính cả tuyến 80 - 150 kg, Tài xế D018 · Trịnh Trần Phương Tuấn, Xe 29C-123.45; truck badge "Đã phân tài xế" with PK-00125 · PK-00126; green banner "Đã gửi thông báo cho tài xế" — "Tài xế mở tuyến được giao để bắt đầu thu gom."; footer "Về hàng chờ thu gom"; no editable selectors or confirmation button | Full success fixture: assignment, dispatch, and included-pickup updates are confirmed (FR-02-04–FR-02-06), and FR-02-07 has confirmed sending the notification. |
+
+If sending fails after confirmed dispatch, retain the route summary and pickup badges and show separate notification feedback in place of the “Đã gửi thông báo cho tài xế” banner. This variant has no supplied mockup.
 
 ## 5. Interactions and navigation
 
-**Dispatch modal:** the Screen List and UI conventions require "Xác nhận tuyến và điều phối?" as an overlay on this screen. The five supplied images do not show it. Draft summary: "Hoàn Kiếm · 25/09/2026 · 2 điểm", "Ước tính 80 - 150 kg · Sức chứa 250,0 kg", "D018 · Trịnh Trần Phương Tuấn", "Xe 29C-123.45". Draft consequence: "Hai yêu cầu sẽ chuyển sang Đã phân tài xế. Hệ thống sẽ gửi thông báo cho tài xế." Secondary "Về xem lại tuyến"; primary "Điều phối tuyến". Values and pickup count come from the current proposal. Modal copy/layout remain open question 2.
+**Dispatch modal (separate mockup in §2).** “Xác nhận tuyến và điều phối?” summarises “Hoàn Kiếm · 25/09/2026”, “2 điểm · 80 - 150 kg”, “Sức chứa 250,0 kg”, the selected driver and vehicle. It explains the pickup status change to “Đã phân tài xế” and that the system sends a notification. “Về xem lại tuyến” closes it and “Điều phối tuyến” submits. Bind all summary values to the current proposal and candidate resources. The modal fixture shows D018 · Nguyễn Văn An. The review-state fixtures show D018 · Trịnh Trần Phương Tuấn. Use the actual selected driver record.
 
 | # | Element | User action | System response | Goes to screen |
 |---|---|---|---|---|
-| 1 | Ordered stop list | view / scroll | Shows the optimized order, supplier names, pickup IDs, appointments and quantity ranges; no manual reorder control is supplied | stays |
+| 1 | Ordered stop list | view / scroll | Display the returned route proposal (FR-02-03) using the optimized order from FR-02-02. Show supplier names, pickup IDs, appointments and quantity ranges. | stays |
 | 2 | Xem bản đồ tuyến | tap | Opens a map overlay for the same ordered stops; closing returns to the review; a map failure leaves the text list usable | stays (overlay) |
 | 3 | Driver selector | choose | Updates the candidate driver; does not assign or notify the driver yet | stays |
 | 4 | Vehicle and capacity selector | choose | Updates the candidate vehicle and capacity check; in Error, replaces the rejected vehicle. After successful revalidation, restores the review and enables confirmation if all conditions are satisfied | stays (Default or Error) |
 | 5 | Xác nhận | tap | Opens "Xác nhận tuyến và điều phối?" with the current summary and consequences | stays (modal) |
 | 6 | Về xem lại tuyến / modal close / Escape | dismiss before submission | Closes the modal; candidate selections remain available for review; no assignment, dispatch, pickup-status update or notification occurs | stays |
-| 7 | Điều phối tuyến (modal) | tap | Revalidates the proposal, included pickups and resources; assigns driver/vehicle, saves and dispatches the route, updates included pickups to Driver Assigned and sends the driver notification (FR-02-01). Keeps reviewed context with a busy action while submitting, then shows Success or the relevant error | stays (submitting, then Success or Error) |
+| 7 | Điều phối tuyến (modal) | tap | Submit once. Recheck proposal, pickup eligibility, resource availability and BR-04 capacity on the server. If valid, assign driver/vehicle (FR-02-04), save and dispatch (FR-02-05), set included pickups to Driver Assigned (FR-02-06), then send the driver notification (FR-02-07). Keep the reviewed context until a result is confirmed. | stays (submitting, then Success or the relevant error) |
 | 8 | Về hàng chờ thu gom | tap (Empty or Success) | Opens the queue; after Success, refreshes pickup statuses and resource availability without repeating dispatch | S-F02-01 |
 | 9 | Back | tap when no modal/submission blocks the parent screen | Returns to the queue. Before final confirmation, performs no dispatch; after Success, does not undo or repeat dispatch. During initial fetching, ignores late results for the screen being left | S-F02-01 |
 
@@ -102,23 +107,30 @@ The driver's next use case begins when they open the dispatch notification and s
 
 | Rule ID | Rule | Source |
 |---|---|---|
-| SR-001 | Only authenticated ReFeed staff with route-planning/dispatch permission may access this screen or confirm a dispatch. Denied protected actions are recorded. | FR-06-03 |
-| SR-002 | Reviewing stops, opening the map, selecting candidates, opening/dismissing the modal and returning before final confirmation do not assign resources, dispatch, update pickup statuses or notify a driver. | FR-02-01; AD-UC-05 d1 [no]; SD-UC-05 |
-| SR-003 | Route estimates sum the included pickup ranges: 30 + 50 = 80 kg minimum and 50 + 100 = 150 kg maximum in the supplied example. Demand must fit the selected vehicle's capacity. The draft check compares the upper bound, 150 kg, with 250,0 kg; the estimator policy remains open. | FR-02-01; AD-UC-05 s1; supplied Default; section 9 |
-| SR-004 | "Xác nhận" requires a loaded, valid proposal, at least one included stop, an eligible driver, an available vehicle and sufficient capacity. Resource availability and pickup eligibility are checked again on final submission; an unavailable vehicle is cleared and confirmation stays disabled until corrected. | FR-02-01; supplied Error; draft validation/recovery rule, AD-UC-05 §6 |
-| SR-005 | Dispatch always goes through the confirmation modal. Only its final action commits assignment, route dispatch, included pickup-status updates and driver notification. While submission is pending, prevent repeated submission and keep the background controls inert. | Screen List (modals); ui-conventions §3; AD-UC-05 d1 [yes], s4–s7 |
-| SR-006 | Use the optimized stop order returned for the proposal. Update only the pickups included in the confirmed route to Driver Assigned ("Đã phân tài xế"); do not change unrelated pickups. No manual reordering is specified by the supplied UI. | FR-02-01; AD-UC-05 s2, s6; SD-UC-05 |
+| SR-001 | Require authenticated staff with route review/dispatch permission. Record a denied protected action through the shared access control. | FR-06-04, FR-06-05 |
+| SR-002 | Review actions and pre-confirmation candidate selections leave the route as a proposal. The four dispatch functions require final confirmation. | FR-02-03–FR-02-07, AD-UC-05 d1, SD-UC-05 |
+| SR-003 | Route estimates sum the included pickup ranges: 30 + 50 = 80 kg minimum and 50 + 100 = 150 kg maximum in the supplied example. Total estimated demand can equal the selected vehicle’s capacity. The draft estimator compares 150 kg with 250,0 kg; the estimator policy remains open. | BR-04; FR-02-01/04; AD-UC-05 d4; section 9 |
+| SR-004 | Enable confirmation for a loaded proposal with included stops, eligible driver, available vehicle and sufficient capacity. Recheck both resources and pickup eligibility on final submission. Clear an unavailable vehicle and keep confirmation disabled until corrected. | BR-04, FR-02-04/05, pictured Error, AD-UC-05 d4 |
+| SR-005 | Require the confirmation overlay. Its final action initiates assignment, dispatch, pickup updates and notification. Keep background controls inert and disable repeated submission while pending. | FR-02-04–FR-02-07, Screen List, AD-UC-05 d1 [yes] |
+| SR-006 | Display the optimized stop order returned for review. After confirmed dispatch set only included pickups to Driver Assigned (“Đã phân tài xế”). This locks those pickup requests against supplier rescheduling and cancellation. | FR-02-02/03/06, BR-03, AD-UC-05 s2/s3/s6 |
 | SR-007 | Show route-dispatch success only after the route, assignments and included pickup-status updates are confirmed. If the commit outcome is unknown, check the existing result before retrying; do not create another route to resolve an unknown result. Transaction and request-identity details remain open. | SD-UC-05; draft recovery rule, section 9 |
-| SR-008 | "Đã gửi thông báo cho tài xế" requires a confirmed send result. If sending fails after dispatch, retain the dispatched route and distinguish notification failure from dispatch failure; recovery must not dispatch the route again. | FR-02-01; AD-UC-05 s7 and §6 question 3; draft recovery rule |
-| SR-009 | Back and "Về hàng chờ thu gom" open S-F02-01. Closing an overlay stays on S-F02-02. Returning after Success refreshes the queue and does not undo dispatch; unconfirmed-draft retention is not promised. | Screen Transition §4; AD-UC-05 d1 [no] and §6 question 1 |
+| SR-008 | Show “Đã gửi thông báo cho tài xế” after confirmed sending. If notification fails after dispatch, retain the dispatched route and distinguish the notification error. The recovery policy remains open in §9. | FR-02-07, AD-UC-05 §6 question 3 |
+| SR-009 | Back and "Về hàng chờ thu gom" open S-F02-01. Closing an overlay stays on S-F02-02. Returning after Success refreshes the queue and does not undo dispatch; unconfirmed-draft retention is not promised. | Screen Transition §4; AD-UC-05 d1 [leave without confirming] and §6 question 1 |
 | SR-010 | Availability, assignment and notification results use text and icons as well as colour. Loading placeholders are non-interactive. The footer is fixed above the safe area and content scrolls above it. | ui-conventions §§3, 5; supplied five states |
 
 ## 7. Linked requirements
 
 | FR ID | What this screen does for it |
 |---|---|
-| FR-02-01 | Shows the proposed route, summed pickup estimates, capacity, optimized visiting order and candidate resources; captures staff confirmation; assigns driver/vehicle, saves and dispatches the route, updates included pickups to Driver Assigned and notifies the assigned driver |
-| FR-06-03 | Restricts route review and dispatch to authorised ReFeed staff and enforces permission checks for protected actions |
+| FR-02-01 | Uses the capacity constraint from planning and rechecks that demand fits the vehicle selected for dispatch. |
+| FR-02-02 | Receives the proposed optimized visiting order from planning. |
+| FR-02-03 | Displays the route proposal, ordered stops and estimated quantities for review. |
+| FR-02-04 | Captures final confirmation and assigns the selected driver and vehicle. |
+| FR-02-05 | Saves and dispatches the confirmed route with assigned resources. |
+| FR-02-06 | Sets included pickups to Driver Assigned after dispatch. |
+| FR-02-07 | Notifies the assigned driver and displays the confirmed send result. |
+| FR-06-04 | Checks staff access to protected review and dispatch actions. |
+| FR-06-05 | Records denied protected actions through the shared control. |
 
 ## 8. Responsive and accessibility notes
 
@@ -133,8 +145,8 @@ The driver's next use case begins when they open the dispatch notification and s
 
 | # | Question | Blocking? | Status |
 |---|---|---|---|
-| 1 | [NEEDS CLARIFICATION: the supplied primary label is "Xác nhận", while ui-conventions §1 requires a specific verb + object. Should it become "Xem xác nhận điều phối"?] | No for this draft; yes for final action wording | Open. Preserve "Xác nhận" in these supplied mockups; it opens the confirmation modal and does not dispatch immediately. |
-| 2 | [NEEDS CLARIFICATION: the five supplied images do not show the dispatch confirmation modal. Are its summary, consequence, action labels and layout approved?] | No for this draft; yes for final modal design | Open. The modal is required by the Screen List and ui-conventions; section 5 supplies draft copy, not a supplied modal mockup. |
+| 1 | Which title and pre-modal button label should the visual designs share? | No for the flow | State images show “Chi tiết tuyến thu gom” and “Xác nhận”. The modal backdrop shows “Xem lại tuyến” and “Xem xác nhận điều phối”. Both pre-modal actions open the same confirmation overlay. Final shared wording remains open. |
+| 2 | What is the visual reference for dispatch confirmation? | No | The separate dispatch PNG provides title, summary, consequence and actions in §5. Driver names in the state and modal mocks differ. The displayed identity comes from the selected driver record. |
 | 3 | [NEEDS CLARIFICATION: how long is an unconfirmed proposal retained, and can staff return to it after leaving?] | Yes for draft persistence | Open. Leaving before confirmation performs no dispatch; saved-draft retention or restoration is not promised. |
 | 4 | [NEEDS CLARIFICATION: which pickup statuses are eligible, how are driver/vehicle candidates chosen, and which availability constraints apply?] | Yes for detailed selection rules | Open. Pending pickups and candidate resources are inputs; staff reviews/selects here and the server revalidates eligibility/availability before dispatch. |
 | 5 | [NEEDS CLARIFICATION: should capacity planning always use the sum of estimated upper bounds in kg?] | Yes for planner implementation | Open. Draft uses 150 kg against 250,0 kg in this example; use the same unit and do not infer litre-to-kg conversion. |

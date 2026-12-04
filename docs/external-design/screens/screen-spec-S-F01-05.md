@@ -5,17 +5,19 @@
 | Screen ID | S-F01-05 |
 | Screen name | Pickup request detail |
 | Actor | Supplier |
-| Priority | Should |
+| Priority | Must in Screen List · Should for status and management in W4 · Could for live tracking/ETA in W4 |
 | Feature | F-01 Supplier Onboarding & Pickup Management |
-| Activity diagrams | AD-UC-04 (view, reschedule, cancel and dispatch-lock branches); SD-UC-04; W1 FR-01-04, FR-01-05 |
+| Activity diagrams | [AD-UC-04](../../activity/AD-UC-04.md) and [SD-UC-04](../../use-case/SD-UC-04.md), W1 FR-01-15–FR-01-20 |
 | Mockup images | `img/S-F01-05-default.png` (default), `img/S-F01-05-default-numbered.png`, four state images and four numbered state images (section 2) |
 | Frame width | 370px screen inside a 390 × 844 device frame (team convention). The five supplied exports are 1680 × 3120 pixels, including the surrounding margin and state caption. |
 | Figma frame | ReFeed APP: supplied exports captioned "S-F01-05 · Trạng thái 1/5" to "S-F01-05 · Trạng thái 5/5"; the five supplied images are the visual reference for this spec |
-| Status | Draft |
+| Status | Draft · W0/W1 reviewed at [3fead6e](https://github.com/thuyvicbh-alt/DBIZ2-GroupD-Refeed-app/tree/3fead6e707f5e4c01d313834b66c3c262fb095eb) |
 
 ## 1. Purpose
 
-**Shown when:** the supplier selects an own pickup request on S-F01-04, or returns from S-F01-03 after rescheduling it. The screen shows the selected request's current status, collection appointment, pickup location, estimated quantity, assigned driver/vehicle when available and last update.
+Navigation follows the [Screen List](../screen-list.md) and [Screen Transition](../screen-transition.md#1-supplier). [W0 BR-03](../../function-list/w0-scope.md#business-rules) is the modification rule used by this spec. AD-UC-04’s BR-01-PICKUP-CANCELLATION label names the same behaviour using an older rule identifier. The catalogue marks the screen Must. [W4](../../function-list/w4-priorities.md) ranks FR-01-15–FR-01-19 Should and live tracking/ETA (FR-01-20) Could.
+
+**Shown when:** the supplier selects their request on S-F01-04, opens the next-pickup shortcut on S-F00-02, or returns from S-F01-03 after rescheduling. The screen shows the selected request's current status, collection appointment, pickup location, estimated quantity, assigned driver/vehicle when available and last update.
 
 **The user leaves this screen when:** they return to S-F01-04 using Back or "Về danh sách yêu cầu", open S-F01-03 through "Đổi lịch thu gom", or select another area in the bottom navigation. Cancellation is confirmed in a modal on this screen and then shown as Success; it is not a separate screen.
 
@@ -23,7 +25,7 @@
 
 ![S-F01-05](img/S-F01-05-default.png)
 
-**Numbered:** each number is the # of the element inventory in section 3. Back (23), the header (1–3) and bottom navigation (14) appear in all five states. Empty message (15), Loading placeholders (16), Dispatch-lock message (17) and Cancellation confirmation (18) appear on their respective state images. Default includes management buttons (11–12); Empty and Success have the return button (13). Success replaces the four-step timeline (5) with a terminal cancellation note and omits the assignment card (9). The cancellation modal summary and controls (19–22) are specified in section 5 but are not pictured in the five supplied states. Numbers and leaders are documentation annotations added to copies of the supplied images; the caption below the phone is not product UI.
+**Numbered:** each number is the # of the element inventory in section 3. Back (23), the header (1–3) and bottom navigation (14) appear in all five states. Empty message (15), Loading placeholders (16), Dispatch-lock message (17) and Cancellation confirmation (18) appear on their respective state images. Default includes management buttons (11–12); Empty and Success have the return button (13). Success replaces the four-step timeline (5) with a terminal cancellation note and omits the assignment card (9). The separate cancellation overlay below shows the modal summary and controls (19–22). Numbers and leaders are documentation annotations added to copies of the supplied images; the caption below the phone is not product UI.
 
 | Default, numbered | Empty, numbered | Loading, numbered | Error, numbered | Success, numbered |
 |---|---|---|---|---|
@@ -36,9 +38,10 @@
 | Loading | [`img/S-F01-05-loading.png`](img/S-F01-05-loading.png) |
 | Error | [`img/S-F01-05-error.png`](img/S-F01-05-error.png) (the request has been dispatched, so rescheduling and cancellation are locked) |
 | Success | [`img/S-F01-05-success.png`](img/S-F01-05-success.png) (cancellation has been confirmed) |
+| Cancellation modal | [`img/S-F01-05-cancel-modal.png`](img/S-F01-05-cancel-modal.png) |
 
 Colours, fonts and corners follow the design tokens in
-[ui-conventions.md](../ui-conventions.md#6-design-tokens). The supplied images highlight "Trang chủ" and use "Ví của tôi" in the bottom navigation. Default labels the origin card "Điểm thu gom", while Error and Success use "Điểm phát sinh (Point-of-Origin)". These differences are recorded in section 9; the supplied images and wording are preserved.
+[ui-conventions.md](../ui-conventions.md#6-design-tokens). The five state images show Trang chủ selected. The expected section is Thu gom. This spec uses Ví của tôi, the label on the current Supplier home and wallet. The shared UI conventions still use Tích lũy. The cancellation overlay uses the Thu gom selected state and the older wallet label. The location label varies across the state images (see §9).
 
 ## 3. Element inventory
 
@@ -47,7 +50,7 @@ Colours, fonts and corners follow the design tokens in
 | 1 | Status bar | Device chrome | static mockup time "10:31", three dots and the small vertical battery indicator | Yes | none; device chrome, not pickup data |
 | 2 | Title | Header | static: "Chi tiết yêu cầu" | Yes | none; Back #23 immediately to its left |
 | 3 | Context line | Text | `pickup.id` · `supplier.id`; example "PK-00125 · SUP-00125" | Yes | `PK-` / `SUP-` + 5 digits; retain only identifiers already known to the signed-in user while fetching |
-| 4 | Current status | Card with badge and explanation | `pickup.status`; Requested: "Đã gửi yêu cầu" / "ReFeed đang sắp xếp chuyến thu gom"; Driver Assigned: "Đã phân tài xế" / "Tài xế đang chuẩn bị thu gom"; Cancelled: "Đã hủy" / "Yêu cầu sẽ không được điều phối" | No | actual recorded status; text + icon + colour |
+| 4 | Current status | Card with badge and explanation | `pickup.status` maps Requested to “Đã gửi yêu cầu”, Driver Assigned to “Đã phân tài xế”, Arrived to “Đã đến”, Completed to “Hoàn tất” and Cancelled to “Đã hủy”. | No | Show the recorded status with text and icon. |
 | 5 | Pickup progress | Timeline / terminal note | "Đã gửi" → "Phân tài xế" → "Đã đến" → "Hoàn tất"; after cancellation: "Yêu cầu kết thúc sau khi bạn hủy" | No | highlight only the recorded step; cancellation is a separate terminal branch, not completed progress |
 | 6 | Collection appointment | Card | "Lịch thu gom"; `pickup.scheduled_date` · `pickup.time_window` | No | `dd/MM/yyyy · HH:mm–HH:mm`; retained after cancellation as historical information |
 | 7 | Pickup location | Card / text | `supplier.business_name`, `pickup.location.address`; Default label "Điểm thu gom"; Error/Success label "Điểm phát sinh (Point-of-Origin)" | No | show the selected request's location; label consistency remains open question 3 |
@@ -75,53 +78,59 @@ Colours, fonts and corners follow the design tokens in
 | Default | Header "Chi tiết yêu cầu", "PK-00125 · SUP-00125", and Back. Status "Đã gửi yêu cầu" — "ReFeed đang sắp xếp chuyến thu gom". Four-step progress with only "Đã gửi" checked. "Lịch thu gom": 25/09/2026 · 08:00–10:00. "Điểm thu gom": Quán Phở Hàng Bài, 12 Hàng Bài, Hoàn Kiếm, "Ước tính 30 - 50 kg · Không có ghi chú". Assignment card "Tài xế và xe" — "Chưa phân tài xế và xe". "Cập nhật 10:12 · 24/09/2026". Outlined "Đổi lịch thu gom" and "Hủy yêu cầu thu gom" above bottom navigation; no footer return button. | Own request loaded successfully with status Requested |
 | Empty (no data) | Same header and known ID context. Document-icon card "Không tìm thấy yêu cầu" — "Yêu cầu không còn khả dụng. Về danh sách để chọn lại." No status, progress, appointment, location or assignment cards. Footer "Về danh sách yêu cầu" and bottom navigation remain. | Request lookup confirms that the selected record is missing or unavailable to this supplier |
 | Loading | Same header and known IDs; "Đang tải chi tiết yêu cầu…" and three grey skeleton cards. No status, progress, management buttons or footer return button. Back and bottom navigation remain available while fetching. | Selected request details are being fetched or refreshed |
-| Error | Red alert "Yêu cầu đã được điều phối" — "Bạn không thể đổi lịch hoặc hủy yêu cầu lúc này." Status "Đã phân tài xế" — "Tài xế đang chuẩn bị thu gom". Assignment card is placed before progress: D018 · Nguyễn Văn An, Xe 29C-123.45, "Cập nhật 10:24 · 25/09/2026". Progress highlights Đã gửi and Phân tài xế; later steps remain grey. Appointment remains 25/09/2026 · 08:00–10:00; location card label is "Điểm phát sinh (Point-of-Origin)" with the same supplier, address and 30 - 50 kg estimate. Edit/cancel and footer return buttons are absent; Back and bottom navigation remain. | A reschedule/cancel attempt is rejected because dispatch has locked the request (AD-UC-04 d2 [no]) |
+| Error | Red alert "Yêu cầu đã được điều phối" — "Bạn không thể đổi lịch hoặc hủy yêu cầu lúc này." Status "Đã phân tài xế" — "Tài xế đang chuẩn bị thu gom". Assignment card is placed before progress: D018 · Nguyễn Văn An, Xe 29C-123.45, "Cập nhật 10:24 · 25/09/2026". Progress highlights Đã gửi and Phân tài xế; later steps remain grey. Appointment remains 25/09/2026 · 08:00–10:00; location card label is "Điểm phát sinh (Point-of-Origin)" with the same supplier, address and 30 - 50 kg estimate. Edit/cancel and footer return buttons are absent; Back and bottom navigation remain. | A reschedule/cancel attempt is rejected because dispatch has locked the request (BR-03, FR-01-16, AD-UC-04 d2 [no]) |
 | Success / confirmation | Green banner "Đã hủy yêu cầu thu gom" — "PK-00125 · 10:31 · 24/09/2026". Status card "Đã hủy" — "Yêu cầu sẽ không được điều phối"; terminal note "Yêu cầu kết thúc sau khi bạn hủy" replaces the four-step timeline. Appointment remains 25/09/2026 · 08:00–10:00 as historical data. "Điểm phát sinh (Point-of-Origin)" retains the supplier, address, estimate and notes. "Đã hủy lúc 10:31 · 24/09/2026"; no assignment or management buttons. Footer "Về danh sách yêu cầu" and bottom navigation remain. | Cancellation is confirmed and the request is saved as Cancelled |
 
-The mockups illustrate alternative outcomes for the same example ID, not a chronological sequence: the cancellation fixture is dated 24/09/2026, while the dispatch-lock fixture is dated 25/09/2026. The five UI states do not introduce new pickup statuses.
+The cancellation fixture (24/09/2026) and dispatch-lock fixture (25/09/2026) illustrate different outcomes for the same example ID. For detail-fetch failures, use the shared load-error and retry convention. Reserve “Không tìm thấy yêu cầu” for a confirmed unavailable record and the dispatch-lock message for a rejected modification. The transport-error presentation has no dedicated mockup.
 
 ## 5. Interactions and navigation
 
-**Cancellation modal (not included in the five supplied images):** title "Hủy yêu cầu thu gom?"; summary #19 identifies PK-00125, 25/09/2026 and khung giờ 08:00–10:00. Body: "Yêu cầu sẽ không được đưa vào lịch điều phối. Bạn có thể đặt lịch thu gom mới sau này." Secondary "Về chi tiết yêu cầu"; destructive "Hủy yêu cầu thu gom". This specifies the cancellation overlay required by the Screen List; final visual/copy confirmation is recorded in section 9.
+**Cancellation modal (separate mockup in §2).** title "Hủy yêu cầu thu gom?"; summary #19 identifies PK-00125, 25/09/2026 and khung giờ 08:00–10:00. Body: "Yêu cầu sẽ không được đưa vào lịch điều phối. Bạn có thể đặt lịch thu gom mới sau này." Secondary "Về chi tiết yêu cầu"; destructive "Hủy yêu cầu thu gom". The modal copy and action labels follow the separate mockup. The summary uses the selected request's values.
 
 | # | Element | User action | System response | Goes to screen |
 |---|---|---|---|---|
-| 1 | Request details | open / return from rescheduling | Fetches the own request's current status, appointment, location, assignment and last update; determines eligible actions | stays (loading, then default, empty or error) |
-| 2 | Đổi lịch thu gom | tap (Requested) | Rechecks eligibility and opens the form prefilled with this request | S-F01-03; returns to S-F01-05 after rescheduling |
+| 1 | Request details | open / return from rescheduling | Fetch the selected owned request and current modification rules (FR-01-15). After a confirmed reschedule, show the saved appointment. | stays (loading, then loaded detail, unavailable or load error) |
+| 2 | Đổi lịch thu gom | tap (Requested) | Open the same request in the prefilled edit form. Recheck ownership and Requested status on save under BR-03. On success update the existing request; if dispatch has already locked it, return the lock result. Refresh the detail (FR-01-16/17). | S-F01-03 → S-F01-05 |
 | 3 | Hủy yêu cầu thu gom | tap (Requested) | Opens modal #20; makes no change yet | stays (modal) |
 | 4 | Về chi tiết yêu cầu / Escape (modal) | dismiss | Closes the modal, leaves the request unchanged and restores focus | stays |
-| 5 | Hủy yêu cầu thu gom (modal) | confirm | Rechecks ownership and Requested status, submits once, updates the request and central schedule/logs and sends the schedule-update event; shows Success or rejection | stays (submitting, then success or error) |
+| 5 | Hủy yêu cầu thu gom (modal) | confirm | Check ownership and current Requested status at final submission under BR-03. Submit once and show the confirmed result or rejection (FR-01-16/17). A successful change triggers the schedule/log update and collector alert (FR-01-18/19). | stays (submitting, then success or error) |
 | 6 | Back | tap | Opens the request list without rescheduling or cancelling; refreshes changed records on return | S-F01-04 |
 | 7 | Về danh sách yêu cầu | tap (empty or success) | Opens the supplier's request list | S-F01-04 |
 | 8 | Detail content | scroll | Reveals long location/note content while header and available footer/navigation remain fixed | stays |
-| 9 | Trang chủ | tap | Opens the supplier home | Supplier main menu (Screen ID reconciliation in section 9) |
+| 9 | Trang chủ | tap | Opens the supplier home | S-F00-02 |
 | 10 | Thu gom | tap | Opens the supplier's request list | S-F01-04 |
-| 11 | Ví của tôi | tap | Opens loyalty and payout balance; the supplied label differs from ui-conventions | S-F05-01 |
-| 12 | Xanh | tap | Opens the supplier's Green Profile | S-F05-03 |
-| 13 | Hồ sơ | tap | Opens Point-of-Origin and compliance profile | S-F01-02 |
+| 11 | Ví của tôi | tap | Opens loyalty and payout balance | S-F05-01 |
+| 12 | Xanh | tap | Opens the supplier's Green Profile | S-F05-02 |
+| 13 | Hồ sơ | tap | Opens Supplier account. The Point-of-Origin profile is available from that screen. | S-F01-06 |
+| 14 | View status (Could extension) | request tracking when available | Retrieve tracking and driver ETA, with current status, appointment, assigned resources and last update (FR-01-20). The control and layout are pending design. | stays |
 
 ## 6. Screen-level rules
 
 | Rule ID | Rule | Source |
 |---|---|---|
-| SR-001 | The supplier may read or update only requests belonging to their own `supplier.id`; final writes recheck ownership. | FR-06-03 |
-| SR-002 | Rescheduling and cancellation are allowed only while Requested. Recheck eligibility at final submission; a driver-dispatched/in-transit request is locked. | FR-01-04; BR-01-PICKUP-CANCELLATION; AD-UC-04 d2; SD-UC-04 |
-| SR-003 | Rescheduling uses S-F01-03 in edit mode. Only confirmed saved details replace the appointment shown here. | FR-01-04; Screen Transition, Supplier |
+| SR-001 | Check the supplier role and ownership on detail reads and final writes. Treat a request unavailable to this supplier as unavailable detail. | FR-06-04, screen ownership rule |
+| SR-002 | Only Requested is eligible for supplier rescheduling or cancellation. Fetch the current rule on opening detail and recheck status at final submission. When dispatch wins the race, reject the change, preserve the stored schedule and return current status and assignment. | BR-03, FR-01-15/16/17, FR-02-06, AD-UC-04 d2 |
+| SR-003 | Open S-F01-03 in edit mode to reschedule. Replace the current appointment with the confirmed saved time window for the same pickup ID. | FR-01-17, Screen Transition §1 |
 | SR-004 | Cancellation requires the parent-screen modal; destructive styling appears only on its final confirmation button. Dismissal does not modify the request. | Screen List, Modals; ui-conventions §3 |
-| SR-005 | A rejected modification/cancellation preserves the confirmed appointment and displays the latest status and assignment. Do not show cancellation success before server confirmation. | FR-01-04; SD-UC-04 |
-| SR-006 | Status, appointment, assignment and last-update fields are read-only here. Do not invent driver location or ETA data absent from the response. | FR-01-05; SD-UC-04; open question 7 |
-| SR-007 | Cancelled is a terminal branch, not completion of the four-step collection timeline. Retained appointment/location values describe the cancelled request and do not imply a future visit. | ui-conventions §3; FR-01-04 |
+| SR-005 | Use the dispatch-lock banner for a request locked by dispatch. Other ineligible statuses keep management actions unavailable and use status-appropriate feedback. Show cancellation confirmation only after the saved result. An accepted reschedule or cancellation updates the central schedule/logs in parallel with the collector alert. | FR-01-16/17/18/19, SD-UC-04 |
+| SR-006 | Show the returned status, appointment, assignment and last update read-only. Live tracking and ETA are the Could extension. | FR-01-15/20, W4, open question 7 |
+| SR-007 | Represent Cancelled as a terminal outcome. Retained appointment and location describe the cancelled pickup for reference. | FR-01-17, ui-conventions §3 |
 | SR-008 | Back and the footer return action open S-F01-04. This screen does not open a transaction receipt directly. | Screen List; Screen Transition, Supplier |
-| SR-009 | Rescheduling preserves the agreed pickup status vocabulary; the analysis diagram's Updated state requires reconciliation before implementation. | AD-UC-04; ui-conventions §3; open question 6 |
-| SR-010 | The current bottom-nav area is Thu gom. The supplied Trang chủ highlight and Ví của tôi label must be reconciled with the shared convention. | ui-conventions §3; open questions 1–2 |
+| SR-009 | After rescheduling, show the saved appointment for the same pickup. The draft UI retains the Requested badge for an eligible reschedule. The stored-status question remains open in §9. | FR-01-17, AD-UC-04, ui-conventions §3 |
+| SR-010 | Mark Thu gom as active and use the current supplier navigation targets in §5. | Screen Transition, S-F00-02, S-F05-01 |
 
 ## 7. Linked requirements
 
 | FR ID | What this screen does for it |
 |---|---|
-| FR-01-04 | Provides rescheduling entry, cancellation confirmation, eligibility checks, dispatch-lock explanation and the confirmed cancellation result |
-| FR-01-05 | Shows the selected request's status, appointment, estimated quantity, location, assigned driver/vehicle and last update |
-| FR-06-03 | Restricts request detail and modifications to the signed-in supplier |
+| FR-01-15 | Fetches status and modification rules for the selected owned pickup. |
+| FR-01-16 | Shows the dispatch-lock explanation while preserving the confirmed appointment. |
+| FR-01-17 | Opens rescheduling in edit mode or confirms cancellation, then shows the saved result for the same pickup. |
+| FR-01-18 | Updates the central schedule and logs after an accepted change. |
+| FR-01-19 | Sends the schedule-update alert to UCO Collectors in parallel with FR-01-18. |
+| FR-01-20 | Supports the Could extension for live tracking and driver ETA. |
+| FR-02-06 | Supplies the Driver Assigned state that triggers the BR-03 lock. |
+| FR-06-04 | Applies role permission on reads and updates. SR-001 specifies ownership. |
 
 ## 8. Responsive and accessibility notes
 
@@ -136,13 +145,13 @@ The mockups illustrate alternative outcomes for the same example ID, not a chron
 | # | Question | Blocking? | Status |
 |---|---|---|---|
 | 1 | [NEEDS CLARIFICATION: all five images highlight Trang chủ, although this detail belongs to Thu gom. Should the active tab be corrected?] | No for this draft; yes for final navigation styling | Open. Preserve the supplied images; expected implementation highlights Thu gom. |
-| 2 | [NEEDS CLARIFICATION: the supplied bottom nav says Ví của tôi while ui-conventions says Tích lũy. Which shared label should be used?] | No for this draft | Open. This spec records Ví của tôi exactly as supplied; destination remains S-F05-01. |
+| 2 | Which wallet label is used? | No | Use Ví của tôi → S-F05-01, matching the current Supplier home and wallet. The modal mockup and shared conventions still use Tích lũy. |
 | 3 | [NEEDS CLARIFICATION: Default uses Điểm thu gom, while Error/Success use Điểm phát sinh (Point-of-Origin). Which location-card label should be shared across states?] | No for this draft | Open. Preserve the supplied wording; ui-conventions currently introduces the domain term as Điểm phát sinh (Point-of-Origin). |
-| 4 | [NEEDS CLARIFICATION: the five supplied images do not show the cancellation modal. Are its summary, consequence and action labels approved?] | No for this draft; yes for final modal design | Open. Section 5 specifies the required confirmation behaviour and draft copy; it is not a supplied modal mockup. |
-| 5 | [NEEDS CLARIFICATION: the reference S-F03-01 spec calls supplier home S-F00-02, while the current repository Screen List/Transition retains Supplier main menu. Which catalogue is current?] | No for this draft | Open. Keep Supplier main menu until the group's catalogue is synchronized. |
+| 4 | Which mockup defines the cancellation modal? | No | The separate cancellation PNG provides the visual reference and the action labels in §5. |
+| 5 | Which screen is Supplier home? | No | Closed by Screen List and Transition. Trang chủ opens S-F00-02. |
 | 6 | [NEEDS CLARIFICATION: AD-UC-04 uses Updated after rescheduling, but the shared UI status catalogue omits it. Is it an event or a stored status?] | Yes for the implementation state model | Open. Default: keep Requested after an eligible reschedule and show the confirmed new appointment; do not add Updated to the UI catalogue in this spec alone. |
-| 7 | [NEEDS CLARIFICATION: is live driver tracking/ETA available in Release 1 as described by AD-UC-04?] | No for these mockups | Open. The supplied images show assignment and last update only; show tracking/ETA only when the product/API supports it. |
-| 8 | [NEEDS CLARIFICATION: is there a cancellation cutoff or penalty before driver dispatch?] | No for this draft | Open. Apply the documented Requested-only rule; invent no cutoff or fee. |
+| 7 | What is the live tracking and ETA layout? | No for the pictured states | W4 ranks FR-01-20 Could. AD/SD-UC-04 define the View status path. The state images cover assignment and last update. The control and layout for the extension remain open. |
+| 8 | [NEEDS CLARIFICATION: is there a cancellation cutoff or penalty before driver dispatch?] | No for this draft | Open. Apply the Requested-only eligibility rule in BR-03. Any additional cutoff or penalty requires a business decision. |
 | 9 | [NEEDS CLARIFICATION: how long does the inline cancellation-confirmation banner remain visible?] | No | Open. Do not infer a four-second toast timeout; the Cancelled status and cancellation time remain after the banner is cleared. |
 | 10 | [NEEDS CLARIFICATION: should ui-conventions document the Back-header pattern used here and on S-F02-04 / S-F03-02?] | No for this draft | Open. Back beside the title follows the approved design; the shared text-only-header note needs reconciliation by the conventions owner. |
 
@@ -156,6 +165,6 @@ The mockups illustrate alternative outcomes for the same example ID, not a chron
 - [ ] Every colour in the mockups is a design token from ui-conventions.md.
 - [x] Every input element has a validation rule or an explicit "none".
 - [x] All five states are filled in.
-- [ ] Every navigation target is a Screen ID that exists in the Screen List (Supplier home ID remains open question 5).
+- [x] Navigation targets use the current Screen List IDs.
 - [x] Every element that displays data names the field it displays.
 - [x] Every linked FR exists in the Function List, and the view / reschedule / cancel / dispatch-lock actions of AD-UC-04 are covered by interaction rows.

@@ -5,9 +5,9 @@
 | Screen ID | S-F04-02 |
 | Screen name | Batch and mass-balance management |
 | Actor | Warehouse Staff |
-| Priority | Must |
-| Feature | F-04 Warehouse Receiving & Mass Balance |
-| Activity diagrams | AD-UC-04 / AD-UC-05 (actions "Manage active UCO batch", "Verify mass balance", "Update or create batch") |
+| Priority | Must in Screen List · Should for FR-04-06–FR-04-10 in W4 |
+| Feature | F-04 Warehouse & Traceability |
+| Diagrams | [AD-UC-11](../../activity/AD-UC-11.md) and [SD-UC-11](../../use-case/SD-UC-11.md) |
 | Mockup images | `img/S-F04-02-default.png` (default), `img/S-F04-02-default-numbered.png`, four state images and four numbered state images (section 2) |
 | Frame width | 390px phone frame (exported at 3x, 1470 × 2832 pixels including the device frame) |
 | Figma frame | Frames "S-F04-02 / 1" to "S-F04-02 / 5", page "4 màn × 5 trạng thái" in the ReFeed Figma file |
@@ -40,13 +40,15 @@
 All colours, fonts and corners come from the design tokens in
 [ui-conventions.md](../ui-conventions.md#6-design-tokens).
 
+The mockups show the legacy warehouse label `WH-01` and an illustrative 500 kg capacity. Apply the warehouse ID format from UI conventions and the configured batch capacity.
+
 ## 3. Element inventory
 
 | # | Element | Type | Content / data source | Required | Validation |
 |---|---|---|---|---|---|
 | 1 | Back | Button | static | Yes | none |
 | 2 | Title | Header | static: "Quản lý lô hàng" | Yes | |
-| 3 | Context line | Text | `warehouse.name` · `warehouse.id` | Yes | `WH-` + 2 digits |
+| 3 | Context line | Text | `warehouse.name` · `warehouse.id` | Yes | `WT-` + 5 digits |
 | 4 | Active batch card | Metric card | label "LÔ HIỆN TẠI · " + `batch.code`; value `batch.current_weight_kg` + " kg"; subtitle "Sức chứa " + `batch.capacity_kg` + " kg" | Yes | `current_weight_kg <= capacity_kg`, 1 decimal |
 | 5 | Collection count card | Metric card | label "LẦN THU GOM"; value `batch.collection_count`; subtitle "trong lô" (Default) / "trong lô này" (Error) | Yes | integer `>= 0` |
 | 6 | Mass-balance title | Subheader | static: "Đối soát số lượng" | Yes | |
@@ -92,11 +94,13 @@ All colours, fonts and corners come from the design tokens in
 
 ## 6. Screen-level rules
 
+W0 BR-07 and W1 FR-04-06 require verified, non-duplicate collection inputs. Follow the `Verified_At_Warehouse` eligibility check in [AD-UC-11](../../activity/AD-UC-11.md). [W5](../../function-list/w5-handover.md) question 5 tracks how a receipt establishes that eligibility.
+
 | Rule ID | Rule | Source |
 |---|---|---|
-| SR-001 | Warehouse staff can manage batches and mass balance only for their assigned `warehouse.id` (`WH-xx`) when permitted by their role. | `FR-06-04` |
+| SR-001 | Warehouse staff can manage batches and mass balance only for their assigned `warehouse.id` when permitted by their role. | `FR-06-04` |
 | SR-002 | Mass balance follows `remaining_stock_kg = total_inbound_kg - total_outbound_kg`; the status badge "✓ Khớp số liệu" reflects consistency between recorded collections, batch totals, and remaining stock. | `FR-04-08`, `FR-04-09` |
-| SR-003 | Active batch weight (`#4`) and collection inputs are validated against duplicates, invalid volume, and batch capacity (`500 kg` in the mockup) before saving. | `FR-04-06`, `FR-04-07` |
+| SR-003 | Active batch weight (`#4`) and collection inputs are validated against duplicates, invalid volume, and configured batch capacity before saving. | BR-07, `FR-04-06`, `FR-04-07` |
 | SR-004 | "Cập nhật" (`#13`) is disabled in Empty and Loading states. | `ui-conventions.md` §4 |
 | SR-005 | If saving or validation fails (Error state), the batch metrics, mass-balance figures, and collection list stay visible so unsaved state is not lost before retrying or cancelling. | `FR-04-07` (error state) |
 | SR-006 | Statuses ("✓ Khớp số liệu") and alerts ("Không lưu được lô hàng") use text and icon, never colour alone. | `ui-conventions.md` §5 |
@@ -109,7 +113,7 @@ All colours, fonts and corners come from the design tokens in
 | `FR-04-07` | Displays validation or save error feedback (`#17`) and prompts correction without losing current batch state |
 | `FR-04-08` | Links component collections and computes mass-balance metrics (inbound, outbound, and remaining stock) for the created UCO batch |
 | `FR-04-09` | Maintains linked collection inputs and updates the active batch balance upon confirmation |
-| `FR-06-04` | Restricts batch and mass-balance management to authenticated warehouse staff with permission for their assigned warehouse (`WH-01`) |
+| `FR-06-04` | Restricts batch and mass-balance management to authenticated warehouse staff with permission for their assigned warehouse |
 
 ## 8. Responsive and accessibility notes
 
@@ -124,7 +128,7 @@ All colours, fonts and corners come from the design tokens in
 | # | Question | Blocking? | Status |
 |---|---|---|---|
 | 1 | [NEEDS CLARIFICATION: in the mockups, "LẦN THU GOM" subtitle changes from "trong lô" in Default to "trong lô này" in Error, and "Đối soát số lượng" in Default becomes "Đối soát khối lượng" in Success. Unify these labels?] | No | Open. Default: use the Default state labels where applicable. |
-| 2 | [NEEDS CLARIFICATION: how does a warehouse staff member select which received collections are grouped into a batch or close a full batch (`500 kg`) to start a new batch ID?] | No | Open. Default: newly received collections in the warehouse are assigned to the active open batch until closed or a new batch is created. |
+| 2 | How does staff select eligible collections and close or roll over a full batch? | Yes for final batch acceptance | Confirm selection and capacity under W5. Preserve the last saved batch until confirmed changes are recorded. |
 
 ---
 

@@ -7,14 +7,13 @@
 | Feature | F-02 Collection Operations & Handover |
 | Primary actor | ReFeed Staff |
 | Lanes | ReFeed Staff · ReFeed System |
-| Inputs (L3-L5) | [CVCA](../context/cvca.md) StR-02 · [Context Diagram v2.1](../context/context-diagram.md) · Cost Workshop W0 Table 1 and W1 rows 20–22 · [SD-UC-05](../use-case/SD-UC-05.md) |
-| Trigger | ReFeed Staff requests route planning for a selected area. |
-| Preconditions | Staff is authorised to plan and dispatch routes. Pending requests and the vehicle-capacity information needed for planning are available. |
-| Success end state | ReFeed saves and dispatches the route with an assigned driver and vehicle, sets the included pickups to `Driver Assigned` and sends the assigned driver a notification. |
-| Alternative end state | Without staff confirmation, this attempt ends before assignment, dispatch, pickup-status changes and driver notification. The draft lifecycle is open in section 6. |
-| FRs covered | `FR-02-01` (FE, BE and INT work items) |
-| Business rules applied | The included demand must fit vehicle capacity, and staff confirmation is required before assignment and dispatch (W1 `FR-02-01`). |
-| Version / status | v1.0 · Draft for group review |
+| Inputs | [W0](../function-list/w0-scope.md) UC-05 and BR-04 · [W1](../function-list/w1-function-list.md) FR-02-01–FR-02-07 · [CVCA](../context/cvca.md) StR-02 · [SD-UC-05](../use-case/SD-UC-05.md) |
+| Trigger | ReFeed Staff selects an area and requests a route plan from S-F02-01. |
+| Preconditions | Staff has an active session and permission for the protected action. Planning uses current eligible pending requests, stop locations, estimated demand and vehicle-capacity data. |
+| Full success | ReFeed assigns the confirmed driver and vehicle, saves and dispatches the route, sets the included pickups to `Driver Assigned` and sends the assigned driver a notification. |
+| Other outcomes | Staff can leave without dispatching. Planning or pre-dispatch validation can fail before any assignment or pickup update. A notification failure after dispatch leaves the confirmed route and pickup statuses in place. |
+| Functions and rules | FR-02-01–FR-02-07 (Must in W1 and W4); BR-04 requires grouped estimated demand to fit the assigned vehicle. BR-03 applies to UC-04 when included pickups reach `Driver Assigned`. Protected actions use FR-06-04/05. |
+| Version / status | v1.1 · Draft for group review |
 | Author | Nguyễn Đức Minh · ReFeed Group D |
 
 ## 1. Diagram
@@ -27,96 +26,106 @@ config:
   swimlane:
     lineHops: false
 ---
-swimlane-beta LR
+swimlane-beta TB
   subgraph ACT["ReFeed Staff"]
     start@{ shape: sm-circ }
-    a1("Choose area and request collection-route plan")
-    a2("Review proposed route")
-    d1{"Confirm proposed route?"}
-    stop2@{ shape: fr-circ }
+    a1("Choose area and pickups; request route plan")
+    a2("Review proposed route and select driver and vehicle")
+    d1{"Confirm dispatch in modal?"}
   end
   subgraph SYS["ReFeed System"]
     s1("Group pending pickups within vehicle capacity (FR-02-01)")
-    s2("Obtain optimized visiting order from map/route data (FR-02-01)")
-    s3("Display proposed collection route (FR-02-01)")
-    s4("Assign driver and vehicle to route (FR-02-01)")
-    s5("Save and dispatch collection route (FR-02-01)")
-    s6("Update included pickups to Driver Assigned (FR-02-01)")
-    o1["Pickup requests [Driver Assigned]"]
-    s7("Notify assigned driver (FR-02-01)")
+    d2{"Feasible group?"}
+    s2("Obtain optimized visiting order from map/route data (FR-02-02)")
+    d3{"Optimized order available?"}
+    s3("Display proposed collection route (FR-02-03)")
+    d4{"Proposal, pickups and resources still valid?"}
+    s4("Assign driver and vehicle to route (FR-02-04)")
+    s5("Save and dispatch collection route (FR-02-05)")
+    s6("Update included pickups to Driver Assigned (FR-02-06)")
+    o1["Included pickup requests [Driver Assigned]"]
+    s7("Notify assigned driver (FR-02-07)")
     stop1@{ shape: fr-circ }
+    stop2@{ shape: fr-circ }
   end
-  start --> a1 --> s1 --> s2 --> s3 --> a2 --> d1
-  d1 -->|"[yes]"| s4 --> s5 --> s6 --> o1 --> s7 --> stop1
-  d1 -->|"[no]"| stop2
+  start --> a1 --> s1 --> d2
+  d2 -->|"[yes]"| s2 --> d3
+  d2 -->|"[no]"| stop2
+  d3 -->|"[yes]"| s3 --> a2 --> d1
+  d3 -->|"[no]"| stop2
+  d1 -->|"[yes]"| d4
+  d1 -->|"[leave without confirming]"| stop2
+  d4 -->|"[yes]"| s4 --> s5 --> s6 --> o1 --> s7 --> stop1
+  d4 -->|"[no]"| stop2
 ```
 
-- The staff member makes the decision at `d1`. Capacity is a planning constraint at `s1`, while assignment is a committed action at `s4`.
-- Google Maps API supports `s2` in the sequence diagram. The four-actor Context Diagram omits it, so the activity keeps route optimisation within the ReFeed System lane and records the discrepancy in section 6.
-- The output from `s6` concerns pickups included in this route. The notification hands off to UC-06, where the driver opens the assigned route.
+- Opening or dismissing the modal keeps the proposal available in the current review. Only its final action enters the confirmation path. Leaving the screen ends the attempt before assignment.
+- The ReFeed System lane includes route optimisation. [SD-UC-05](../use-case/SD-UC-05.md) shows Google Maps API as the integration for FR-02-02. W0 lists its map and route data as external.
+- The positive path after d4 shows the required ordering. The dispatch result and notification result are checked separately as described below.
 
 ## 2. Node trace
 
-| Node | Kind | Text | Traces to |
-|---|---|---|---|
-| `start`, `a1` | Initial, actor action | Choose an area and request a plan | W0 UC-05, W1 D21:D22 |
-| `s1` | System action | Group pending pickups within vehicle capacity | `FR-02-01`, W1 D21:D22 and J21 |
-| `s2` | System action | Obtain optimized visiting order | `FR-02-01`, W1 D21:D22 and J22 (Google Maps API) |
-| `s3` | System action | Display proposed collection route | `FR-02-01`, W1 J20 |
-| `a2`, `d1` | Actor action, decision | Review and decide whether to confirm | `FR-02-01`, W1 D21:D22 and J20 |
-| `s4` | System action | Assign driver and vehicle | `FR-02-01`, W1 D21:D22 and J21 |
-| `s5` | System action | Save and dispatch route | `FR-02-01`, W1 D21:D22 and J21 |
-| `s6`, `o1` | System action, object | Set included pickup requests to `Driver Assigned` | `FR-02-01`, W1 J21 |
-| `s7` | System action | Send notification to the assigned driver | `FR-02-01`, W1 D21:D22 and J21 |
-| `stop1`, `stop2` | Activity finals | Dispatch complete or current attempt ended before confirmation | `FR-02-01` confirmation gate, with the draft lifecycle open in section 6 |
-
-## 3. Branches and acceptance tests
-
-The values below are test fixtures. Use the same unit for estimated pickup demand and vehicle capacity.
-
-| Branch | Given | When | Then |
-|---|---|---|---|
-| `d1` `[yes]` | Area A-01 has pending pickups P-01, P-02 and P-03 of 80, 70 and 50 units. The proposed group totals 200 units against 250 units of capacity, and an optimized visiting order is available. D-01 and V-01 are available for assignment. | ReFeed Staff confirms the proposed route. | ReFeed saves and dispatches a route for D-01 and V-01 in the proposed visiting order, sets P-01 through P-03 to `Driver Assigned`, and sends the route notification to D-01. |
-| `d1` `[no]` | The same proposal is available for review. The pickups are still pending. | ReFeed Staff ends the attempt without confirming. | No assignment, route dispatch, pickup-status update or driver notification results from this attempt. Draft retention or revision remains open. |
-
-| Constraint check | Given | Expected result |
+| Node | Kind | Requirement and screen |
 |---|---|---|
-| Capacity at the boundary | Proposed demand of 200 units and capacity of 200 units | The group meets the capacity constraint. |
-| Capacity exceeded | Proposed demand of 210 units and capacity of 200 units | The three pickups cannot form one group for that vehicle. |
-| Scope of the update | A confirmed route includes P-01 and P-02. P-03 is outside it. | Only P-01 and P-02 become `Driver Assigned` through this dispatch. |
+| start, a1 | Initial, actor action | W0 UC-05 and W1 FR-02-01-FE. Select area and eligible pickups, then tap “Lập tuyến” on S-F02-01. |
+| s1, d2 | System action, decision | FR-02-01 / FR-02-01-BE. Group within planning capacity under BR-04. |
+| s2, d3 | System action, decision | FR-02-02 / FR-02-02-INT. Obtain visiting order for the feasible group. |
+| s3 | System action | FR-02-03 / FR-02-03-FE. “Xem chi tiết” opens the same proposal and ordered stops on S-F02-02. |
+| a2, d1 | Actor action, decision | FR-02-04-FE. Review stops, select candidates and choose “Điều phối tuyến” in the confirmation modal. |
+| d4 | Decision | BR-04 and S-F02-02 SR-004. Recheck eligibility, current proposal, resources and capacity against the selected vehicle at submission. |
+| s4 | System action | FR-02-04 / FR-02-04-BE. Assign the confirmed driver and vehicle. |
+| s5 | System action | FR-02-05 / FR-02-05-BE. Save and dispatch the confirmed route with its assignments. |
+| s6, o1 | System action, object | FR-02-06 / FR-02-06-BE. Update only included pickups to `Driver Assigned`. Those pickups become locked against supplier modification under BR-03. |
+| s7 | System action | FR-02-07 / FR-02-07-BE. Notify the assigned driver after the pickup updates. Driver opens S-F02-03 under UC-06 / FR-02-08. |
+| stop1, stop2 | Activity finals | Dispatch path processed, or the current attempt ends before assignment. See failure handling below. |
 
-## 4. Object states used
+## 3. Branches and acceptance scenarios
 
-| Object | States in this diagram | Related states from W1 |
+The fixture uses kg for both demand and capacity. The first two pickups have estimates of 30–50 kg and 50–100 kg. Their total range is 80–150 kg.
+
+| Scenario | Given and when | Expected result |
 |---|---|---|
-| Pickup request | `Driver Assigned` (written) | `Requested` (UC-03), `Driver Assigned` (UC-05), `Arrived` and `Cancelled` (UC-06), `Completed` (UC-08) |
-| Collection route | Proposed, saved and dispatched are workflow milestones | The persisted route-status vocabulary is open. |
+| Feasible proposal | The planner uses 150 kg as the estimated demand for the fixture and has 250 kg capacity. Staff requests planning and optimisation succeeds. | Show the proposal with both pickups in the returned visiting order. Reviewing it leaves assignment and pickup statuses unchanged. |
+| Capacity boundary | An estimated demand of 150 kg is evaluated against 150 kg vehicle capacity. | The group satisfies BR-04. |
+| Group exceeds capacity | The same 150 kg is evaluated against 149 kg capacity. | The two pickups cannot be proposed together for that capacity. If no feasible group is available, show planning feedback in the queue. |
+| Optimisation fails | A feasible group exists and Google Maps API returns no usable visiting order. | Keep the eligible selection available for correction or retry on S-F02-01. No dispatch is initiated. |
+| Dismiss or leave | Staff reviews a proposal and closes the confirmation modal or leaves S-F02-02. | Modal dismissal returns to review. Leaving ends the attempt without assignment, dispatch, pickup changes or notification. |
+| Stale proposal or resources | A selected vehicle becomes unavailable, its capacity is insufficient, or an included pickup is no longer eligible at final submission. | Reject the current confirmation before assignment. Show the affected field or proposal feedback and allow staff to refresh, reselect or replan. |
+| Confirm | Eligible resources and pickups pass revalidation. Staff confirms dispatch for PK-00125 and PK-00126. | Assign resources and dispatch the route. Update only these pickups to `Driver Assigned`, then send the driver's notification. The notification send result is displayed separately from the dispatch result. |
+| Notification failure | Dispatch and included pickup updates are confirmed, but the notification fails. | Show confirmed dispatch with a separate notification error. Recovery concerns the notification for the existing route. |
+| Outcome unknown | The request times out before the client can confirm the dispatch result. | Check the existing result before enabling another dispatch attempt. |
+| Access denied | An authenticated user lacks permission for planning or dispatch. | Deny the protected action and record the denial (FR-06-04/05). |
+
+## 4. Object states and handoffs
+
+| Object | State or result | Handoff |
+|---|---|---|
+| Collection route | Proposed route with ordered stops; confirmed route saved and dispatched with driver and vehicle | Proposal moves from S-F02-01 to S-F02-02. S-F02-03 opens the assigned route under UC-06. |
+| Included pickup | Pending at planning; `Driver Assigned` after dispatch | S-F01-05 shows the returned status and applies BR-03. UC-06 may later set `Arrived` or `Cancelled`. |
+| Driver notification | Confirmed sent, or notification error after dispatch | The success message on S-F02-02 requires confirmed sending. The driver opens the assigned route from the notification. |
 
 ## 5. Screens touched
 
-| Actor action | Screen ID |
+| Screen | Responsibility |
 |---|---|
-| Choose an area and request route planning | `S-F02-01` · Dispatch queue |
-| Review and confirm the proposed route | `S-F02-02` · Route review and dispatch |
+| [S-F02-01 · Dispatch queue](../external-design/screens/screen-spec-S-F02-01.md) | Plan a capacity-constrained group and hand off the proposal for review. |
+| [S-F02-02 · Route review and dispatch](../external-design/screens/screen-spec-S-F02-02.md) | Review ordered stops, select candidates, confirm in the modal and show dispatch and notification results. |
 
-Screen IDs follow the [Screen List](../external-design/screen-list.md) and [Screen Transition](../external-design/screen-transition.md). The [Usage Flow](../external-design/usage-flow.md) still references `SCR-ADM-01`. The driver handoff opens `S-F02-03` in UC-06.
+The staff entry is S-F06-01. The two dispatch screens follow the [Screen Transition](../external-design/screen-transition.md#4-refeed-staff).
 
 ## 6. Open questions
 
-| # | Question | Blocking? | Default applied |
-|---|---|---|---|
-| 1 | What happens to a proposal when staff declines confirmation or leaves the review? | Yes for the draft lifecycle | The current attempt stops at `stop2` before any confirmation-dependent work. |
-| 2 | Which pickup statuses qualify as pending, and who chooses eligible driver and vehicle candidates? | Yes for detailed selection rules | Read pending requests and capacity inputs. Treat candidate selection and availability as inputs for the successful scenario. |
-| 3 | How should ReFeed handle no feasible group, an optimisation error, stale capacity or availability, and a notification failure? | Yes for failure and recovery tests | The diagrams specify the confirmation gate and successful path. Failure handling is open. |
-| 4 | Should the Context Diagram include Google Maps API, and when should the upstream actor labels be aligned with `ReFeed Staff`? | Yes for integrated review | Use `ReFeed Staff` in both diagrams to match the Screen List. Keep Google Maps API explicit in the sequence. |
+| # | Decision | Current specification |
+|---|---|---|
+| 1 | Proposal retention and whether staff can reopen a proposal after leaving | The current attempt ends before dispatch. The active review can reuse the proposal after modal dismissal. |
+| 2 | Pending eligibility, resource selection, planning-capacity source and estimate policy | The screen draft uses `Requested` requests and the sum of estimate upper bounds. At confirmation, BR-04 requires the proposed group to fit the selected vehicle. |
+| 3 | Dispatch transaction boundary, request identity and recovery for an uncertain commit or failed notification | The UI checks the existing result before another attempt and distinguishes notification failure from an unconfirmed dispatch. |
+| 4 | Map provider boundary in the context model | W0 and ADR-002 identify Google Maps API. The sequence shows the integration explicitly. |
 
 ## 7. Verification log
 
 | Check | Result |
 |---|---|
-| Mermaid rendering | Passed on Mermaid Live v12.2.0 (2026-11-07). Both lanes and guards render, with straight or right-angle connectors. |
-| Node and edge inventory | 14 nodes, 13 edges, two lanes and one decision. |
-| Guards and merges | `[yes]` and `[no]` exhaust `d1`. Each action has one incoming edge. No fork or loop. |
-| FR coverage | 1 of 1. All seven system actions trace to `FR-02-01`. |
-| Context, sequence and screens | Context labels, sequence confirmation gate and screen IDs checked. Remaining source discrepancies are in section 6 and the [Activity Diagram Index](activity-index.md). |
-| Review findings | AI review and source comparison are recorded in the [AI log](../project/ai-log.md). Peer review is pending. |
+| Mermaid rendering | Both AD-UC-05 and SD-UC-05 rendered to SVG with Mermaid CLI 11.16.0 / Mermaid 11.17.2 on 2026-12-04. |
+| Requirement trace | Each of the seven current W1 UC-05 functions appears once in each diagram. The confirmation gate follows FR-02-04, and the capacity and supplier-lock handoffs trace to BR-04 and BR-03. |
+| Branches and design references | Four binary decisions, current screen IDs, linked mockups and W4 Must priorities checked against the local design package and the pinned W0/W1. The table in §3 defines documentation acceptance scenarios. |

@@ -1,93 +1,206 @@
-# ReFeed System — DBIZ2 Group D
+# ReFeed: design package (DBIZ2 Group D)
 
-ReFeed System is a digital platform for collecting used cooking oil (UCO), coordinating pickup operations, recording signed handovers, verifying warehouse receipts, and preparing traceability and compliance records. This repository is Group D's DBIZ2 Digital Business Project II package for the ReFeed Vietnam case.
+> Group D, K63DB, DBIZ2 Digital Business Project II (VJCBI College, Foreign Trade University).
+> Design package for ReFeed Vietnam.
 
-The package is the agreed baseline for the DBIZ3 implementation handover. It contains the project context, requirements, architecture decisions, business analysis, activity diagrams, usage flows, screen inventory, screen transitions, screen specifications, and shared UI conventions.
+**ReFeed** coordinates the collection of used cooking oil (UCO). Suppliers request pickups,
+ReFeed Staff dispatch routes, and drivers record what they collect. Suppliers sign the handover
+agreement, and warehouse staff verify quantities, flag discrepancies and maintain batch
+traceability. The package also covers supplier loyalty and payout-balance visibility, Green
+Profile, ESG reports, and operations and compliance reporting.
 
-## Product context
+This repository holds the **DBIZ2 design package** for the DBIZ3 implementation handover. It
+includes requirements, analysis, architecture decisions, the release plan, external design and
+screen mockups. W4 sets the effective priorities and W5 supplies the costed scope scenarios.
 
-Suppliers currently arrange UCO pickups through calls or Zalo. ReFeed Staff plan routes manually, collection quantities and payment details are recorded at handover, and warehouse discrepancies may be discovered late. ReFeed System gives suppliers, drivers / collectors, warehouse staff, and ReFeed Staff a shared record from pickup request through route dispatch, collection, signed handover, warehouse verification, payout-balance visibility, and audit review.
+**This README serves two readers.** People can begin with the reading order in section 8.
+AI agents should read sections 1–7 before working on the package.
 
-Release 1 covers the core operational flow:
+---
 
-- supplier registration, Point-of-Origin and compliance profile, and pickup requests;
-- route planning and dispatch, driver collection, and handover evidence;
-- supplier transaction review and electronic signature;
-- warehouse receiving, quantity discrepancy handling, UCO batches, and mass balance;
-- supplier loyalty, payout-balance visibility, Green Profile, and ESG reports;
-- ReFeed operations monitoring, audit trail, and compliance reporting.
+## 1. Rules for AI agents
 
-In-app payout transfers, real-time driver–supplier chat, and end-to-end supply-chain trace queries are outside the current release boundary or deferred to Release 2. Any payout transfer is executed outside the app.
+1. **Use the ReFeed files as evidence.** Treat undocumented decisions as open and check the
+   relevant design source before implementing an assumption.
+2. **Read the owning file first.** Section 3 lists the owner of each fact. When a decision changes,
+   update the owning file and trace the change through the documents that depend on it.
+3. **Trace by ID.** Cite identifiers such as `FR-02-04`, `BR-04` and `S-F02-02` so readers can
+   find the current requirement without maintaining duplicate copies.
+4. **Preserve existing IDs.** For new work, use the next available number in the owning file.
+   Record retired items with their original IDs where the change history is kept.
+5. **Follow the release scope.** Use W1 for the function inventory, W0 Table 3 for the
+   Won't-have list and W4 for the effective priority. Use W5 for the DBIZ3 planning baseline.
+6. **Record unresolved decisions.** In the relevant Open questions table, use
+   `[NEEDS CLARIFICATION: <question>]` and mark whether the answer blocks the work.
+7. **Follow the Screen Spec and shared conventions.** Use the spec for elements, states and
+   navigation, and section 6 of `ui-conventions.md` for design tokens. Use the element names in section 3
+   to identify components and match mockup annotations to its `#` column.
+8. **Preserve the decision record.** Supersede an accepted ADR with a new ADR and append
+   entries to the change, verification and AI logs.
+9. **Use the team's design exports.** When a screen changes, identify the affected files in
+   `screens/img/` so the team can re-export those mockups from its design tool.
+10. **Close with a file-by-file summary.** Name the changed files, the checks performed and
+    any verification still open.
 
-## Documentation map
+## 2. Repository map
 
-Each lesson writes to its own folder. Cross-document references use stable IDs instead of repeating the same requirements in multiple places.
+Deliverables are grouped by DBIZ2 lesson.
 
 ```text
+README.md                    this file
 docs/
-  project/            Lessons 1-2   project-brief.md, ai-log.md
-  context/            Lesson 3      cvca.md, context-diagram.md
-  use-case/           Lesson 4      use-case-diagram.md, SD-<UC-ID>.md
-  architecture/       Lesson 4      architecture.md, adr/ADR-<nnn>-<title>.md
-  function-list/      Lessons 5-6   w0-scope.md ... w6-cash-flow.md
-  activity/           Lesson 7      activity-index.md, AD-<UC-ID>.md
-  external-design/    Lesson 8      usage-flow.md, screen-list.md,
-                                    screen-transition.md, ui-conventions.md
-    screens/          Lesson 8      screen-spec-S-<Screen ID>.md
-      img/            Lesson 8      <Screen ID>.png
+  project/                   Lessons 1-2   project-brief.md, ai-log.md
+  context/                   Lesson 3      cvca.md, context-diagram.md
+  use-case/                  Lesson 4      use-case-diagram.md, SD-<UC-ID>.md
+  architecture/              Lesson 4      architecture.md, adr/ADR-<nnn>-<title>.md
+  function-list/             Lessons 5-6   w0-scope.md, w1-function-list.md, w2-cost.md,
+                                           w3-cross-review.md, w4-priorities.md,
+                                           w5-handover.md, w6-cash-flow.md
+  activity/                  Lesson 7      activity-index.md, AD-<UC-ID>.md
+  external-design/           Lesson 8      usage-flow.md, screen-list.md, screen-transition.md,
+                                           ui-conventions.md
+    screens/                 Lesson 8      screen-spec-<Screen ID>.md
+      img/                   Lesson 8      <Screen ID>.png, <Screen ID>-<state>.png,
+                                           <Screen ID>-<state>-numbered.png
 ```
 
-## Recommended reading order
+## 3. Which file owns which fact
 
-| Step | Area | File | Purpose |
+| Fact | Owning file | Cited by |
+|---|---|---|
+| Product, client, team, roles and milestones | `docs/project/project-brief.md` | Project and handover documents |
+| Stakeholders, value flows and stakeholder requirements `StR-xx` | `docs/context/cvca.md`, section 3 for requirements | Architecture, W1 |
+| System boundary and external entities | `docs/context/context-diagram.md` | Use Case Diagram, activity lanes |
+| Actors and use-case relationships in the diagram | `docs/use-case/use-case-diagram.md`; W0 supplies the current inventory | Activity diagrams, usage flow |
+| System interactions for one use case | `docs/use-case/SD-UC-xx.md` | W1 source trace, activity diagrams |
+| System requirements `SyR-xx`, functional and physical design | `docs/architecture/architecture.md` | ADRs, sequence diagrams, W1 |
+| Technical decisions `ADR-nnn` | `docs/architecture/adr/` | Architecture, sequence diagrams, W1 |
+| Current use case inventory `UC-xx` and feature assignments | `docs/function-list/w0-scope.md`, Table 1 | Activity index, usage flow, screens |
+| Features `F-xx` and owners | W0 Table 2 | W1, screen inventory |
+| Won't-have scope | W0 Table 3; W4 for individual function deferrals | Release design, DBIZ3 handover |
+| Internal and external data groups | W0 Table 4 | Screen Spec data sources, W2 |
+| Business rules `BR-xx` | W0, Business rules | W1, diagrams, Screen Specs |
+| Functions `FR-xx-yy`, EARS criteria and L3 work items | `docs/function-list/w1-function-list.md` | Activity diagrams, Screen Specs, acceptance tests, estimates |
+| Effective MoSCoW priority and rationale | `docs/function-list/w4-priorities.md` | Screen priorities, W5 build scope |
+| Cost, review findings, DBIZ3 scope scenarios and appraisal | `w2-cost.md`, `w3-cross-review.md`, `w5-handover.md`, `w6-cash-flow.md` | Project and release decisions |
+| Use-case behaviour, branches and object states | `docs/activity/AD-UC-xx.md` | Screen states, acceptance tests |
+| Activity diagram inventory and integration findings | `docs/activity/activity-index.md` | Lesson 7 review |
+| Order of use cases by actor | `docs/external-design/usage-flow.md` | Screen transitions |
+| Active screen IDs `S-Fxx-nn` and modal inventory | `docs/external-design/screen-list.md` | Screen specs and navigation |
+| Navigation between screens | `docs/external-design/screen-transition.md` | Screen Spec section 5 |
+| Language, formats, components, messages and design tokens | `docs/external-design/ui-conventions.md` | All screens |
+| Screen elements, states, interactions and rules `SR-nnn` | `docs/external-design/screens/screen-spec-S-Fxx-nn.md` | Implementation, acceptance tests |
+| AI suggestions, corrections and team decisions | `docs/project/ai-log.md` | Project review |
+
+## 4. IDs
+
+| ID | Pattern | Example | Defined in |
 |---|---|---|---|
-| 1 | Project brief | [project-brief.md](docs/project/project-brief.md) | Product problem, outcomes, scope boundary, actors, and milestones |
-| 2 | Context | [cvca.md](docs/context/cvca.md), [context-diagram.md](docs/context/context-diagram.md) | Stakeholders, information and money flows, and system boundary |
-| 3 | Use cases | [use-case-diagram.md](docs/use-case/use-case-diagram.md), [SD-UC-*.md](docs/use-case/) | Use-case inventory and interaction sequences |
-| 4 | Architecture | [architecture.md](docs/architecture/architecture.md), [adr/](docs/architecture/adr/) | System requirements, layers, integrations, and architecture decisions |
-| 5 | Function list | [w0-scope.md](docs/function-list/w0-scope.md), [w1-function-list.md](docs/function-list/w1-function-list.md) | Features, FRs, BRs, EARS criteria, and work items |
-| 6 | Priorities and appraisal | [w2-cost.md](docs/function-list/w2-cost.md), [w3-cross-review.md](docs/function-list/w3-cross-review.md), [w4-priorities.md](docs/function-list/w4-priorities.md), [w5-handover.md](docs/function-list/w5-handover.md), [w6-cash-flow.md](docs/function-list/w6-cash-flow.md) | Cost, priority, handover scope, and financial appraisal |
-| 7 | Activities | [activity-index.md](docs/activity/activity-index.md), [AD-UC-*.md](docs/activity/) | Actor/system actions and FR coverage |
-| 8 | External design | [usage-flow.md](docs/external-design/usage-flow.md) | One operational flow for each actor |
-| 9 | External design | [screen-list.md](docs/external-design/screen-list.md), [screen-transition.md](docs/external-design/screen-transition.md), [ui-conventions.md](docs/external-design/ui-conventions.md) | Screen inventory, navigation, shared components, messages, accessibility, and tokens |
-| 10 | Screen specifications | [screens/](docs/external-design/screens/) | Per-screen purpose, states, data fields, validation, interactions, and mockups |
-| all | Decision record | [ai-log.md](docs/project/ai-log.md) | AI suggestions, corrections, and unresolved decisions |
+| Stakeholder requirement | `StR-nn` | `StR-02` | CVCA section 3 |
+| System requirement | `SyR-nn` | `SyR-04` | Architecture section 1 |
+| Decision | `ADR-nnn` | `ADR-002` | `docs/architecture/adr/` |
+| Use case | `UC-nn` | `UC-05` | W0 Table 1 |
+| Feature | `F-nn` (`F-00` is the shared screen grouping) | `F-02` | W0 Table 2; Screen List for `F-00` |
+| Business rule | `BR-nn` | `BR-04` | W0 Business rules |
+| Function (L2) | `FR-<feature>-<nn>` | `FR-02-04` | W1; L3 work item example `FR-02-04-BE` |
+| Sequence diagram | `SD-<UC-ID>` | `SD-UC-05` | `docs/use-case/` |
+| Activity diagram | `AD-<UC-ID>` | `AD-UC-05` | `docs/activity/` |
+| Screen | `S-F<feature>-<nn>` (`S-F00-nn` groups shared screens) | `S-F02-02` | Screen List |
+| Screen rule | `SR-nnn`, scoped to its Screen Spec | `SR-001` | Screen Spec section 6 |
 
-## External design baseline
+Each change should preserve the requirement trace.
 
-The external-design package contains 24 screens and five modal overlays across four actors:
+```text
+StR -> SyR -> UC -> F -> FR (EARS) -> AD (system actions cite FR) -> S (cites UC and FR)
+```
 
-- **Supplier:** onboarding and Point-of-Origin, pickup requests, transaction signature and receipt, loyalty and payout balance, Green Profile, and ESG reports;
-- **Driver / Collector:** assigned route, pickup-point collection, and handover record;
-- **Warehouse Staff:** warehouse home, inbound UCO receiving, discrepancy handling, batch and mass-balance management;
-- **ReFeed Staff:** operations and compliance monitoring, dispatch queue, route review and dispatch, audit trail, and compliance reports.
+## 5. How to do common tasks
 
-The primary flows are:
+**Before any task.** Read this README, the project brief and the owning files listed in section 3
+for the facts the task touches.
 
-1. Supplier requests a pickup, follows its status, signs the transaction, and sees the resulting balance and environmental contribution.
-2. Driver / Collector follows the assigned route, records actual quantity and evidence, and creates the draft handover agreement.
-3. Warehouse Staff receives and verifies the collection, surfaces quantity discrepancies, and maintains the UCO batch record.
-4. ReFeed Staff monitors operations, plans and dispatches routes, and reviews audit history.
+**Change or add a function.** Update its W1 ID, EARS criterion, trace and affected work items.
+Review its effective priority in W4 and update W2, W3 and W5 when estimates, findings or release
+scenarios change. Follow the FR into its sequence, activity and screen specifications.
 
-All screen specs follow the shared rules in [ui-conventions.md](docs/external-design/ui-conventions.md). The mobile baseline is a 370 px content screen inside a 390 × 844 px device frame, with a minimum supported width of 360 px.
+**Add a use case.** Update W0 Table 1 and its feature coverage, the Use Case Diagram, and the
+functions in W1. Add an entry to `activity-index.md` and place the use case in the relevant
+actor's usage flow.
 
-## How the documents connect
+**Add or change a screen.** Update the Screen List, Screen Transition and the matching usage-flow
+step. Add the screen to “Screens touched” in the relevant AD. Use
+`screen-spec-S-F02-02.md` as the model for the spec and identify affected mockup exports.
 
-- `StR-xx` stakeholder requirements in the CVCA become `SyR-xx` system requirements in the architecture.
-- `UC-xx` use cases in W0 are grouped into `F-xx` features.
-- `FR-xx-yy` functions carry their EARS acceptance criteria; `BR-xx` business rules are defined in W0.
-- `AD-UC-xx` activity diagrams cite the FR covered by every system action.
-- `S-Fxx-nn` screen specs cite the use cases and FRs they serve and appear in the usage flow and transition diagrams.
+**Build a screen (DBIZ3).** Read the Screen Spec, the W1 functions named in section 7, the cited
+W0 business rules, the relevant AD and the UI conventions. Implement all declared states. Use
+the W1 EARS criteria and the AD's branch scenarios for acceptance checks.
 
-## Identifier and notation rules
+**Check traceability.** Report findings in the five groups below, with the file and ID.
+Use “none” for an empty group. Keep this review read-only.
 
-Use the existing identifier formats consistently across requirements, screen specs, mockups, messages, and audit records. In particular, the warehouse identifier is **`WT-` followed by exactly five digits**, for example `WT-01234`. Keep the `WT-` prefix, hyphen, and five-digit width unchanged.
+- A. User-visible FRs missing from Screen Spec section 7.
+- B. Screens or elements with a missing FR trace.
+- C. AD actor actions missing a screen mapping in “Screens touched”.
+- D. Screen Spec “Goes to” targets missing from Screen Transition.
+- E. Usage-flow steps missing screens, screens missing usage-flow entries, and usage-flow
+  connections missing a path in Screen Transition.
 
-Other examples used by the package include `SUP-00125` (Supplier), `PK-00125` (pickup request), `COL-00891` (collection), `D018` (driver), `B001` (batch), and `IMG-001` (evidence photo). Screen IDs use the `S-Fxx-nn` format.
+## 6. Notation
 
-## Notes on diagrams and numbers
+- Diagrams use Mermaid code blocks in Markdown. Activity diagrams use `swimlane-beta` with
+  Mermaid 11.16 or later. Use double quotes for flowchart labels and reserve `end` for
+  Mermaid syntax. [Mermaid Live](https://mermaid.live)
+- The Use Case Diagram uses a Mermaid flowchart to show actors and use cases.
+- The UI defaults to Vietnamese and offers English in settings. The mobile design uses a
+  370 px content width in a 390 × 844 px device frame, with 360 px as the minimum supported
+  width. [UI conventions](docs/external-design/ui-conventions.md)
+- Dates use `dd/MM/yyyy`, times use 24-hour `HH:mm`, and Vietnamese money uses VND with dots
+  for thousands, such as `334.750 đ`. Actual UCO quantities show one decimal in kg, such as
+  `32,5 kg`. Record examples include `SUP-00125`, `PK-00125`, `COL-00891`, `D018`, `B001`
+  and `IMG-001`. Warehouse IDs use `WT-` followed by exactly five digits, as in `WT-01234`.
+- W2 and W5 document person-hours, rates and costing assumptions. W6 records the team's
+  historical workshop appraisal. Numeric business thresholds follow their owning rules and
+  the open questions in the design package.
 
-- Diagrams are Mermaid code blocks. Activity diagrams use `swimlane-beta`, which requires Mermaid 11.16 or later; if a viewer cannot render one, paste the block into [mermaid.live](https://mermaid.live).
-- The supplied Lesson 7 references are preserved in [activity-diagram-template.md](templates/activity-diagram-template.md) and [mermaid-activity-patterns.md](templates/mermaid-activity-patterns.md).
-- Mermaid has no dedicated use-case diagram type, so the use-case diagram is represented as a flowchart; use UML notation when redrawing it in a diagramming tool.
-- Money is in VND. Rates, AI leverage factors, thresholds, and benefit figures are the team's teaching estimates recorded in the function-list and appraisal documents.
+## 7. State of this package
+
+The DBIZ2 package includes requirements, analysis, architecture and external design for the
+DBIZ3 handover. The current scope and the remaining decisions are recorded below.
+
+- **Scope.** W0 lists 16 use cases across six features. W1 defines 86 functions and 125 work
+  items. W1 limits payout features to accumulated balance and related history. Actual transfers
+  take place outside the app, and W4 defers end-to-end supply-chain trace queries. The reference
+  to withdrawal under UC-13 in W0 BR-09 still needs reconciliation with W0 Table 1 and W1.
+- **Analysis.** UC-05 covers capacity-constrained dispatch, UC-08 covers electronic signature,
+  and UC-10 covers warehouse receiving. The Use Case Diagram and Usage Flow retain older
+  numbering in places. Use W0 for the current IDs and the activity index for review findings.
+- **External design.** The Screen List identifies 23 active screens and four modal overlays.
+  The route review and dispatch spec includes five state mockups, numbered views and a separate
+  confirmation overlay.
+- **Handover.** W5 records capacity and dependency decisions that remain open. W6 uses an
+  earlier cost baseline and remains historical until its cash flows are recalculated.
+  Activity diagrams and Screen Specs record pending decisions under Open questions.
+
+## 8. Reading order for people
+
+| Step | Lesson | File | What it shows |
+|---|---|---|---|
+| 1 | L1-L2 | [project-brief.md](docs/project/project-brief.md) | Client, problem, outcomes, team roles and milestones |
+| 2 | L3 | [cvca.md](docs/context/cvca.md) | ReFeed stakeholders, information and value flows, problems and requirements |
+| 3 | L3 | [context-diagram.md](docs/context/context-diagram.md) | The ReFeed System boundary and its external actors |
+| 4 | L4 | [use-case-diagram.md](docs/use-case/use-case-diagram.md) | Actor goals and diagram relationships; see W0 for current use-case IDs |
+| 5 | L4 | [SD-UC-05.md](docs/use-case/SD-UC-05.md), [SD-UC-08.md](docs/use-case/SD-UC-08.md), [SD-UC-10.md](docs/use-case/SD-UC-10.md) | Interactions for dispatch, e-signature and warehouse receiving |
+| 6 | L4 | [architecture.md](docs/architecture/architecture.md) and [adr/](docs/architecture/adr/) | System requirements, functional and physical design, and technical decisions |
+| 7 | L5 | [w0-scope.md](docs/function-list/w0-scope.md) | Current use cases, features, Won't-have scope, data groups and business rules |
+| 8 | L5 | [w1-function-list.md](docs/function-list/w1-function-list.md) | EARS criteria and work items for the current functions |
+| 9 | L5 | [w2-cost.md](docs/function-list/w2-cost.md), [w3-cross-review.md](docs/function-list/w3-cross-review.md), [w4-priorities.md](docs/function-list/w4-priorities.md), [w5-handover.md](docs/function-list/w5-handover.md) | Estimates, review findings, effective priorities and three handover scenarios |
+| 10 | L6 | [w6-cash-flow.md](docs/function-list/w6-cash-flow.md) | Historical cash flow, NPV, IRR and payback |
+| 11 | L7 | [activity-index.md](docs/activity/activity-index.md), [AD-UC-05.md](docs/activity/AD-UC-05.md), [AD-UC-08.md](docs/activity/AD-UC-08.md), [AD-UC-10.md](docs/activity/AD-UC-10.md) | Review findings, swimlanes, branches and linked FRs |
+| 12 | L8 | [usage-flow.md](docs/external-design/usage-flow.md) | Usage flows for Supplier, Driver / Collector, Warehouse Staff and ReFeed Staff |
+| 13 | L8 | [screen-list.md](docs/external-design/screen-list.md), [screen-transition.md](docs/external-design/screen-transition.md), [ui-conventions.md](docs/external-design/ui-conventions.md) | Screen inventory, navigation and shared design rules |
+| 14 | L8 | [screen-spec-S-F02-02.md](docs/external-design/screens/screen-spec-S-F02-02.md) | Route review and dispatch spec with five states, numbered images and the confirmation modal |
+| all | all | [ai-log.md](docs/project/ai-log.md) | AI suggestions, corrections and team decisions |
+
+**For the DBIZ3 team.** Use the ReFeed project brief and W5 when taking over the design package.
+Follow the linked W0/W1 requirements, effective W4 priorities and open decisions for the work
+you take on.
