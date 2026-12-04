@@ -15,7 +15,7 @@
 | FRs covered | `FR-02-08`, `FR-02-09`, `FR-02-10`, `FR-02-11`, `FR-02-12`, `FR-02-13` |
 | Business rules applied | Readiness rule inside `FR-02-10` and `FR-02-13`: after arrival is confirmed, check whether UCO is ready at the selected supplier point. If not ready, cancel that pickup point without creating a collection record and continue to the next assigned point, if any. No separate business-rule ID is listed in W1. |
 | Version / status | v0.1 · Draft — readiness/cancellation rule traced to `FR-02-13` in W1 |
-| Author | ReFeed Group D |
+| Author | ReFeed Group D - Linh |
 
 ## 1. Diagram
 
