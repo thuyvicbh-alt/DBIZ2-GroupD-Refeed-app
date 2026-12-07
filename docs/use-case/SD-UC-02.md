@@ -8,7 +8,7 @@ the activity diagram [AD-UC-02](../activity/AD-UC-02.md), not here.
 | Field | Value |
 |---|---|
 | Use case | UC-02 Manage Point-of-Origin and compliance profile |
-| Version | v1.1 · Aligned with current W1, AD-UC-02 & S-F01-02 |
+| Version | v1.1 |
 | FRs | FR-01-07, FR-01-08 (each appears once) |
 | Preconditions | The supplier has an `Active` registered account with a unique `Supplier_ID` and initial compliance data (`UC-01` / `FR-01-01`, `FR-01-02`), and opens `S-F01-02`. |
 | Success end state | Point-of-Origin details (`address`, `gps`, `location_confirmed`, `contact_name`, `contact_phone`) are validated and stored against `Supplier_ID`, and `S-F01-02` displays the `"Đủ điều kiện đặt lịch thu gom"` pill and `"Đã lưu thông tin"` toast so the supplier can request pickups (`UC-03`). |
