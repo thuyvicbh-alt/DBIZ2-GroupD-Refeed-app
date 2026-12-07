@@ -1,23 +1,15 @@
 # Sequence Diagram: SD-UC-08 Confirm and sign a UCO transaction
 
-Lesson 4, analysis level. This sequence uses the elements of the
-[physical design](../architecture/architecture.md). Supplier choices and retry control are in
-[AD-UC-08](../activity/AD-UC-08.md); screen behaviour follows
-[S-F03-01](../external-design/screens/screen-spec-S-F03-01.md).
+Lesson 4, analysis level. [AD-UC-08](../activity/AD-UC-08.md) shows the supplier's choices and how the system handles retries. This sequence uses the [physical design](../architecture/architecture.md) to show review, signing and confirmation of the balance credit.
 
 | Field | Value |
 |---|---|
-| Use case / feature | UC-08 Confirm and sign a UCO transaction · F-03 UCO Transaction |
-| Primary actor | Supplier |
-| Version / status | v1.4 · Draft for group review |
+| Use case | UC-08 Confirm and sign a UCO transaction |
+| Version | v1.4 · Draft for group review |
 | Author | Nguyễn Đức Minh - 2412560029 |
-| Inputs | [W0](../function-list/w0-scope.md) UC-08 / BR-05 / BR-08 · [W1](../function-list/w1-function-list.md) L2/L3 FR-03-01–FR-03-10 · [SD-UC-07](SD-UC-07.md) · S-F03-01 · [Screen Transition](../external-design/screen-transition.md) · Architecture SyR-04 / ADR-001 / ADR-003 |
-| Preconditions | Supplier is signed in with permission to sign their own transaction. Signing requires an unsigned draft prepared by UC-07. |
-| Success end state | Reviewed agreement hash and amount locked, electronic signature and signing time stored, linked pickup Completed. BR-05 governs the locked amount. Only the signed result triggers UC-12 under BR-08. |
-| Other results | Empty state with no owned unsigned draft. Input correction or retry after a confirmed failure. Status verification before retry when the signing outcome is unknown. |
-| Functions covered | FR-03-01–FR-03-10, each on one message with its exact W1 L2 name. |
-
-## 1. Sequence
+| Primary actor | Supplier |
+| Functions | F-03 FR-03-01–FR-03-10 · shared permission check FR-06-04 |
+| Inputs | [W0](../function-list/w0-scope.md) UC-08 and BR-05/08 · [W1](../function-list/w1-function-list.md) UC-08 L2/L3 · [Architecture](../architecture/architecture.md) SyR-04 · [ADR-001](<../architecture/adr/ADR-001-Multi-portal Architecture.md>) · [ADR-003](../architecture/adr/ADR-003-External-Financial-Payouts.md) · [SD-UC-07](SD-UC-07.md) · [S-F03-01](../external-design/screens/screen-spec-S-F03-01.md) · [Screen Transition](../external-design/screen-transition.md) |
 
 ```mermaid
 sequenceDiagram
@@ -85,17 +77,11 @@ sequenceDiagram
   end
 ```
 
-The sequence follows AD decisions d1 (draft availability), d2 (supplier confirmation),
-d3 (input validity) and d4 (signing result). The service gets the supplier ID from the
-authenticated session and applies FR-06-04 and the ownership check on retrieval and submission.
-
-## 2. Use-case handoffs
-
-| Boundary | Contract |
+| Step | Design contract |
 |---|---|
-| UC-07 → UC-08 | Use the saved handover, pricing and unsigned draft. BR-05 locks the reviewed document hash with the stored amount on signing. |
-| UC-08 → UC-12 | Use the committed signature, locked base payment and bonus, and collected quantity. UC-12 owns the balance, volume and tier updates under BR-08. The result shown on S-F03-01 depends on whether credit has been confirmed. |
-| UC-08 → UC-09 / UC-10 | The receipt opens on S-F03-02. Warehouse receiving can follow confirmed signing. The warehouse process preserves the locked amount. |
+| Retrieve and review | Use the saved handover, pricing and unsigned draft from UC-07. The service checks FR-06-04 and ownership on retrieval and submission using the authenticated supplier ID. The screen shows an empty state when there is no owned unsigned draft. |
+| Confirm and sign | Validate the signature and explicit confirmation. Under BR-05, successful signing locks the reviewed document hash and stored amount, saves the signature and signing time, and marks the linked pickup Completed. |
+| Credit the balance | The committed signing result triggers [UC-12](SD-UC-12.md) under BR-08. UC-12 uses the locked base payment and bonus and the collected quantity to update balance, volume and tier. The signing screen reflects whether credit has been confirmed. |
+| View receipt and receive at the warehouse | The receipt opens on [S-F03-02](../external-design/screens/screen-spec-S-F03-02.md). [UC-10](SD-UC-10.md) can receive the collection after confirmed signing and preserves the locked amount. |
 
-See the [AD acceptance scenarios](../activity/AD-UC-08.md#3-branches-and-acceptance-tests)
-and [open recovery decisions](../activity/AD-UC-08.md#6-open-questions).
+The sequence follows AD decisions d1 (draft availability), d2 (supplier confirmation), d3 (input validity) and d4 (signing result). Invalid inputs can be corrected, and a confirmed signing failure can be retried. An unknown result must be checked before retrying. See the [acceptance scenarios](../activity/AD-UC-08.md#3-branches-and-acceptance-tests) and [open recovery decisions](../activity/AD-UC-08.md#6-open-questions).
