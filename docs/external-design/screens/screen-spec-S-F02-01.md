@@ -145,7 +145,7 @@ Colours, fonts and corners are specified by the design tokens in
 - [x] The five mockups are separate image files named with the Screen ID; supplied 1680 × 3120 exports are retained unchanged, including margins and captions.
 - [x] The numbered images exist, and their numbers match the # column of the element inventory.
 - [x] Every visible element in the mockups appears in the element inventory.
-- [ ] Every colour in the mockups is a design token from ui-conventions.md.
+- [x] Every colour in the mockups is a design token from ui-conventions.md.
 - [x] Every input element has a validation rule or an explicit "none".
 - [x] All five states are filled in.
 - [x] Navigation targets use the current Screen List IDs.
