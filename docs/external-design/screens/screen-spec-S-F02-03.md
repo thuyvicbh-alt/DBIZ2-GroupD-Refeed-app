@@ -53,7 +53,7 @@ All colours, fonts and corners come from the design tokens in
 | 2 | Notification button | Icon button with count | `notification.unread_count` for the driver; count hidden when 0 | Yes | count shown only when > 0 |
 | 3 | Title | Header | `driver.full_name` (e.g. "Trịnh Trần Phương Tuấn") | Yes | |
 | 4 | Context line | Text | `driver.id` + " · " + `vehicle.plate` (e.g. "D018 · 29C-123.45") | Yes | ID `D` + 3 digits; plate as registered (ui-conventions §2) |
-| 5 | Route progress | Stat card (highlight) | `route.done_count` " / " `route.stop_count` " điểm"; `route.area` (FR-02-01) | Yes | done = stops whose `pickup.status` is not Driver Assigned |
+| 5 | Route progress | Stat card (highlight) | `route.done_count` " / " `route.stop_count` " điểm"; `route.area` (FR-02-01) | Yes | Count stops that meet the processed criteria in SR-005. |
 | 6 | Collected today | Stat card | sum of `collection.actual_quantity` of the route; "Ước tính cả tuyến: " `route.estimated_volume` (FR-02-01 grouped volume) | Yes | 1 decimal + " kg" |
 | 7 | Section label | Text | static: "Thứ tự điểm thu gom" | Yes | |
 | 8 | Stop list | Scrollable list of stop cards | `route.stops` ordered by `stop.sequence` (optimized order from FR-02-02) | Yes | one card per pickup of the route; list scrolls, header stays fixed |
@@ -74,7 +74,7 @@ All colours, fonts and corners come from the design tokens in
 | Empty (no data) | Header "Trịnh Trần Phương Tuấn", "D018 · 29C-123.45"; no unread count; card with truck icon "Hôm nay bạn chưa được giao tuyến" — "Tuyến mới sẽ hiện ở đây khi nhân viên ReFeed điều phối. Bạn sẽ nhận được thông báo." and button "Tải lại danh sách tuyến"; no stat cards, no list | No route dispatched to this driver for today |
 | Loading | Header without unread count; grey placeholders for the two stat cards, the section label and three stop cards (the middle one with a button block); text "Đang tải tuyến…" | Route is being fetched |
 | Error | Orange banner "Không tải được tuyến mới nhất — Mất kết nối mạng. Đang hiển thị dữ liệu lúc 10:12." with link "Thử lại"; below it the last loaded route: stat cards and stop list (Điểm 1 · 07:00 - 08:00 Cơm Tấm Bà Triệu "Đã hoàn thành", Điểm 2 Quán Phở Hàng Bài with "Mở điểm thu gom") | The route request failed; a cached copy exists |
-| Success / confirmation | Time 12:58; no unread count; check mark, "Đã hoàn thành tuyến" — "Bạn đã ghé đủ 5 điểm ở Hoàn Kiếm. Hãy chở UCO về Kho Hà Nội để nhập kho."; summary card: "Đã thu gom 4 điểm · 150,0 kg", "Đã hủy (UCO chưa sẵn sàng) 1 điểm · PK-00128", "Biên bản chờ nhà cung cấp ký 1"; button "Xem lại các điểm thu gom" | No stop of the route is left in status Driver Assigned (AD-UC-06 `d2` [No]) |
+| Success / confirmation | Time 12:58; no unread count; check mark, "Đã hoàn thành tuyến" — "Bạn đã ghé đủ 5 điểm ở Hoàn Kiếm. Hãy chở UCO về Kho Hà Nội để nhập kho."; summary card: "Đã thu gom 4 điểm · 150,0 kg", "Đã hủy (UCO chưa sẵn sàng) 1 điểm · PK-00128", "Biên bản chờ nhà cung cấp ký 1"; button "Xem lại các điểm thu gom" | Every stop meets the processed criteria in SR-005 (AD-UC-06 `d2` [No]). |
 
 ## 5. Interactions and navigation
 
@@ -95,9 +95,9 @@ All colours, fonts and corners come from the design tokens in
 |---|---|---|
 | SR-001 | The driver sees only the route assigned to their own `driver.id`. | FR-02-08; FR-06-04 |
 | SR-002 | Stops are listed in the optimized visiting order set at dispatch; the driver may still open any remaining stop. | FR-02-02; AD-UC-06 open question 4 (default) |
-| SR-003 | "Mở điểm thu gom" appears on one card only: the first stop in order whose `pickup.status` is Driver Assigned (the current stop, green border). | FR-02-08, FR-02-09 |
+| SR-003 | "Mở điểm thu gom" appears on one card only: the first unprocessed stop in visiting order (the current stop, green border). An `Arrived` stop with unsaved collection details remains available to resume. | FR-02-08, FR-02-09, FR-02-12, SR-005 |
 | SR-004 | Statuses are shown with text and icon, never by colour alone. | ui-conventions §5 |
-| SR-005 | When no stop is left in Driver Assigned, the screen shows the success state instead of the list. | AD-UC-06 `d2` [No] |
+| SR-005 | A stop is processed once its collection details have been saved or its pickup is `Cancelled`. Arrival alone leaves the stop unprocessed. Show the route success state only when all stops are processed, even if supplier signatures are still pending. | FR-02-12, FR-02-13, AD-UC-06 `d2` [No] |
 | SR-006 | When the route cannot be refreshed, the last loaded copy is shown with its time ("dữ liệu lúc 10:12"); saving at a pickup point still needs a connection. | AD-UC-06 open question 3 (default) |
 
 ## 7. Linked requirements

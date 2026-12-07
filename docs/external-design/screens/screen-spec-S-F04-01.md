@@ -7,7 +7,7 @@
 | Actor | Warehouse Staff |
 | Priority | Must |
 | Feature | F-04 Warehouse Receiving & Mass Balance |
-| Activity diagrams | AD-UC-04 (actions "Scan/enter collection ID", "Record actual received weight", "Confirm warehouse receiving") |
+| Activity diagrams | [AD-UC-10](../../activity/AD-UC-10.md), [SD-UC-10](../../use-case/SD-UC-10.md) |
 | Mockup images | `img/S-F04-01-default.png` (default), `img/S-F04-01-default-numbered.png`, four state images and four numbered state images (section 2) |
 | Frame width | 390px phone frame (exported at 3x, 1470 × 2832 pixels including the device frame) |
 | Figma frame | Frames "S-F04-01 / 1" to "S-F04-01 / 5", page "4 màn × 5 trạng thái" in the ReFeed Figma file |

@@ -7,7 +7,7 @@
 | Actor | ReFeed Staff (`Nhân viên ReFeed`, `RF-004`) |
 | Priority | Must (staff home shell & navigation hub in Screen List; underlying consolidated KPI view `FR-06-01` has Effective Priority `Should` in W4) |
 | Feature | F-06 Operations, Audit & Compliance |
-| Use cases | UC-15 (`Monitor operations, compliance status, trace UCO through supply chain`; note: `AD-UC-15` is not among the 10 remaining activity diagrams in W3, UI actions follow Screen List & `FR-06-01`) |
+| Use case | UC-15 Monitor operations and compliance status. See [AD-UC-15](../../activity/AD-UC-15.md) and [SD-UC-15](../../use-case/SD-UC-15.md) for the role check (`FR-06-04`) and KPI view (`FR-06-01`). |
 | Mockup images | `img/S-F06-01-default.png` (default), five numbered state images and four state images (section 2) |
 | Frame width | 370px screen inside a 390 × 844 device frame (exported at 3x with a 50px shadow margin, 1470 × 2832 pixels) |
 | Figma frame | ReFeed Mobile App – ReFeed Staff Flow (`06012.pdf`, Page 1) |
