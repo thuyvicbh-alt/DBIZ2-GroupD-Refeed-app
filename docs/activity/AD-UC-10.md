@@ -15,7 +15,7 @@
 | FRs covered | FR-04-01, FR-04-02, FR-04-03, FR-04-04, FR-04-05 |
 | Business rules applied | BR-06 for receiving and BR-07 for downstream eligibility. |
 | Version / status | v0.1 · Reviewed |
-| Author | Vu Quynh Tho |
+| Author | Vu Quynh Tho - 2411560045 |
 
 ## 1. Diagram
 
