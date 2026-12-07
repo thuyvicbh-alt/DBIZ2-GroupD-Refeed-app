@@ -15,7 +15,7 @@
 | FRs covered | `FR-06-01`, `FR-06-04` (W4 effective priority: `Must` for role check `FR-06-04` and staff home navigation shell `S-F06-01`; `Should` for consolidated KPI view `FR-06-01`; `Won't` for deferred supply-chain trace `FR-04-11`) |
 | Business rules applied | Role-based access restriction (`FR-06-04`, `S-F06-01` `SR-001`), 24-hour overdue pending-dispatch highlighting (`SR-002`), warehouse receiving discrepancy alert surfacing from `FR-04-03` (`SR-003`), and offline cached-snapshot preservation (`SR-004`). |
 | Version / status | v1.0 · Aligned with `S-F06-01`, `AD-UC-06`/`AD-UC-10`, and W1 (`08e751f`) |
-| Author | Nguyen Quang Minh \| Group D |
+| Author | Group D |
 
 ## 1. Diagram
 

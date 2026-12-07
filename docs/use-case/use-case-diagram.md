@@ -64,7 +64,7 @@ One sequence diagram per use case, at analysis level: the lifelines are the elem
 | Use case | Sequence diagram | Status |
 |---|---|---|
 | UC-01 Register or log in as a UCO supplier | [SD-UC-01](SD-UC-01.md) | Done |
-| UC-02 Manage point-of-origin and compliance profile | [SD-UC-02](SD-UC-02.md) | Draft available |
+| UC-02 Manage point-of-origin and compliance profile | [SD-UC-02](SD-UC-02.md) | Done |
 | UC-03 Request and schedule a UCO pickup | [SD-UC-03](SD-UC-03.md) | Done |
 | UC-04 Track and manage a pickup status | [SD-UC-04](SD-UC-04.md) | Done |
 | UC-05 Plan and dispatch a collection route | [SD-UC-05](SD-UC-05.md) | Done |
@@ -75,10 +75,10 @@ One sequence diagram per use case, at analysis level: the lifelines are the elem
 | UC-10 Receive and verify collected UCO at warehouse | [SD-UC-10](SD-UC-10.md) | Done |
 | UC-11 Manage UCO batch and mass-balance records | [SD-UC-11](SD-UC-11.md) | Done |
 | UC-12 Manage loyalty status and payout balance | [SD-UC-12](SD-UC-12.md) | Done |
-| UC-13 View Green Profile and contribution history | — | Screen behavior in [S-F05-02](../external-design/screens/screen-spec-S-F05-02.md) |
-| UC-14 Access ESG / environmental contribution reports | — | Screen behavior in [S-F05-03](../external-design/screens/screen-spec-S-F05-03.md) |
-| UC-15 Monitor operations and compliance status | [SD-UC-15](SD-UC-15.md) | Draft available |
-| UC-16 Review audit trail and generate compliance reports | — | Screen behavior in [S-F06-02](../external-design/screens/screen-spec-S-F06-02.md) |
+| UC-13 View Green Profile and UCO contribution history | SD-UC-13 | Not drawn · screen behavior in [S-F05-02](../external-design/screens/screen-spec-S-F05-02.md) |
+| UC-14 Access ESG / environmental contribution reports | SD-UC-14 | Not drawn · screen behavior in [S-F05-03](../external-design/screens/screen-spec-S-F05-03.md) |
+| UC-15 Monitor operations and compliance status | [SD-UC-15](SD-UC-15.md) | Done |
+| UC-16 Review audit trail and generate compliance reports | SD-UC-16 | Not drawn · screen behavior in [S-F06-02](../external-design/screens/screen-spec-S-F06-02.md) |
 
 ## Change log
 

@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Version | v2.1 (4 External Actors) |
-| Built from | [CVCA](cvca.md) & Context Diagram Revision |
+| Built from | [CVCA](cvca.md) |
 | System Boundary | `ReFeed System` |
 | External Entities | UCO Suppliers · UCO Collectors · Warehouse Staff · ReFeed Staff |
 
