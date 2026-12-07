@@ -43,7 +43,6 @@ flowchart LR
   SUP --- UC12
   SUP --- UC13
   SUP --- UC14
-  SUP --- UC15
 
   DRV --- UC06
   DRV --- UC07
@@ -52,6 +51,7 @@ flowchart LR
   WAR --- UC11
 
   RS --- UC05
+  RS --- UC15
   RS --- UC16
 ```
 
