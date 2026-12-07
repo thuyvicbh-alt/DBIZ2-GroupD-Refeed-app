@@ -66,7 +66,7 @@ One sequence diagram per use case, at analysis level: the lifelines are the elem
 | Use case | Sequence diagram | Status |
 |---|---|---|
 | UC-01 Register or log in as a UCO supplier | [SD-UC-01](SD-UC-01.md) | Done |
-| UC-02 Manage point-of-origin and compliance profile | SD-UC-02 | Not drawn |
+| UC-02 Manage point-of-origin and compliance profile | [SD-UC-02](SD-UC-02.md) | Done |
 | UC-03 Request and schedule a UCO pickup | [SD-UC-03](SD-UC-03.md) | Done |
 | UC-04 Track and manage a pickup status | [SD-UC-04](SD-UC-04.md) | Done |
 | UC-05 Plan and dispatch a collection route | [SD-UC-05](SD-UC-05.md) | Done |
@@ -77,8 +77,9 @@ One sequence diagram per use case, at analysis level: the lifelines are the elem
 | UC-10 Receive and verify collected UCO at warehouse | [SD-UC-10](SD-UC-10.md) | Done |
 | UC-11 Manage UCO batch and mass-balance records | [SD-UC-11](SD-UC-11.md) | Done |
 | UC-12 Manage loyalty status and payout balance | [SD-UC-12](SD-UC-12.md) | Done |
-| UC-13 Withdraw accumulated payout balance | SD-UC-13 | Done |
-| UC-14 to UC-17 | SD-UC-14 to SD-UC-17 | Not drawn |
+| UC-13 View Green Profile and UCO contribution history | SD-UC-13 | Not drawn |
+| UC-15 Monitor operations, compliance status, trace UCO through supply chain | [SD-UC-15](SD-UC-15.md) | Done |
+| UC-14 and UC-16 | SD-UC-14 and SD-UC-16 | Not drawn |
 
 ## Change log
 
