@@ -11,10 +11,10 @@
 | Trigger | ReFeed Staff selects an area and requests a route plan from S-F02-01. |
 | Preconditions | Staff has an active session and permission for the protected action. Planning uses current eligible pending requests, stop locations, estimated demand and vehicle-capacity data. |
 | Full success | ReFeed assigns the confirmed driver and vehicle, saves and dispatches the route, sets the included pickups to `Driver Assigned` and sends the assigned driver a notification. |
-| Other outcomes | Staff can leave without dispatching. Planning or pre-dispatch validation can fail before any assignment or pickup update. A notification failure after dispatch leaves the confirmed route and pickup statuses in place. |
+| Other outcomes | Staff can leave before dispatch. If dispatch fails without changes, staff can correct or retry. An unconfirmed or incomplete dispatch needs reconciliation before retry. A notification failure leaves an already confirmed dispatch in place. |
 | Functions and rules | FR-02-01–FR-02-07 (Must in W1 and W4); BR-04 requires grouped estimated demand to fit the assigned vehicle. BR-03 applies to UC-04 when included pickups reach `Driver Assigned`. Protected actions use FR-06-04/05. |
-| Version / status | v1.1 · Draft for group review |
-| Author | Nguyễn Đức Minh · ReFeed Group D |
+| Version / status | v1.2 · Draft for group review |
+| Author | Nguyễn Đức Minh - 2412560029 |
 
 ## 1. Diagram
 
@@ -43,10 +43,14 @@ swimlane-beta TB
     s4("Assign driver and vehicle to route (FR-02-04)")
     s5("Save and dispatch collection route (FR-02-05)")
     s6("Update included pickups to Driver Assigned (FR-02-06)")
+    d5{"Dispatch and pickup update outcome?"}
     o1["Included pickup requests [Driver Assigned]"]
     s7("Notify assigned driver (FR-02-07)")
+    d6{"Notification send confirmed?"}
     stop1@{ shape: fr-circ }
     stop2@{ shape: fr-circ }
+    stop3@{ shape: fr-circ }
+    stop4@{ shape: fr-circ }
   end
   start --> a1 --> s1 --> d2
   d2 -->|"[yes]"| s2 --> d3
@@ -55,13 +59,18 @@ swimlane-beta TB
   d3 -->|"[no]"| stop2
   d1 -->|"[yes]"| d4
   d1 -->|"[leave without confirming]"| stop2
-  d4 -->|"[yes]"| s4 --> s5 --> s6 --> o1 --> s7 --> stop1
+  d4 -->|"[yes]"| s4 --> s5 --> s6 --> d5
   d4 -->|"[no]"| stop2
+  d5 -->|"[dispatch and updates confirmed]"| o1 --> s7 --> d6
+  d5 -->|"[failed, no changes applied]"| stop2
+  d5 -->|"[incomplete or outcome unknown]"| stop3
+  d6 -->|"[yes]"| stop1
+  d6 -->|"[no]"| stop4
 ```
 
 - Opening or dismissing the modal keeps the proposal available in the current review. Only its final action enters the confirmation path. Leaving the screen ends the attempt before assignment.
 - The ReFeed System lane includes route optimisation. [SD-UC-05](../use-case/SD-UC-05.md) shows Google Maps API as the integration for FR-02-02. W0 lists its map and route data as external.
-- The positive path after d4 shows the required ordering. The dispatch result and notification result are checked separately as described below.
+- s4–s6 show the required order for a dispatch attempt. Pickup updates require a successful route write. d5 requires a confirmed route and pickup updates before notifying the driver. A confirmed dispatch remains valid if the portal loses its response. The portal keeps the reviewed context and checks the original attempt before allowing a repeat. The lookup contract is open in §6.
 
 ## 2. Node trace
 
@@ -76,8 +85,11 @@ swimlane-beta TB
 | s4 | System action | FR-02-04 / FR-02-04-BE. Assign the confirmed driver and vehicle. |
 | s5 | System action | FR-02-05 / FR-02-05-BE. Save and dispatch the confirmed route with its assignments. |
 | s6, o1 | System action, object | FR-02-06 / FR-02-06-BE. Update only included pickups to `Driver Assigned`. Those pickups become locked against supplier modification under BR-03. |
+| d5 | Decision | S-F02-02 SR-007. Confirm both dispatch and pickup updates, distinguish a confirmed failure without changes, and flag incomplete or unknown results for reconciliation. |
 | s7 | System action | FR-02-07 / FR-02-07-BE. Notify the assigned driver after the pickup updates. Driver opens S-F02-03 under UC-06 / FR-02-08. |
-| stop1, stop2 | Activity finals | Dispatch path processed, or the current attempt ends before assignment. See failure handling below. |
+| d6 | Decision | S-F02-02 SR-008. Show confirmation of sending only when sending was confirmed. |
+| stop1, stop2 | Activity finals | Dispatch and notification confirmed, or the attempt ends without committing a dispatch. |
+| stop3, stop4 | Activity finals | Dispatch requires reconciliation, or dispatch is confirmed and notification needs separate follow-up. |
 
 ## 3. Branches and acceptance scenarios
 
@@ -92,8 +104,10 @@ The fixture uses kg for both demand and capacity. The first two pickups have est
 | Dismiss or leave | Staff reviews a proposal and closes the confirmation modal or leaves S-F02-02. | Modal dismissal returns to review. Leaving ends the attempt without assignment, dispatch, pickup changes or notification. |
 | Stale proposal or resources | A selected vehicle becomes unavailable, its capacity is insufficient, or an included pickup is no longer eligible at final submission. | Reject the current confirmation before assignment. Show the affected field or proposal feedback and allow staff to refresh, reselect or replan. |
 | Confirm | Eligible resources and pickups pass revalidation. Staff confirms dispatch for PK-00125 and PK-00126. | Assign resources and dispatch the route. Update only these pickups to `Driver Assigned`, then send the driver's notification. The notification send result is displayed separately from the dispatch result. |
-| Notification failure | Dispatch and included pickup updates are confirmed, but the notification fails. | Show confirmed dispatch with a separate notification error. Recovery concerns the notification for the existing route. |
-| Outcome unknown | The request times out before the client can confirm the dispatch result. | Check the existing result before enabling another dispatch attempt. |
+| Confirmed dispatch failure | The service confirms the dispatch attempt failed without applying route, assignment or pickup changes. | Keep the reviewed proposal available for correction or retry. Send no notification. |
+| Incomplete dispatch | The route was saved but an included pickup update failed. | Withhold dispatch success and notification. Reconcile the original route and pickup updates before allowing a repeat confirmation. |
+| Outcome unknown | The request times out before the client can confirm the dispatch result. | Keep the proposal context and check the original attempt before enabling a repeat. A timeout alone cannot confirm whether dispatch or notification occurred. |
+| Notification failure | Dispatch and pickup updates are confirmed, but sending the notification fails or cannot be confirmed. | Show confirmed dispatch with a separate notification result. Follow up on the notification for the existing route. |
 | Access denied | An authenticated user lacks permission for planning or dispatch. | Deny the protected action and record the denial (FR-06-04/05). |
 
 ## 4. Object states and handoffs
@@ -115,17 +129,20 @@ The staff entry is S-F06-01. The two dispatch screens follow the [Screen Transit
 
 ## 6. Open questions
 
-| # | Decision | Current specification |
-|---|---|---|
-| 1 | Proposal retention and whether staff can reopen a proposal after leaving | The current attempt ends before dispatch. The active review can reuse the proposal after modal dismissal. |
-| 2 | Pending eligibility, resource selection, planning-capacity source and estimate policy | The screen draft uses `Requested` requests and the sum of estimate upper bounds. At confirmation, BR-04 requires the proposed group to fit the selected vehicle. |
-| 3 | Dispatch transaction boundary, request identity and recovery for an uncertain commit or failed notification | The UI checks the existing result before another attempt and distinguishes notification failure from an unconfirmed dispatch. |
-| 4 | Map provider boundary in the context model | W0 and ADR-002 identify Google Maps API. The sequence shows the integration explicitly. |
+| # | Question | Blocking? | Default applied |
+|---|---|---|---|
+| 1 | Can staff reopen an unconfirmed route proposal after leaving review? | No for the current review flow | The proposal stays available while the review is open, including after modal dismissal. Retention after leaving is open in S-F02-01 §9. |
+| 2 | Which vehicle capacity does planning use before staff select a vehicle? | Yes for planner implementation | The example uses 250 kg and sums the upper estimates of two `Requested` pickups. BR-04 checks the chosen vehicle again at dispatch. The capacity source and estimator policy are open in S-F02-01 §9. |
+| 3 | Which identifier lets staff or the portal check the original attempt after a timeout, and who resolves incomplete pickup updates? | Yes for recovery implementation | Keep the original attempt under review until the route and pickup results are known. Handle notification follow-up against the confirmed route. Request identity, reconciliation ownership and notification retry policy are open in S-F02-02 §9. |
+| 4 | Should the Context Diagram show Google Maps API as an external system? | No for UC-05 | The AD follows the current four-actor Context Diagram. The SD shows the Google Maps integration from ADR-002. |
 
 ## 7. Verification log
 
-| Check | Result |
-|---|---|
-| Mermaid rendering | Both AD-UC-05 and SD-UC-05 rendered to SVG with Mermaid CLI 11.16.0 / Mermaid 11.17.2 on 2026-12-04. |
-| Requirement trace | Each of the seven current W1 UC-05 functions appears once in each diagram. The confirmation gate follows FR-02-04, and the capacity and supplier-lock handoffs trace to BR-04 and BR-03. |
-| Branches and design references | Four binary decisions, current screen IDs, linked mockups and W4 Must priorities checked against the local design package and the pinned W0/W1. The table in §3 defines documentation acceptance scenarios. |
+| Check | Result | By | Date |
+|---|---|---|---|
+| Mermaid rendering | AD-UC-05 and SD-UC-05 v1.2 rendered to valid SVG with Mermaid CLI 11.16.0 / Mermaid 11.17.2. | Automated check | 2026-12-07 |
+| Decision guards and merges | Six decisions with thirteen guarded outcomes. Each action has one incoming flow. | Automated check | 2026-12-07 |
+| Fork and join pairing | N/A. No fork or join. | Automated check | 2026-12-07 |
+| W1 system action trace | Seven of seven W1 L2 functions appear once by exact name and ID in each diagram. | Automated check | 2026-12-07 |
+| Lanes and AD–SD branches | Staff and system lanes follow Context. The SD shows the six dispatch decisions and the portal's timeout case. | Review | 2026-12-07 |
+| Review findings | Remaining planning-capacity, proposal retention and recovery decisions are logged in §6. | Review | 2026-12-07 |

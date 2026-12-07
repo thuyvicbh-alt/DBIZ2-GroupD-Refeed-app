@@ -5,7 +5,8 @@ Lesson 4, analysis level. [AD-UC-05](../activity/AD-UC-05.md) shows the staff an
 | Field | Value |
 |---|---|
 | Use case | UC-05 Plan and dispatch a UCO collection route |
-| Version | v1.1 · Draft for group review |
+| Version | v1.2 · Draft for group review |
+| Author | Nguyễn Đức Minh - 2412560029 |
 | Primary actor | ReFeed Staff |
 | Functions | FR-02-01–FR-02-07; shared permission checks FR-06-04/05 |
 | Inputs | [W0](../function-list/w0-scope.md) UC-05 and BR-04 · [W1](../function-list/w1-function-list.md) UC-05 L2/L3 · [ADR-002](../architecture/adr/ADR-002-Google-Maps-API-Integration.md) · [S-F02-01](../external-design/screens/screen-spec-S-F02-01.md) · [S-F02-02](../external-design/screens/screen-spec-S-F02-02.md) |
@@ -13,8 +14,8 @@ Lesson 4, analysis level. [AD-UC-05](../activity/AD-UC-05.md) shows the staff an
 ```mermaid
 sequenceDiagram
   actor O as ReFeed Staff
-  participant W as Admin Web
-  participant C as Collection service
+  participant W as Admin Portal
+  participant C as Collection & Routing Service
   participant D as ReFeed database
   participant M as Google Maps API
   actor U as Driver / Collector
@@ -29,7 +30,7 @@ sequenceDiagram
     C-->>W: Return planning feedback
     W-->>O: Keep eligible selection available for correction
   end
-  C->>M: Obtain optimized visiting order for feasible group (FR-02-02)
+  C->>M: Obtain optimized visiting order from map/route data (FR-02-02)
   M-->>C: Return visiting order or routing failure
   break No usable visiting order
     C-->>W: Return routing failure
@@ -38,7 +39,7 @@ sequenceDiagram
   C-->>W: Return proposal and ordered stops
   W-->>O: Show proposal-ready result in queue
   O->>W: Tap Xem chi tiết for the same proposal
-  W-->>O: Display proposed collection route on S-F02-02 (FR-02-03)
+  W-->>O: Display proposed collection route (FR-02-03)
   O->>W: Select candidate driver and vehicle and open confirmation modal
   opt Staff dismisses the modal
     W-->>O: Return to review with candidate selections
@@ -54,14 +55,33 @@ sequenceDiagram
       W-->>O: Show the affected selection or request replanning
     else Proposal remains valid
       C->>C: Assign driver and vehicle to route (FR-02-04)
-      C->>D: Save and dispatch confirmed route (FR-02-05)
-      D-->>C: Confirm dispatched route reference
-      C->>D: Set included pickups to Driver Assigned (FR-02-06)
-      D-->>C: Confirm included pickup updates
-      C-->>U: Send dispatched route notification (FR-02-07)
-      Note over C,U: Driver opens S-F02-03 under UC-06 / FR-02-08.
-      C-->>W: Return confirmed dispatch and notification send result
-      W-->>O: Show dispatch result and the separate notification outcome
+      C->>D: Save and dispatch collection route (FR-02-05)
+      D-->>C: Return route write result
+      opt Route write succeeded
+        C->>D: Update included pickups to Driver Assigned (FR-02-06)
+        D-->>C: Return included pickup update result
+      end
+      opt Route dispatch and included pickup updates confirmed
+        C--)U: Notify assigned driver (FR-02-07)
+        Note over C,U: After delivery, driver opens S-F02-03 under UC-06.
+      end
+      alt Portal receives the outcome
+        C-->>W: Return dispatch outcome and any notification send result
+        alt Dispatch and pickup updates confirmed
+          alt Notification send confirmed
+            W-->>O: Show dispatch and notification confirmations
+          else Notification failed or is unconfirmed
+            W-->>O: Show confirmed dispatch with a separate notification result
+          end
+        else Dispatch failed without applying changes
+          W-->>O: Show failure and keep proposal available for correction or retry
+        else Dispatch incomplete or unconfirmed
+          W-->>O: Show reconciliation needed and keep repeat confirmation disabled
+        end
+      else Portal times out before receiving the outcome
+        W-->>O: Show dispatch outcome unconfirmed and keep repeat confirmation disabled
+        Note over O,W: Check the original attempt before allowing another dispatch.
+      end
     end
   else Staff leaves without submitting
     W-->>O: Return to queue before assignment
@@ -75,4 +95,4 @@ sequenceDiagram
 | Dispatch | FR-02-05-BE saves and dispatches the route. FR-02-06-BE changes only included pickups to `Driver Assigned`; this makes the BR-03 supplier lock applicable. |
 | Notify | FR-02-07-BE sends the notification after included pickup updates. A send result does not depend on whether the driver has opened the notification. |
 
-The sequence shows confirmed persistence acknowledgements on its success path. For an unknown dispatch outcome, S-F02-02 checks the existing result before another attempt. When notification fails after a confirmed commit, S-F02-02 retains the dispatch result and shows a separate notification error. The transaction boundary and recovery contract are open in [AD-UC-05 §6](../activity/AD-UC-05.md#6-open-questions).
+The portal confirms dispatch only when it has a confirmed route and the update result for every included pickup. It distinguishes an incomplete dispatch from a failed notification for an already dispatched route. The request identifier and recovery policy are open in [AD-UC-05 §6](../activity/AD-UC-05.md#6-open-questions).
