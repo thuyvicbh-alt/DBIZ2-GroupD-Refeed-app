@@ -11,7 +11,6 @@ Lesson 4, analysis level. This sequence uses the elements of the
 | Primary actor | Supplier |
 | Version / status | v1.4 · Draft for group review |
 | Author | Nguyễn Đức Minh - 2412560029 |
-| Repository baseline | GitHub main at [3fead6e](https://github.com/thuyvicbh-alt/DBIZ2-GroupD-Refeed-app/commit/3fead6e707f5e4c01d313834b66c3c262fb095eb) |
 | Inputs | [W0](../function-list/w0-scope.md) UC-08 / BR-05 / BR-08 · [W1](../function-list/w1-function-list.md) L2/L3 FR-03-01–FR-03-10 · [SD-UC-07](SD-UC-07.md) · S-F03-01 · [Screen Transition](../external-design/screen-transition.md) · Architecture SyR-04 / ADR-001 / ADR-003 |
 | Preconditions | Supplier is signed in with permission to sign their own transaction. Signing requires an unsigned draft prepared by UC-07. |
 | Success end state | Reviewed agreement hash and amount locked, electronic signature and signing time stored, linked pickup Completed. BR-05 governs the locked amount. Only the signed result triggers UC-12 under BR-08. |
