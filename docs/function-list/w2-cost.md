@@ -10,7 +10,7 @@ Lesson 5 (block W2). Derived from all 125 L3 rows in [W1](w1-function-list.md), 
 - Retained workshop parameters: `Parameters!B9:B11`, `B15:C17`, `B21:B23`, `B27:B28`, `B38`, `B42:B54`. Calculations use unrounded values; hours display one decimal and VND displays whole units.
 - W0 now lists 16 use cases. Withdrawal is absent from W0/W1 and has no task, effort or cost here. Current F-05 IDs follow their current behaviour: FR-05-07 = Green Profile; FR-05-08/09 = ESG report generation/provision. Previous withdrawal priorities are not copied onto these reused IDs.
 - For this alignment, every function retained in W1 is estimated. Effective release priorities come from W4; W0's Needed/not needed inventory flags are preserved in W0. W3 records the need to clarify those flags if the team intends them to govern release scope.
-- All-task totals include FR-04-11, the deferred trace query. Release totals and scenario shares exclude Won't rows. The source task ID `F-05-02-FE` is retained literally with parent `FR-05-02`; see W3 D-02.
+- All-task totals include FR-04-11, the deferred trace query. Release totals and scenario shares exclude Won't rows.
 
 ## Cost per L3 work item
 
@@ -114,7 +114,7 @@ Lesson 5 (block W2). Derived from all 125 L3 rows in [W1](w1-function-list.md), 
 | FR-04-11-BE | F-04 | BE | 16 | 11.2 | 2.4 | 13.6 | Senior | 4.080.000 | Won't |
 | FR-05-01-FE | F-05 | FE | 4 | 1.4 | 0.6 | 2.0 | Junior | 400.000 | Must |
 | FR-05-01-BE | F-05 | BE | 4 | 2.8 | 0.6 | 3.4 | Senior | 1.020.000 | Must |
-| F-05-02-FE | F-05 | FE | 4 | 1.4 | 0.6 | 2.0 | Junior | 400.000 | Must |
+| FR-05-02-FE | F-05 | FE | 4 | 1.4 | 0.6 | 2.0 | Junior | 400.000 | Must |
 | FR-05-02-BE | F-05 | BE | 4 | 2.8 | 0.6 | 3.4 | Senior | 1.020.000 | Must |
 | FR-05-03-BE | F-05 | BE | 8 | 5.6 | 1.2 | 6.8 | Senior | 2.040.000 | Must |
 | FR-05-04-BE | F-05 | BE | 4 | 2.8 | 0.6 | 3.4 | Senior | 1.020.000 | Must |
@@ -160,7 +160,7 @@ All 125 tasks: **688 base h; 552.0 person-hours; 151.700.000 VND**. Won't: **17.
 
 | Scenario | Scope | Person-hours | Cost (VND) | Meaning |
 |---|---|---|---|---|
-| Minimum scope | Must only | 428.4 | 117.820.000 | Minimum usable subset; capacity and acceptance blockers remain open |
+| Minimum scope | Must only | 428.4 | 117.820.000 | Costed Must subset pending capacity and dependency approval |
 | Expected scope | Must + Should | 520.2 | 142.960.000 | Planning case for team/client review |
 | Ceiling | Must + Should + Could | 534.4 | 146.820.000 | All in-scope work; excludes the deferred trace query |
 

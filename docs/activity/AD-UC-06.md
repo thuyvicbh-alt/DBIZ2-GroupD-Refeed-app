@@ -133,12 +133,12 @@ The state spelling `Arrived`; `Cancelled` is taken from the W1 `FR-02-09` and `F
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders on mermaid.live (Mermaid 11.16+ for `swimlane-beta`) | Pass | | |
-| Every decision has guards on all outgoing flows, with no intended overlap or gap | Pass by inspection | | |
-| No action has two incoming flows; merge nodes are used for loops | Pass by inspection | | |
-| Every fork has a matching join | N/A — no fork used | | |
-| Every system action cites an FR | Pass — `s1` to `s6` cite `FR-02-08` to `FR-02-13`, including the readiness/cancellation behavior (`FR-02-13`) | | |
-| Every FR of this use case appears in the diagram | Pass (6 of 6 UC-06 rows in W1: `FR-02-08`, `FR-02-09`, `FR-02-10`, `FR-02-11`, `FR-02-12`, `FR-02-13`) | | |
-| Lane names match the Context Diagram and use-case actors | Partial — system matches; actor-label mismatch is open question 1 | | |
-| Related sequence diagram uses the same names and FR IDs; its alternative fragments appear here as decisions | Pass — `SD-UC-06` v2 uses the same actor (`UCO Collector / Driver`) and FR IDs (`FR-02-08` to `FR-02-13`); its outer `alt` "UCO not ready" / "UCO ready" appears here as `d0`, and its inner `alt` "required data missing or invalid" / "data valid" as `d1`. The loops through `m1` and `d2` are drawn only here, as the SD notes. | | |
-| AI critic prompt run; findings resolved or logged | Pass | | |
+| Mermaid rendering | Rendered to valid SVG with Mermaid CLI 11.16.0 / Mermaid 11.17.2. | Automated check | 2026-12-07 |
+| Every decision has guards on all outgoing flows, with no intended overlap or gap | Pass by inspection | — | — |
+| No action has two incoming flows; merge nodes are used for loops | Pass by inspection | — | — |
+| Every fork has a matching join | N/A — no fork used | — | — |
+| Every system action cites an FR | Pass — `s1` to `s6` cite `FR-02-08` to `FR-02-13`, including the readiness/cancellation behavior (`FR-02-13`) | — | — |
+| Every FR of this use case appears in the diagram | Pass (6 of 6 UC-06 rows in W1: `FR-02-08`, `FR-02-09`, `FR-02-10`, `FR-02-11`, `FR-02-12`, `FR-02-13`) | — | — |
+| Lane names match the Context Diagram and use-case actors | Partial — system matches; actor-label mismatch is open question 1 | — | — |
+| Related sequence diagram uses the same names and FR IDs; its alternative fragments appear here as decisions | Pass — `SD-UC-06` v2 uses the same actor (`UCO Collector / Driver`) and FR IDs (`FR-02-08` to `FR-02-13`); its outer `alt` "UCO not ready" / "UCO ready" appears here as `d0`, and its inner `alt` "required data missing or invalid" / "data valid" as `d1`. The loops through `m1` and `d2` are drawn only here, as the SD notes. | — | — |
+| AI critic prompt run; findings resolved or logged | Pass | — | — |

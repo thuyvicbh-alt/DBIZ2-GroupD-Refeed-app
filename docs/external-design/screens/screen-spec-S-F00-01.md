@@ -93,7 +93,7 @@ The Driver's home is the assigned route, so its card has the extra row "Trang ch
 | 4 | Show / hide password | tap | Switches the password between dots and plain text | stays |
 | 5 | Đăng nhập vào ReFeed | tap | Disables the form and shows the loading state; validates credentials (`FR-01-01`), authenticates the returning supplier (`FR-01-06`), and checks role permission (`FR-06-04`); then shows the success (`FR-01-04`) or the error state (`FR-01-05`) | stays (loading, then success or error state) |
 | 6 | Đăng ký tài khoản nhà cung cấp | tap | Opens the supplier registration form | S-F01-01 |
-| 7 | Success card | none (automatic) | Displays authentication result (`FR-01-04`) and opens the home of the signed-in role; if the user came from a notification link, opens the screen the link points to instead (SR-004) | Supplier → S-F00-02; Driver / Collector → S-F02-03; Warehouse Staff → Warehouse main menu; ReFeed Staff → S-F06-01 |
+| 7 | Success card | none (automatic) | Displays authentication result (`FR-01-04`) and opens the home of the signed-in role; if the user came from a notification link, opens the screen the link points to instead (SR-004) | Supplier → S-F00-02; Driver / Collector → S-F02-03; Warehouse Staff → S-F00-03; ReFeed Staff → S-F06-01 |
 
 ## 6. Screen-level rules
 
@@ -134,7 +134,7 @@ The Driver's home is the assigned route, so its card has the extra row "Trang ch
 |---|---|---|---|
 | 1 | [NEEDS CLARIFICATION: `AD-UC-01` describes the supplier only. Driver / Collector, Warehouse Staff and ReFeed Staff have no separate activity diagram for signing in; `FR-06-04` is the role-permission source for them.] | No | Open. Default: the same flow as `AD-UC-01` `d1` for every role, with the destination chosen by role (section 5, row 7). |
 | 2 | [NEEDS CLARIFICATION: is the "account type" select needed, or can the system read the role from the account?] | No | Open. Default: the select stays and is checked against the role of the account (SR-001); the success card shows the role of the account. |
-| 3 | [NEEDS CLARIFICATION: "Warehouse main menu" has no Screen ID in screen-transition.md (`Supplier home` is confirmed as `S-F00-02` in `AD-UC-01` §5).] | No | Open. Default: named as in screen-transition.md; add Screen ID when the warehouse menu is listed in the Screen List. |
+| 3 | Which screen is the warehouse home? | No | Closed. The Screen List identifies S-F00-03 as the warehouse home. |
 | 4 | [NEEDS CLARIFICATION: when a supplier is redirected from `S-F01-01` via `AD-UC-01` `s5` (`FR-01-03`), should `S-F00-01` show an informational banner saying the account already exists and pre-fill the email?] | No | Open. Default: `S-F00-01` opens in its Empty state for the supplier to sign in (`a2` → `s6`). |
 
 ---
@@ -147,6 +147,6 @@ The Driver's home is the assigned route, so its card has the extra row "Trang ch
 - [ ] Every colour in the mockup is a design token from ui-conventions.md.
 - [x] Every input element has a validation rule or an explicit "none".
 - [x] All five states are filled in.
-- [ ] Every navigation target is a Screen ID that exists in the Screen List (`Supplier home` is `S-F00-02`; `Warehouse main menu` has none, open question 3).
+- [x] Screen IDs for sign-in destinations match the Screen List and Screen Transition. Notification deep links use the role and ownership checks in SR-004.
 - [x] Every element that displays data names the field it displays.
 - [x] Every linked FR exists in the Function List, and every action of this screen in `AD-UC-01` is covered by an interaction row.

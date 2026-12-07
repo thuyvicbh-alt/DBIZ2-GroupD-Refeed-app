@@ -11,9 +11,9 @@
 | Trigger | The supplier signs a UCO transaction (UC-08) |
 | Preconditions | The supplier is signed in. The supplier account is active (`Active`). |
 | Success end state | The signed payment and quantity are added to the payout balance and verified volume, the tier is upgraded with a bonus when a higher threshold is reached, and the supplier sees the loyalty status and payout balance. |
-| Failure end state | None defined. The system does not move money; payments are made outside the application. |
+| Other outcome | A credit that has not been confirmed stays unconfirmed in the UI. The signed transaction remains valid. The original credit attempt must be reconciled before any repeat. |
 | FRs covered | FR-05-01 Retrieve Loyalty Tier & Payout Balance · FR-05-02 Display Loyalty Tier & History Details · FR-05-03 Add signed transaction payment to payout balance · FR-05-04 Add signed transaction quantity to verified UCO volume · FR-05-05 Upgrade loyalty tier · FR-05-06 Award tier upgrade bonus |
-| Business rules applied | BR-05 (Loyalty Tier Thresholds) |
+| Business rules applied | BR-08 (Loyalty Tier Thresholds) |
 | Version / status | v2.0 · Rebuilt on the current W1 function list, each FR appears once |
 | Author | Nguyen Thuy Vi - 2411560050 |
 
@@ -53,7 +53,7 @@ Reading notes:
 
 - Every action in the system lane carries one FR with its exact W1 name, and each FR appears once: `s5` FR-05-01, `s6` FR-05-02, `s1` FR-05-03, `s2` FR-05-04, `s3` FR-05-05, `s4` FR-05-06.
 - The diagram has one start point. The supplier signs the transaction (UC-08), the system updates balance, volume and tier, and the supplier later opens the Loyalty and Payout section to see the result.
-- Supplier actions carry no FR. Decisions follow the LabDesk example: the label has no tag, and section 2 gives the FR that decides each branch.
+- Supplier actions carry no FR. Section 2 gives the rule or requirement governing each decision.
 - `m1` is a **merge** node: the upgrade flow and the no-upgrade flow meet before the supplier opens the section.
 - **There is no withdrawal.** ReFeed cannot call a bank API. The supplier only views the accumulated balance and the payment history.
 - Two flows enter `stop1`. This is allowed: a final node is not an action.
@@ -67,8 +67,8 @@ that decides it.
 |---|---|---|---|
 | s1 | Action | Add signed transaction payment to payout balance | FR-05-03 |
 | s2 | Action | Add signed transaction quantity to verified UCO volume | FR-05-04 |
-| d1 | Decision | Higher tier threshold reached? | FR-05-05, BR-05 |
-| s3 | Action | Upgrade loyalty tier | FR-05-05, BR-05 |
+| d1 | Decision | Higher tier threshold reached? | FR-05-05, BR-08 |
+| s3 | Action | Upgrade loyalty tier | FR-05-05, BR-08 |
 | s4 | Action | Award tier upgrade bonus | FR-05-06 |
 | s5 | Action | Retrieve Loyalty Tier & Payout Balance | FR-05-01 |
 | d2 | Decision | Tier and history details requested? | FR-05-02 |
@@ -110,9 +110,9 @@ The signing action `a1` is on S-F03-01 (UC-08). The balance, volume and tier upd
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders (mermaid-cli 11.16.0) | Pass | | 28/11/2026 |
-| Every decision has guards on all outgoing flows | Pass | | 28/11/2026 |
-| Every system action cites an FR | Pass (6 of 6) | | 28/11/2026 |
-| Every FR of UC-12 appears in the diagram | Pass (FR-05-01 to FR-05-06) | | 28/11/2026 |
-| Each FR appears exactly once, with the exact W1 name | Pass | | 28/11/2026 |
-| Lane names match the Context Diagram | Pass | | 28/11/2026 |
+| Mermaid rendering | Rendered to valid SVG with Mermaid CLI 11.16.0 / Mermaid 11.17.2. | Automated check | 2026-12-07 |
+| Every decision has guards on all outgoing flows | Pass | — | 28/11/2026 |
+| Every system action cites an FR | Pass (6 of 6) | — | 28/11/2026 |
+| Every FR of UC-12 appears in the diagram | Pass (FR-05-01 to FR-05-06) | — | 28/11/2026 |
+| Each FR appears exactly once, with the exact W1 name | Pass | — | 28/11/2026 |
+| Lane names match the Context Diagram | Pass | — | 28/11/2026 |

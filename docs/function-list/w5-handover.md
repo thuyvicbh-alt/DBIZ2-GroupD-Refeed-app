@@ -10,7 +10,7 @@
 | Base: Must + Should | 520.2 | 142.960.000 | Expected planning scope for team/client review |
 | Optimistic: full scope | 534.4 | 146.820.000 | Includes Could; excludes Won't |
 
-The three MoSCoW tiers define scope scenarios. These are build costs before the separate money contingency; no invented ±20% scenario is applied. FR-04-11 is excluded. W6 remains the historical appraisal until its cash flows are recalculated with these revised inputs; its existing financial results must not be presented as results of this baseline.
+The three MoSCoW tiers define build scopes before the separate money contingency. FR-04-11 is excluded. [W6](w6-cash-flow.md) uses these build costs with one common operating forecast for comparison.
 
 The handover uses W0's 16 current use cases and W1's 86 L2 / 125 L3 rows. Withdrawal functionality has been removed. FR-05-07 now covers Green Profile (UC-13), FR-05-08/09 ESG (UC-14); monitoring is UC-15 and audit/compliance UC-16. Payout work is limited to accumulating and displaying balances under UC-12; actual bank transfers remain external. No withdrawal task or bank gateway is seeded.
 
@@ -26,7 +26,7 @@ The handover uses W0's 16 current use cases and W1's 86 L2 / 125 L3 rows. Withdr
 | Team capacity | 360 p-h = 6 people × 12 weeks × 5 productive h/week | Retained Parameters!B42:B45 |
 | Money contingency on Must | 10% = 11.782.000 VND; separate from build costs | Retained W5 rule; recalculated from W2 |
 | Scope contingency | Could = 2.7%; class target 20%; no extra 20% money buffer | W2/W4 |
-| Task identifier | Preserve literal F-05-02-FE with parent FR-05-02 | W1; W3 D-02 |
+| Task identifiers | Use the W1 FR identifier, with the layer suffix on L3 tasks | W1 and W3 D-02 |
 | Estimation status | Task-level planning estimates; team review pending | W1; W3 |
 
 ### Feasibility against the fixed capacity
@@ -143,7 +143,7 @@ Risk order: 1 = INT, 2 = BE, 3 = FE, retaining the previous handover rule. This 
 | FR-04-03-FE | FR-04-03 | FE | 2.0 | 3 |
 | FR-04-05-FE | FR-04-05 | FE | 2.0 | 3 |
 | FR-05-01-FE | FR-05-01 | FE | 2.0 | 3 |
-| F-05-02-FE | FR-05-02 | FE | 2.0 | 3 |
+| FR-05-02-FE | FR-05-02 | FE | 2.0 | 3 |
 | FR-06-02-FE | FR-06-02 | FE | 3.0 | 3 |
 | FR-06-03-FE | FR-06-03 | FE | 3.0 | 3 |
 
@@ -154,11 +154,11 @@ Must seed total: **101 tasks, 428.4 person-hours, 117.820.000 VND**.
 | # | Question / action | Blocking? | Current IDs / evidence |
 |---|---|---|---|
 | 1 | Confirm the Eco Oil payload, acknowledgement and queued-retry behaviour when its API is unavailable. End-of-day batching is not assumed approved. | Yes for integration acceptance; Should scope | FR-04-10-INT; AD-UC-11 section 6; W3 D-09 |
-| 2 | Approve the warehouse discrepancy tolerance. AD-UC-10 uses 5% as a test fixture; the previous W5 proposed 2%. Keep the signed amount unchanged. | Yes for final receiving acceptance | FR-04-02, FR-04-03; W3 D-08 |
+| 2 | Approve the configured warehouse discrepancy tolerance. The design examples use ±2%. | Yes for final receiving acceptance | FR-04-02, FR-04-03 and W3 D-08 |
 | 3 | Which scope/dependency changes or additional capacity close the shortfalls above? | Yes for delivery commitment | W2 thresholds; W4 totals; W3 D-03/D-04/D-10 |
 | 4 | Confirm unresolved validation, route eligibility/recovery, batch formulas, ESG report content and audit fields. | Yes for acceptance of affected tasks | W3 EARS precision review; 15 L2 / 26 L3 No flags in W1 |
-| 5 | How does Received become Verified_At_Warehouse before UC-11 selects its collection inputs? | Yes for end-to-end warehouse acceptance | FR-04-05, FR-04-06; AD-UC-10 / AD-UC-11; W3 D-08 |
-| 6 | Reconcile AD-UC-12 and related legacy references with the removed withdrawal scope. Keep Green Profile/ESG on current FR-05-07/08/09 and UC-13/14. | Yes before accepting conflicting diagrams as implementation instructions; no withdrawal cost added | W0/W1; AD-UC-12 withdrawal nodes; W3 D-05/D-06 |
-| 7 | Confirm whether literal F-05-02-FE should be renamed FR-05-02-FE, and repair the two missing source links in W1. | No for costing; resolve before importing task IDs into implementation tooling | W1 L3 row and Sources swept; W3 D-02/D-06 |
+| 5 | Who closes warehouse discrepancies and what evidence permits a Received collection to become verified for batching and reporting? | Yes for end-to-end warehouse acceptance | W0 BR-07 and FR-04-05/06. The current default requires Received with no unresolved discrepancy. |
+| 6 | How is a signed transaction credited and checked once when the signing or wallet response is lost? | Yes for end-to-end payout-balance recovery | AD-UC-08 §6, UC-12 and FR-05-03/04 |
+| 7 | Verify the task import recognizes FR-05-02-FE as the FE task for history display. | No for costing | W1 and W3 D-02 |
 | 8 | Confirm the EIF weight of map data in W0 before approving the FP comparison. | No for bottom-up costing | W0 Table 4; W3 D-07 |
 | 9 | Can Must audit/compliance reports operate without the Should batch/mass-balance/export functions? Confirm a sufficient manual workaround or revise priorities together. | Yes for a viable Must-only backlog | FR-06-02/03; FR-04-06 through FR-04-10; W3 D-10 |

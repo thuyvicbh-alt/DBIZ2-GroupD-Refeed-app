@@ -9,11 +9,11 @@
 | Lanes | Warehouse Staff · ReFeed system · Eco Oil System |
 | Inputs (L3-L5) | Context Diagram v1.0 · Use Case Diagram v1.0 · Sequence: `SD-UC-11` · Architecture/ADR used · W1 rows (`FR-04-06` to `FR-04-10`) |
 | Trigger | Warehouse staff begins aggregating verified individual UCO collections into a UCO batch or updating mass-balance records |
-| Preconditions | 1. Warehouse staff is authenticated in ReFeed system.<br>2. Component collection records are verified at warehouse (`Verified_At_Warehouse` status). |
+| Preconditions | Warehouse staff is authorized. Selected collection records must be Received and have no unresolved discrepancy under the current BR-07 eligibility rule. |
 | Success end state | A new UCO batch (`UCO Batch [Created]`) is created, linked to component collection records, mass-balance metrics and batch balances are updated (`FR-04-08`, `FR-04-09`), and traceability records are provided to Eco Oil System (`FR-04-10`). |
 | Failure end state(s) | Collection inputs or batch parameters are invalid (e.g., invalid volume or duplicate inputs); the system displays invalid-parameter feedback (`FR-04-07`) and prompts for correction. |
 | FRs covered | `FR-04-06`, `FR-04-07`, `FR-04-08`, `FR-04-09`, `FR-04-10` (excludes deferred `FR-04-11`) |
-| Business rules applied | `BR-04-MASS-BALANCE` (W4 effective priority: `Should` for `FR-04-06`–`FR-04-10`; `Won't` for `FR-04-11`) |
+| Business rules applied | BR-07. W4 ranks FR-04-06–FR-04-10 Should and defers FR-04-11. |
 | Version / status | v1.1 · Aligned with W1 (`08e751f`) |
 | Author | Nguyen Quang Minh \| Group D |
 
@@ -58,7 +58,7 @@ swimlane-beta LR
 Reading notes:
 
 - The Merge node (`m1`) is placed ahead of actor action `a1` so that the initial trigger (`start`), validation failure loopback (`s2`), and next-batch loopback (`d1 [yes]`) consolidate cleanly without giving any action two incoming flows.
-- Decision (`d2`) enforces `BR-04-MASS-BALANCE`: invalid volumes or duplicate collection inputs are rejected at `s2` (`FR-04-07`), while valid inputs proceed to create `UCO Batch [Created]` and compute mass-balance metrics at `s3` (`FR-04-08`).
+- Decision (`d2`) applies BR-07. Reject ineligible or duplicate collections and invalid batch parameters before creating the batch or computing its metrics.
 - Fork (`f1`) and Join (`j1`) execute internal batch balance maintenance (`s4`, `FR-04-09`) in parallel with providing the batch traceability and mass-balance record to Eco Oil System (`e1`, `FR-04-10`, representing ReFeed's export integration boundary `FR-04-10-INT`).
 
 ## 2. Node trace
@@ -66,7 +66,7 @@ Reading notes:
 | Node | Kind | Text | Traces to |
 |---|---|---|---|
 | s1 | Action | Validate collection inputs & batch parameters | FR-04-06 |
-| d2 | Decision | Is batch data valid? | FR-04-06 / BR-04-MASS-BALANCE |
+| d2 | Decision | Is batch data valid? | FR-04-06 / BR-07 |
 | s2 | Action | Prompt invalid parameters & request correction | FR-04-07 |
 | s3 | Action | Link collections & compute mass-balance metrics | FR-04-08 |
 | s4 | Action | Maintain linked collection inputs & update batch balance | FR-04-09 |
@@ -76,8 +76,8 @@ Reading notes:
 
 | Branch | Given | When | Then |
 |---|---|---|---|
-| d2 [no] | Warehouse staff selects 2 collections (`500 L` total) on `S-F04-02`, but enters invalid sediment/water loss volume exceeding `100%` of total volume or includes a duplicate collection. | Warehouse staff submits batch creation (`a1`). | System rejects the invalid parameters, displays invalid-parameter feedback (`s2`, `FR-04-07`), and routes back via `m1` for correction (`a1`). |
-| d2 [yes] | Warehouse staff selects 2 verified collections (`Verified_At_Warehouse`, `500 L` total) and enters valid batch parameters (`490 L` net volume, `2%` loss). | Warehouse staff submits batch creation (`a1`). | System links collections, creates `UCO Batch [Created]`, computes mass-balance metrics (`s3`, `FR-04-08`), updates internal batch balance (`s4`, `FR-04-09`) in parallel with providing the traceability record to Eco Oil System (`e1`, `FR-04-10`), and displays the summary (`a2`). |
+| d2 [no] | One selected collection has an unresolved receiving discrepancy, appears twice, or a batch parameter is invalid. | Warehouse staff submits batch creation (`a1`). | Return validation feedback and keep the selection available for correction. |
+| d2 [yes] | Two distinct Received collections with no unresolved discrepancies total 500 kg. Batch parameters are valid. | Warehouse staff submits batch creation (`a1`). | Link the collections, create the batch, compute mass-balance metrics in kg and update its balance. Provide traceability under FR-04-10 and show the summary. |
 | d1 [yes] | Batch `#BATCH-01` is created, and verified unbatched UCO collections remain in the warehouse. | Warehouse staff chooses to process another batch on `S-F04-02`. | Control flow loops back through merge node `m1` to select collections and enter parameters for the next batch (`a1`). |
 | d1 [no] | All verified collections for the shift have been consolidated into batches. | Warehouse staff exits `S-F04-02` back to `S-F00-03` (Warehouse home). | Activity terminates at `stop1`. |
 
@@ -86,7 +86,7 @@ Reading notes:
 | Object | States in this diagram | Full state list (all diagrams) |
 |---|---|---|
 | UCO Batch | `Created` | `Created`, `Processing`, `Exported` |
-| Collection Record | `Verified_At_Warehouse` | `Requested`, `Driver_Assigned`, `Arrived`, `Completed`, `Cancelled`, `Received`, `Verified_At_Warehouse` |
+| Collection record | `Received` | Warehouse verification is an eligibility check under BR-07. Pickup request states are tracked separately. |
 
 ## 5. Screens touched
 
@@ -100,9 +100,9 @@ Reading notes:
 | # | Question | Blocking? | Default applied |
 |---|---|---|---|
 | 1 | Confirm batch parameter validation rules and maximum tank-volume constraints (`FR-04-06` is flagged `EARS precise? = No` in W1/W3). | Yes for `FR-04-06` acceptance | Allow selecting eligible verified collections without a hard upper tank cap until warehouse parameters are configured. |
-| 2 | Specify the exact mass-balance metric calculation formula (`FR-04-08`) and batch-balance update formula (`FR-04-09`), both flagged `EARS precise? = No` in W1/W3. | Yes for `FR-04-08`/`09` acceptance | Compute net batch volume and loss ratio using configured mass-balance fixtures in `BR-04-MASS-BALANCE`. |
+| 2 | Confirm the mass-balance and loss calculations for FR-04-08/09. | Yes for acceptance | S-F04-02 uses remaining stock in kg = total inbound kg − total outbound kg. Confirm which losses or adjustments are recorded as outbound. |
 | 3 | Confirm the Eco Oil System payload schema, acknowledgement contract, and queued-retry behaviour when its API is unavailable (`FR-04-10` is flagged `EARS precise? = No`; W5 Open Question #1). | Yes for integration acceptance | Persist `UCO Batch [Created]` locally in ReFeed system first and mark external export pending retry on failure. |
-| 4 | Define the state transition from `Received` (`FR-04-05` / `AD-UC-10`) to `Verified_At_Warehouse` (`FR-04-06` / `AD-UC-11`) before collections become eligible for batching (W3 Defect D-08; W5 Open Question #5). | Yes for end-to-end warehouse acceptance | Treat `Received` collections without unresolved discrepancies as eligible `Verified_At_Warehouse` inputs pending lifecycle sign-off. |
+| 4 | Who clears a receiving discrepancy, and what evidence makes the collection eligible? | Yes for end-to-end acceptance | Apply BR-07. An unresolved discrepancy excludes the Received collection from batches and verified reporting. |
 | 5 | Release 1 scope note (W4): `FR-04-06`–`FR-04-10` are classified `Should` (and `FR-04-11` is `Won't`). Confirm manual workaround or dependency closure with Must compliance reports (`FR-06-02`/`03`) per W3 D-10 & W5 Open Question #9. | Yes for viable Must-only backlog | Retain full `UC-11` decomposition in `AD-UC-11` and `SD-UC-11` for Should backlog readiness. |
 
 ## 7. Verification log

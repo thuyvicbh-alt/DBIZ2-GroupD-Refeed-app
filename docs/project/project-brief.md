@@ -29,9 +29,9 @@ ReFeed and the team still need to establish the baselines and agree on targets. 
 
 ## Scope and release boundary
 
-The core flow covers supplier onboarding and requests, route dispatch and collection, handover and signature, warehouse verification, payout-balance visibility and audit controls. W5's Must-only estimate defines the committed baseline. Must + Should is the expected planning scope, and Could work forms the in-scope ceiling.
+The core flow covers supplier onboarding and requests, route dispatch and collection, handover and signature, warehouse verification, payout-balance visibility and audit controls. W5 estimates Must, Must + Should, and all in-scope work at 428.4, 520.2 and 534.4 person-hours. At the current 360 person-hour capacity, even Must exceeds capacity by 68.4 hours. Scope, capacity and the compliance-to-batch dependency need approval before a delivery commitment.
 
-W0 excludes in-app transfers and real-time driver–supplier chat. W4 defers end-to-end supply-chain trace queries. W4's withdrawal priority and Release 2 rationale need reconciliation. The team should confirm the boundary of withdrawal tracking before promising it in Release 1. Any transfer is executed outside the app.
+W0 excludes in-app transfers and real-time driver–supplier chat. W4 defers the end-to-end supply-chain trace query (FR-04-11). UC-12 covers the accumulated balance and payment history. The finance team executes actual payouts outside the app under ADR-003.
 
 ## Team and roles
 

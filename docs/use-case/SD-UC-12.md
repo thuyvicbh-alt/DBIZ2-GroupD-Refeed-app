@@ -21,19 +21,26 @@ diagram [AD-UC-12](../activity/AD-UC-12.md).
 sequenceDiagram
   actor S as Supplier
   participant P as Supplier Web App
+  participant T as Transaction & Agreement Service
   participant L as Loyalty & Payout Service
   participant D as ReFeed database
   S->>P: sign the UCO transaction (UC-08)
-  P->>L: transaction signed(locked base payment, loyalty bonus, actual quantity)
-  L->>D: Add signed transaction payment to payout balance (FR-05-03)
-  L->>D: Add signed transaction quantity to verified UCO volume (FR-05-04)
-  D-->>L: updated balance and verified volume
-  alt verified volume reaches a higher tier threshold (BR-05)
-    L->>D: Upgrade loyalty tier (FR-05-05)
-    L->>D: Award tier upgrade bonus (FR-05-06)
-    D-->>L: new tier and bonus
-  else below the next threshold
-    L-->>L: tier unchanged
+  T--)L: Deliver committed signing result with transaction ID, payment, bonus and quantity (UC-08)
+  L->>D: Check credit for the signed transaction
+  D-->>L: Existing credit result or pending update
+  alt Credit already recorded
+    L-->>T: Return the confirmed credit result
+  else The signed transaction still needs credit
+    critical Apply the credit and associated loyalty changes once
+      L->>D: Add signed transaction payment to payout balance (FR-05-03)
+      L->>D: Add signed transaction quantity to verified UCO volume (FR-05-04)
+      D-->>L: updated balance and verified volume
+      opt Verified volume reaches a higher tier threshold (BR-08)
+        L->>D: Upgrade loyalty tier (FR-05-05)
+        L->>D: Award tier upgrade bonus (FR-05-06)
+      end
+    end
+    L-->>T: Return confirmed credit or flag it as unconfirmed
   end
   S->>P: open Loyalty and Payout section
   P->>L: get loyalty overview(supplier)
@@ -51,7 +58,6 @@ sequenceDiagram
   end
 ```
 
-The `alt` fragments are outcomes decided inside the system or by what the supplier asks for, as in the
-activity diagram. Updating the balance, volume and tier happens automatically after UC-08. There is no
-withdrawal in this sequence because ReFeed has no bank API. Each FR is written on one message only, with
-its exact W1 name, in the same place as the matching action in AD-UC-12.
+The committed signing result triggers UC-12 independently of the portal response. The transaction
+ID identifies the credit that needs to be confirmed or reconciled. The status lookup and
+deduplication contract are open in [AD-UC-08 §6](../activity/AD-UC-08.md#6-open-questions).

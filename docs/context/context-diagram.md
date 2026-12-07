@@ -21,7 +21,7 @@ flowchart LR
 
     %% UCO Suppliers
     SUP -->|"collection request, profile data, e-signature"| RF
-    RF -->|"pickup status, payment confirmation, ESG report"| SUP
+    RF -->|"pickup status, signing confirmation, balance and ESG report"| SUP
 
     %% UCO Collectors
     RF -->|"automated dispatch, route data"| COL
@@ -32,7 +32,7 @@ flowchart LR
     RF -->|"inbound schedule alert"| WHS
 
     %% ReFeed Staff
-    ADM -->|"payment approval, system config"| RF
+    ADM -->|"route planning, dispatch instructions, report requests"| RF
     RF -->|"operation & UCO data, audit logs"| ADM
 ```
 
@@ -44,7 +44,7 @@ flowchart LR
 | Dispatch & Route Planning | ReFeed System | ReFeed Staff | UCO Collectors |
 | Collection & Handover Record | ReFeed System | UCO Collectors | UCO Suppliers, Warehouse Staff, ReFeed Staff |
 | Warehouse Inbound & QA Data | ReFeed System | Warehouse Staff | ReFeed Staff |
-| Operation & Financial Approvals | ReFeed System | ReFeed Staff | UCO Suppliers |
+| Operations and Compliance | ReFeed System | ReFeed Staff | ReFeed Staff |
 
 ## 3. Change log
 
@@ -52,4 +52,4 @@ flowchart LR
 |---|---|---|---|
 | v1.0 | Lesson 3 | Initial 4-actor Context Diagram (Suppliers, Collectors, Warehouse Staff, Admin) | Based on initial scope and Use Case Diagram |
 | v2.0 | Lesson 7 | Draft with 5 entities (added Eco Oil System) | External refinery integration attempt |
-| v2.1 | Lesson 7 | Reverted to 4 External Actors (Suppliers, Collectors, Warehouse Staff, Refeed Staff) | Aligned with updated 4-actor Context Diagram requirement |
+| v2.1 | Lesson 7 | Reverted to 4 External Actors (Suppliers, Collectors, Warehouse Staff, ReFeed Staff) | Aligned with updated 4-actor Context Diagram requirement |

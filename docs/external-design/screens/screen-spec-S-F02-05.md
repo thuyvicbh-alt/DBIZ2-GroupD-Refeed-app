@@ -127,7 +127,7 @@ All colours, fonts and corners come from the design tokens in
 | 1 | [NEEDS CLARIFICATION: after sending, should the driver see on S-F02-03 when the supplier has signed (badge "Chờ ký" changing to "Hoàn tất")?] | No | Open. Default: yes, the stop card on S-F02-03 shows the pickup status after signing (S-F02-03 open question 1). |
 | 2 | [NEEDS CLARIFICATION: is the handover time set by the system or entered by the driver?] | No | Open. Default: set by the system when the handover record is created; not editable. |
 | 3 | [NEEDS CLARIFICATION: FR-02-17 generates the draft agreement once the amount is calculated. Is it shown as a preview before sending?] | No | Open. Default: preview shown when the screen opens; stored and sent on "Gửi yêu cầu xác nhận". |
-| 4 | [NEEDS CLARIFICATION: W1 keeps UC-06 and UC-07 as separate use cases, and both validate the actual quantity (FR-02-10, FR-02-14). Does this screen only reuse the quantity saved on S-F02-04?] | No | Open. Default: S-F02-04 captures quantity and evidence (FR-02-09 to FR-02-13); this screen reuses them and adds handover time, amount and draft agreement (FR-02-14 to FR-02-18). |
+| 4 | [NEEDS CLARIFICATION: W1 keeps UC-06 and UC-07 as separate use cases, and both validate the actual quantity (FR-02-10, FR-02-14). Does this screen only reuse the quantity saved on S-F02-04?] | No | Design baseline: S-F02-04 captures the quantity and evidence. S-F02-05 reuses them, adds the handover time and optional extra evidence, then calculates the amount and prepares the draft. Configured mandatory evidence rules remain open. |
 
 ---
 

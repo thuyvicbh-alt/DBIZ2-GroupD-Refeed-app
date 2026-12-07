@@ -152,7 +152,7 @@ FR IDs and the function names in quotes are copied from [w1-function-list.md](..
 
 | # | Question | Blocking? | Status and decision |
 | - | -------- | --------- | ------------------- |
-| 1 | Does the removal of the withdrawal screen change the Function List, Screen List and numbering? | No | Closed (source). W1, the Screen List and the Screen Transition have no withdrawal and use S-F05-02 Green Profile and S-F05-03 ESG contribution reports. Next step: align usage-flow.md, activity-index.md, use-case-diagram.md and the "Rút tiền" examples in ui-conventions.md. |
+| 1 | Does the removal of the withdrawal screen change the Function List, Screen List and numbering? | No | Closed (source). W1, the Screen List and the Screen Transition have no withdrawal and use S-F05-02 Green Profile and S-F05-03 ESG contribution reports. The usage flow, activity index, use-case view and UI conventions use the same inventory. |
 | 2 | Who sets "Đã nhận" / "Chờ nhận", and when? | No | Closed for this spec. ADR-003: the finance team pays outside the app. The supplier only reads `transaction.payout_status`. Next step: the W1 owner confirms who updates it (see AD-UC-12 question 1). |
 | 3 | Is "base amount received, bonus pending" a rule? | No | Closed for this spec: it is sample data only; the status is stored per transaction. |
 | 4 | What should the Success state show for the pending amount, the bonus unit, the decorative elements and the toast? | No | Closed for this spec: "Chờ nhận" is 17.400 đ, the pill is "+400 đ/kg" (ui-conventions §2), and only inventory elements are shown. The toast stays and the list scrolls under it. Next step: apply this to the image. |
@@ -163,12 +163,12 @@ FR IDs and the function names in quotes are copied from [w1-function-list.md](..
 | 9 | What weight format should the Success state use? | No | Closed (source: ui-conventions §2). The format is "58,0 kg", and "42,0 kg" in the progress hint. Next step: apply this to the image. |
 | 10 | Which comes first for a collection: signature or warehouse verification? | No | Closed (source). Signature first: FR-04-01 receives only UCO whose transaction has been signed. The names of the warehouse states after "Received" are still open (W3 D-08). |
 | 11 | What does banner 4 show when two or more transactions await the signature? | No | Closed for this spec: as on S-F00-02, the count and the oldest transaction. |
-| 12 | Which bonus rate applies to COL-00891, and where is the tier upgrade bonus? | No | Closed for this spec. FR-05-03 adds the locked bonus of the signed transaction (9.750 đ = 32,5 kg × 300 đ). A tier upgrade bonus (FR-05-06) appears as its own row when returned. The sample data contains none, and its amount and the BR-05 thresholds are not defined in the repository; the screen shows what the system returns. |
+| 12 | Which bonus rate applies to COL-00891, and where is the tier upgrade bonus? | No | Closed for this spec. FR-05-03 adds the locked bonus of the signed transaction (9.750 đ = 32,5 kg × 300 đ). A tier upgrade bonus (FR-05-06) appears as its own row when returned. The sample data contains none, and its amount and the BR-08 thresholds are not defined in the repository; the screen shows what the system returns. |
 | 13 | Which screen ID do the Green Profile links on S-F00-02 use? | No | Closed (source: Screen List). S-F05-02. Next step: apply this ID in screen-spec-S-F00-02.md. |
 | 14 | What does tapping a transaction row do? | No | Closed (source). It opens the receipt S-F03-02 (Screen Transition "History: View receipt"; Screen List entry point of S-F03-02). |
 | 15 | Should this screen show the bottom navigation, and what is the third tab called? | No | Closed for this spec: no tab bar, as in the mockups; the tab is called "Ví của tôi", as on S-F00-02. Next step: align ui-conventions §3. |
 | 16 | How should FR-05-02 "View tier and history details" be presented? | No | Closed for this spec: the details are shown directly on this screen. Next step: the W1 owner confirms. |
-| 17 | Which states and texts apply to this screen, given the "Balance not updated" banner in ui-conventions §4? | No | Closed for this spec: the five mockup states and their texts apply. Next step: the team aligns ui-conventions §4 with them. |
+| 17 | Where is unconfirmed credit shown after signing? | No | S-F03-01 shows the unconfirmed credit until UC-12 verifies it. This wallet keeps its five states. |
 
 ---
 

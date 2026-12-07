@@ -23,12 +23,7 @@
 
 ![S-F03-01](img/S-F03-01-default.png)
 
-**Numbered:** each number is the # of the element inventory in section 3. Element 19 (Message
-area) appears only in the error state and element 20 (Empty message) only in the empty state, so
-each is numbered on that state's image. In the error state the agreement card (4–8) and the document
-note (18) are not shown and the signature pad (14) is empty. The empty and loading images number the
-header (1–3), the loading image also the disabled button (17); the success image numbers the header
-and the locked signature pad (14), and its summary card is described in section 4.
+The numbered images refer to the element inventory in section 3. The Error export shows the agreement card and an empty signature pad. Its banner and confirmation control need to match the current outcome variants in section 4. The Success export shows the variant where UC-12 has confirmed credit.
 
 | Default, numbered | Empty, numbered | Loading, numbered | Error, numbered | Success, numbered |
 |---|---|---|---|---|
@@ -77,8 +72,8 @@ All colours, fonts and corners come from the design tokens in
 | Default | Header "Biên bản giao nhận", "Quán Phở Hàng Bài · SUP-00125"; agreement "Biên bản giao nhận & mua bán UCO" PK-00125 · COL-00891 (Điểm phát sinh 12 Hàng Bài, Hoàn Kiếm; Thời gian thu gom 10:24 · 25/09/2026; Người thu gom Tài xế D018 · 29C-123.45); 32,5 kg, Giá gốc 10.000 đ/kg, Thưởng tích lũy (Hạng 1) +300 đ/kg, Giá áp dụng 10.300 đ/kg, Tổng tiền 334.750 đ; signature pad with the supplier's signature and "Xóa / Ký lại"; checkbox ticked; "Xác nhận thông tin" enabled; document note below. The mockup shows this state. | Screen opened with one transaction awaiting signature (FR-03-01, FR-03-02) |
 | Empty (no data) | Card with receipt icon "Không có giao dịch nào chờ ký" — "Khi tài xế ghi nhận bàn giao, biên bản sẽ hiện ở đây để bạn xem và ký." with button "Xem lịch sử giao dịch"; no agreement, no signature pad, no footer button | No transaction of this supplier is awaiting signature (e.g. already signed) (FR-03-03) |
 | Loading | Two cards of grey placeholders and the text "Đang tải biên bản…"; "Xác nhận thông tin" disabled | The agreement is being fetched (FR-03-01) |
-| Error | Red banner "Chưa ký được giao dịch — Mất kết nối khi gửi chữ ký. Biên bản chưa bị khóa và chưa cộng tiền vào số dư."; amount card kept; signature pad empty with "Xóa / Ký lại"; checkbox kept; "Xác nhận thông tin" disabled until the supplier signs again | The signing request failed (FR-03-09) |
-| Success / confirmation | Time 10:33; check mark, "Đã ký giao dịch" — "COL-00891 · 32,5 kg · 334.750 đ. Số tiền đã được cộng vào số dư tích lũy của bạn."; card (Thời điểm ký 10:33 · 25/09/2026, Biên bản "Hoàn tất", Cộng vào số dư +334.750 đ); signature shown "Đã ký · đã khóa"; buttons "Xem biên nhận" and "Về trang chủ" | Agreement locked (FR-03-06), signature stored (FR-03-07) and pickup Completed (FR-03-08); amount added to the balance (FR-05-03); confirmation shown (FR-03-10) |
+| Error | After confirmed failure, show “Chưa ký được giao dịch”, retain the reviewed amount and checkbox choice and clear the pad for a fresh signature. If the result is unknown, show “Chưa xác nhận được kết quả ký” and disable repeat submission while the original attempt is checked. | FR-03-09 confirms failure, or a submission response is missing and signing status cannot yet be verified. |
+| Success / confirmation | Show “Đã ký giao dịch”, the locked signature, signed amount and signing time, with “Xem biên nhận” and “Về trang chủ”. Show “Cộng vào số dư +334.750 đ” once UC-12 confirms credit. Until then, show “Chưa xác nhận được cập nhật số dư”. | The agreement, signature and Completed pickup are confirmed under FR-03-06/07/08. FR-03-10 displays the signed result. |
 
 ## 5. Interactions and navigation
 
@@ -88,7 +83,7 @@ All colours, fonts and corners come from the design tokens in
 | 2 | Xóa / Ký lại | tap | Clears the signature; the button is disabled | stays |
 | 3 | Confirmation checkbox | tap | Ticks or unticks the confirmation | stays |
 | 4 | Xác nhận thông tin | tap | Opens the modal "Xác nhận & ký điện tử" with the amount 334.750 đ (FR-03-04) | stays (modal) |
-| 5 | Ký và khóa biên bản (modal) | tap | Validates the signature and confirmation (FR-03-04), locks the agreement (document hash) with the amount (FR-03-06), stores the signature (FR-03-07), marks the pickup Completed (FR-03-08) and adds the amount to the balance (FR-05-03); or shows the error state (FR-03-05, FR-03-09) | stays (loading, then success or error state) |
+| 5 | Ký và khóa biên bản (modal) | tap | Submit once and show loading. Correct invalid input under FR-03-05. On confirmed signing, show the signed result and reflect UC-12 credit when verified. On confirmed failure, offer a fresh signature. With an unknown result, verify the original attempt before allowing resubmission. | stays (loading, then correction, confirmation, confirmed failure or unconfirmed result) |
 | 6 | Quay lại (modal) | tap | Closes the modal; nothing is signed | stays |
 | 7 | Xem biên nhận | tap (success state) | Opens the receipt of this transaction | S-F03-02 |
 | 8 | Về trang chủ | tap (success state) | Returns to the supplier home | S-F00-02 |
@@ -104,8 +99,8 @@ All colours, fonts and corners come from the design tokens in
 | SR-003 | "Xác nhận thông tin" is enabled only when the signature is drawn and the checkbox is ticked. | FR-03-04, FR-03-05 |
 | SR-004 | Signing always goes through the confirmation modal "Xác nhận & ký điện tử". | Screen List (modals); ui-conventions §3 |
 | SR-005 | On signing, the agreement is locked (document hash) with the amount, the signature is stored and the pickup becomes Completed. | FR-03-06, FR-03-07, FR-03-08 |
-| SR-006 | After signing, the base payment and loyalty bonus are added to the payout balance and the quantity to the verified UCO volume. | FR-05-03, FR-05-04 |
-| SR-007 | If signing fails, the agreement stays unlocked and the balance is unchanged; the supplier signs again. | FR-03-09 (error state) |
+| SR-006 | Confirm signing from the signed transaction result and balance credit from UC-12. A delayed or failed credit leaves the signature valid. | BR-08, FR-05-03/04, AD-UC-08 |
+| SR-007 | Confirmed signing failure preserves the unsigned draft and enables retry. If the signing result is unknown, keep repeat submission disabled until the original attempt is verified. | FR-03-09, AD-UC-08 |
 | SR-008 | A signed agreement and its signature cannot be edited or cleared. | FR-03-06 |
 | SR-009 | Statuses are shown with text and icon, never by colour alone. | ui-conventions §5 |
 
@@ -123,7 +118,7 @@ All colours, fonts and corners come from the design tokens in
 | FR-03-08 | Marks the linked pickup as Completed |
 | FR-03-09 | Shows the signing failure with the agreement still unlocked and lets the supplier sign again |
 | FR-03-10 | Shows the signing confirmation, locked signature, signing time and amount, with receipt and home navigation |
-| FR-05-03, FR-05-04 | Shows that the signed amount was added to the payout balance and the quantity to the verified UCO volume (success state) |
+| FR-05-03, FR-05-04 | Show the credited amount after UC-12 confirms credit. An unconfirmed balance update does not change the signed result. |
 | FR-06-04 | Restricts the transaction shown to the signed-in supplier (role permission) |
 
 ## 8. Responsive and accessibility notes
@@ -142,6 +137,7 @@ All colours, fonts and corners come from the design tokens in
 | 2 | [NEEDS CLARIFICATION: does the supplier sign on their own device or on the driver's phone at the handover?] | No | Open. Default: on the supplier's own device after the notification; SR-007 of S-F02-05. |
 | 3 | [NEEDS CLARIFICATION: W1 has no path for a supplier who disagrees with the quantity or amount. Should the screen offer "reject" or "report a problem"?] | No | Open. Default: no reject action; the supplier contacts ReFeed by phone and does not sign. |
 | 4 | [NEEDS CLARIFICATION: the note "Đây là chứng từ giao dịch, không phải hóa đơn thuế." is not traced to W0/W1. Confirm the wording with ReFeed.] | No | Open. Default: the note is shown. |
+| 5 | How does the system verify the original signing attempt and the UC-12 credit after a lost response? | Yes for safe retry and credit recovery | Use the outcome variants in section 4. The status lookup and deduplication contract remain open in [AD-UC-08 §6](../../activity/AD-UC-08.md#6-open-questions). |
 
 ---
 

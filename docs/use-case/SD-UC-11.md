@@ -13,15 +13,16 @@
 ```mermaid
 sequenceDiagram
   actor WS as Warehouse Staff
-  participant A as ReFeed app
-  participant B as Batch & Traceability service
+  participant A as Operations App (Driver & Warehouse)
+  participant B as Warehouse Service
   participant D as ReFeed database
   participant E as Eco Oil System
 
   WS->>A: select verified collections & enter batch parameters (S-F04-02)
   A->>B: submit batch creation request (collection_ids, batch_params)
-  B->>D: read selected collection records & verification status
-  D-->>B: collection records & received/verified quantities
+  B->>D: read receipt state, open discrepancies and received quantities
+  D-->>B: collection records, discrepancy state and received quantities
+  Note over B,D: BR-07 eligibility requires Received with no unresolved discrepancy.
   B->>B: validate collection inputs & batch parameters (FR-04-06)
 
   alt collection inputs or batch parameters invalid (FR-04-07)

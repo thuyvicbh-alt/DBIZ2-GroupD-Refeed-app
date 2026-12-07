@@ -41,7 +41,7 @@ sequenceDiagram
   else action == modify or cancel & status == Requested (FR-01-17..19)
     S->>A: submit reschedule (S-F01-03) or confirm cancel modal
     A->>P: update pickup request (request_id, new_timeline / cancel)
-    P->>D: update pickup status & reschedule appointment timeline (FR-01-17)
+    P->>D: update appointment and keep Requested, or mark Cancelled (FR-01-17)
     D-->>P: pickup updated OK
     par Central schedule & log update
       P->>D: update central pickup schedule & retain change in logs (FR-01-18)

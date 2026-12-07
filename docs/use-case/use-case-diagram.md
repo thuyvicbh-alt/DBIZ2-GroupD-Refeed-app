@@ -3,8 +3,8 @@
 
 | Field | Value |
 |---|---|
-| Version | v2 |
-| Actors | Supplier, Driver / Collector, Warehouse Staff, Refeed Staff |
+| Version | v2.1 |
+| Actors | Supplier, Driver / Collector, Warehouse Staff, ReFeed Staff |
 
 ## Diagram
 
@@ -13,7 +13,7 @@ flowchart LR
   SUP["Supplier"]
   DRV["Driver / Collector"]
   WAR["Warehouse Staff"]
-  RS["Refeed Staff"]
+  RS["ReFeed Staff"]
 
   subgraph APP["ReFeed App"]
     UC01(["UC-01 Register/Login as a UCO supplier"])
@@ -28,11 +28,10 @@ flowchart LR
     UC10(["UC-10 Receive and verify collected UCO at warehouse"])
     UC11(["UC-11 Manage UCO batch and mass-balance records"])
     UC12(["UC-12 Manage loyalty status & payout balance"])
-    UC13(["UC-13 Withdraw accumulated payout balance"])
-    UC14(["UC-14 View Green Profile & contribution history"])
-    UC15(["UC-15 Access ESG / environmental reports"])
-    UC16(["UC-16 Monitor ops, trace UCO through supply chain"])
-    UC17(["UC-17 Review audit trail & generate compliance reports"])
+    UC13(["UC-13 View Green Profile & contribution history"])
+    UC14(["UC-14 Access ESG / environmental reports"])
+    UC15(["UC-15 Monitor operations & compliance status"])
+    UC16(["UC-16 Review audit trail & generate compliance reports"])
   end
 
   SUP --- UC01
@@ -44,7 +43,6 @@ flowchart LR
   SUP --- UC12
   SUP --- UC13
   SUP --- UC14
-  SUP --- UC15
 
   DRV --- UC06
   DRV --- UC07
@@ -53,11 +51,11 @@ flowchart LR
   WAR --- UC11
 
   RS --- UC05
+  RS --- UC15
   RS --- UC16
-  RS --- UC17
 ```
 
-The full use case inventory, with features and login rules, is documented in W0 Table 1 of the system scope file (`W0_Scope`).
+The current inventory and feature assignments are in [W0 Table 1](../function-list/w0-scope.md#table-1-use-case-inventory).
 
 ## Sequence diagrams
 
@@ -66,7 +64,7 @@ One sequence diagram per use case, at analysis level: the lifelines are the elem
 | Use case | Sequence diagram | Status |
 |---|---|---|
 | UC-01 Register or log in as a UCO supplier | [SD-UC-01](SD-UC-01.md) | Done |
-| UC-02 Manage point-of-origin and compliance profile | SD-UC-02 | Not drawn |
+| UC-02 Manage point-of-origin and compliance profile | [SD-UC-02](SD-UC-02.md) | Draft available |
 | UC-03 Request and schedule a UCO pickup | [SD-UC-03](SD-UC-03.md) | Done |
 | UC-04 Track and manage a pickup status | [SD-UC-04](SD-UC-04.md) | Done |
 | UC-05 Plan and dispatch a collection route | [SD-UC-05](SD-UC-05.md) | Done |
@@ -77,12 +75,15 @@ One sequence diagram per use case, at analysis level: the lifelines are the elem
 | UC-10 Receive and verify collected UCO at warehouse | [SD-UC-10](SD-UC-10.md) | Done |
 | UC-11 Manage UCO batch and mass-balance records | [SD-UC-11](SD-UC-11.md) | Done |
 | UC-12 Manage loyalty status and payout balance | [SD-UC-12](SD-UC-12.md) | Done |
-| UC-13 Withdraw accumulated payout balance | SD-UC-13 | Done |
-| UC-14 to UC-17 | SD-UC-14 to SD-UC-17 | Not drawn |
+| UC-13 View Green Profile and contribution history | — | Screen behavior in [S-F05-02](../external-design/screens/screen-spec-S-F05-02.md) |
+| UC-14 Access ESG / environmental contribution reports | — | Screen behavior in [S-F05-03](../external-design/screens/screen-spec-S-F05-03.md) |
+| UC-15 Monitor operations and compliance status | [SD-UC-15](SD-UC-15.md) | Draft available |
+| UC-16 Review audit trail and generate compliance reports | — | Screen behavior in [S-F06-02](../external-design/screens/screen-spec-S-F06-02.md) |
 
 ## Change log
 
 | Version | When | Change | Why |
 |---|---|---|---|
 | v1 | Mid-term | Nineteen use cases, actors UCO Supplier, UCO Collector, Admin, Warehouse | Extracted from Group D - Mid-term Presentation |
-| v2 | Current | Refined to 17 use cases across 5 explicit actor roles | Aligned with W0_Scope and W1_FunctionList in `[ReFeed] Group D_K63DB_DBIZ II.xlsx` |
+| v2 | Earlier scope | Refined to 17 use cases | Earlier workshop inventory |
+| v2.1 | Final package review | Aligned 16 use cases across four actor roles | Current W0/W1 and Screen List |

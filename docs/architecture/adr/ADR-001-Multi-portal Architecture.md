@@ -1,6 +1,6 @@
 # ADR-001: Multi-portal Architecture
 
-> Worked example for teaching (ReFeed). Not a student submission and not a real product.
+> ReFeed design package for DBIZ2 Group D.
 
 | Field | Value |
 |---|---|

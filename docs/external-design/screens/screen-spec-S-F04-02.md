@@ -5,7 +5,7 @@
 | Screen ID | S-F04-02 |
 | Screen name | Batch and mass-balance management |
 | Actor | Warehouse Staff |
-| Priority | Must |
+| Priority | Should (W4 FR-04-06–FR-04-10) |
 | Feature | F-04 Warehouse Receiving & Mass Balance |
 | Activity diagrams | AD-UC-04 / AD-UC-05 (actions "Manage active UCO batch", "Verify mass balance", "Update or create batch") |
 | Mockup images | `img/S-F04-02-default.png` (default), `img/S-F04-02-default-numbered.png`, four state images and four numbered state images (section 2) |
@@ -20,6 +20,8 @@
 **The user leaves this screen when:** the batch update or creation succeeds (success state, then "Về trang chủ" to go to `S-F00-03` or "Tiếp tục nhập kho" to go to `S-F04-01`), or the staff taps Back to return to `S-F00-03` (Warehouse home).
 
 ## 2. Mockup
+
+The design uses warehouse ID `WT-01234`. Existing mockup exports that show `WH-01` need to be refreshed from Figma.
 
 ![S-F04-02](img/S-F04-02-default.png)
 
@@ -46,7 +48,7 @@ All colours, fonts and corners come from the design tokens in
 |---|---|---|---|---|---|
 | 1 | Back | Button | static | Yes | none |
 | 2 | Title | Header | static: "Quản lý lô hàng" | Yes | |
-| 3 | Context line | Text | `warehouse.name` · `warehouse.id` | Yes | `WH-` + 2 digits |
+| 3 | Context line | Text | `warehouse.name` · `warehouse.id` | Yes | `WT-` + 5 digits |
 | 4 | Active batch card | Metric card | label "LÔ HIỆN TẠI · " + `batch.code`; value `batch.current_weight_kg` + " kg"; subtitle "Sức chứa " + `batch.capacity_kg` + " kg" | Yes | `current_weight_kg <= capacity_kg`, 1 decimal |
 | 5 | Collection count card | Metric card | label "LẦN THU GOM"; value `batch.collection_count`; subtitle "trong lô" (Default) / "trong lô này" (Error) | Yes | integer `>= 0` |
 | 6 | Mass-balance title | Subheader | static: "Đối soát số lượng" | Yes | |
@@ -72,7 +74,7 @@ All colours, fonts and corners come from the design tokens in
 
 | State | What the user sees | Trigger |
 |---|---|---|
-| Default | Header "Quản lý lô hàng", "Kho Gia Lâm · WH-01"; green card "LÔ HIỆN TẠI · B001" (`232,3 kg`, "Sức chứa 500 kg") beside "LẦN THU GOM" (`3`, "trong lô"); "Đối soát số lượng" card (Tổng nhập kho `232,3 kg`, Đã xuất / xử lý `0,0 kg`, Khối lượng tồn `232,3 kg`, badge "✓ Khớp số liệu"); "Danh sách lượt thu gom" card (`COL-00891 · 25/09` `32,3 kg`, `COL-00890 · 24/09` `48,0 kg`, `COL-00889 · 23/09` `152,0 kg`); enabled "Cập nhật" and "Tạo mới" buttons. The mockup shows this state. | Active batch exists and mass balance is reconciled (`FR-04-08`, `FR-04-09`) |
+| Default | Header "Quản lý lô hàng", "Kho Gia Lâm · WT-01234"; green card "LÔ HIỆN TẠI · B001" (`232,3 kg`, "Sức chứa 500 kg") beside "LẦN THU GOM" (`3`, "trong lô"); "Đối soát số lượng" card (Tổng nhập kho `232,3 kg`, Đã xuất / xử lý `0,0 kg`, Khối lượng tồn `232,3 kg`, badge "✓ Khớp số liệu"); "Danh sách lượt thu gom" card (`COL-00891 · 25/09` `32,3 kg`, `COL-00890 · 24/09` `48,0 kg`, `COL-00889 · 23/09` `152,0 kg`); enabled "Cập nhật" and "Tạo mới" buttons. The mockup shows this state. | Active batch exists and mass balance is reconciled (`FR-04-08`, `FR-04-09`) |
 | Empty (no data) | Header (`#1`–`#3`); empty card with batch icon "Chưa có lô hàng" - "Lô được tạo từ các lượt thu gom đã nhận tại kho." and primary button "Tạo mới"; disabled "Cập nhật" button in footer | No active batch exists yet for this warehouse |
 | Loading | Header (`#1`-`#3`); two top skeleton metric cards, two lower skeleton list cards, caption "Đang tải dữ liệu lô hàng...", and disabled "Cập nhật" button in footer | Batch and mass-balance records are being fetched |
 | Error | Red banner "Không lưu được lô hàng - Mất kết nối mạng, dữ liệu lô hàng chưa được lưu."; active batch card (`B001`, `232,3 kg`), collection count (`3`, "trong lô này"), mass-balance card, and collection list preserved; primary button relabeled "Thử lại" and secondary button "Hủy thay đổi" | Saving/updating the batch failed due to network disconnection, or collection inputs/batch parameters are invalid (`FR-04-07`) |
@@ -94,9 +96,9 @@ All colours, fonts and corners come from the design tokens in
 
 | Rule ID | Rule | Source |
 |---|---|---|
-| SR-001 | Warehouse staff can manage batches and mass balance only for their assigned `warehouse.id` (`WH-xx`) when permitted by their role. | `FR-06-04` |
+| SR-001 | Warehouse staff can manage batches and mass balance only for their assigned `warehouse.id` (`WT-xxxxx`) when permitted by their role. | `FR-06-04` |
 | SR-002 | Mass balance follows `remaining_stock_kg = total_inbound_kg - total_outbound_kg`; the status badge "✓ Khớp số liệu" reflects consistency between recorded collections, batch totals, and remaining stock. | `FR-04-08`, `FR-04-09` |
-| SR-003 | Active batch weight (`#4`) and collection inputs are validated against duplicates, invalid volume, and batch capacity (`500 kg` in the mockup) before saving. | `FR-04-06`, `FR-04-07` |
+| SR-003 | Apply BR-07 before saving a batch. Accept only Received collections with no unresolved discrepancy. Validate duplicate inputs, invalid volume and the configured capacity. The 500 kg limit is the mockup fixture. | BR-07, FR-04-06/07 |
 | SR-004 | "Cập nhật" (`#13`) is disabled in Empty and Loading states. | `ui-conventions.md` §4 |
 | SR-005 | If saving or validation fails (Error state), the batch metrics, mass-balance figures, and collection list stay visible so unsaved state is not lost before retrying or cancelling. | `FR-04-07` (error state) |
 | SR-006 | Statuses ("✓ Khớp số liệu") and alerts ("Không lưu được lô hàng") use text and icon, never colour alone. | `ui-conventions.md` §5 |
@@ -109,7 +111,7 @@ All colours, fonts and corners come from the design tokens in
 | `FR-04-07` | Displays validation or save error feedback (`#17`) and prompts correction without losing current batch state |
 | `FR-04-08` | Links component collections and computes mass-balance metrics (inbound, outbound, and remaining stock) for the created UCO batch |
 | `FR-04-09` | Maintains linked collection inputs and updates the active batch balance upon confirmation |
-| `FR-06-04` | Restricts batch and mass-balance management to authenticated warehouse staff with permission for their assigned warehouse (`WH-01`) |
+| `FR-06-04` | Restricts batch and mass-balance management to authenticated warehouse staff with permission for their assigned warehouse (`WT-01234`) |
 
 ## 8. Responsive and accessibility notes
 

@@ -46,7 +46,7 @@ All colours, fonts and corners come from the design tokens in
 |---|---|---|---|---|---|
 | 1 | Staff avatar | Badge | static: "KH" | Yes | none |
 | 2 | Staff name | Header | `user.full_name` (uppercase) | Yes | |
-| 3 | Context line | Text | `warehouse.id` · `warehouse.name` | Yes | `WT` + 5 digits |
+| 3 | Context line | Text | `warehouse.id` · `warehouse.name` | Yes | `WT-` + 5 digits |
 | 4 | Notifications | Icon button | static bell icon; unread indicator if applicable | Yes | none |
 | 5 | Discrepancy alert banner | Warning banner | Title: "Chênh lệch khối lượng"; Body: `collection.id` + ": kho nhận " + `warehouse_receipt.weight` + ", chênh " + `discrepancy_delta` + " kg so với lúc thu gom (" + `collection.actual_quantity` + ")."; Action link: "Kiểm tra" | No | shown when an unresolved weight discrepancy exists |
 | 6 | Inbound routes card | Metric card (primary) | Label: "TUYẾN VỀ HÔM NAY"; Value: `routes_today.count` + " tuyến"; Subtext: "Ước tính " + `routes_today.estimated_weight` + " kg" (or "Chưa có tuyến điều phối" when 0; or "Còn " + `routes_today.remaining` + " tuyến chưa về") | Yes | integer >= 0 |

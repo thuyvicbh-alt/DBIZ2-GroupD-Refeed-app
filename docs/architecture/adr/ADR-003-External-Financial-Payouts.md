@@ -1,6 +1,6 @@
 # ADR-003: External Financial Payouts
 
-> Worked example for teaching (ReFeed). Not a student submission and not a real product.
+> ReFeed design package for DBIZ2 Group D.
 
 | Field | Value |
 |---|---|
@@ -11,4 +11,4 @@
 
 **Decision.** Actual financial payouts (bank transfers) will be handled externally by the finance team. The ReFeed system will only calculate, update, and display the "accumulated balance" for each supplier.
 
-**Consequences.** Significantly reduces technical complexity, server costs, and legal risks for Release 1. Direct in-app payments are recorded as Won't-have in W0 Table 3. This requires manual operational effort from the business team to execute withdrawal requests.
+**Consequences.** Release 1 relies on the finance team's manual settlement process. W0 Table 3 excludes in-app transfers, and W1 provides balance and history views for suppliers.

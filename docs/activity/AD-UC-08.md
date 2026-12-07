@@ -157,10 +157,7 @@ The entry points, states and actions trace to [S-F03-01](../external-design/scre
 | Success / confirmation | §4 Success, §5 #5, #7–8, SR-005/006/008/009 | d4 [signed] → o1 → s10 → a4. Show “Đã ký giao dịch”, the signed summary and “Đã ký · đã khóa”. Indicate that the balance update is unconfirmed until UC-12 verifies the credit. “Xem biên nhận” opens S-F03-02. “Về trang chủ” opens S-F00-02. |
 | Screen Back | §5 #10 | d2 [no]. Return to S-F00-02 and keep the draft awaiting signature. |
 
-S-F03-01 §2 says the Error layout hides the agreement details. The
-[Error mockup](../external-design/screens/img/S-F03-01-error.png) shows those details and omits the
-consent checkbox. §4 specifies that the checked value is retained. The table follows §4 for the
-retry inputs. Its confirmed failure copy is appropriate once the unsigned state has been verified.
+The [Error mockup](../external-design/screens/img/S-F03-01-error.png) is an earlier visual reference. The current S-F03-01 state table governs retry controls and separates confirmed failure from an unknown result. The mockup needs a matching export.
 
 Formatting follows ui-conventions: `SUP-00125`, `PK-00125`, `COL-00891`; kg with one decimal
 and decimal comma (`32,5 kg`), whole VND with thousands dots (`334.750 đ`), screen timestamps

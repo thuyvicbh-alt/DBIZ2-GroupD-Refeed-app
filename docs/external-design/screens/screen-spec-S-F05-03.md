@@ -15,7 +15,7 @@
 
 ## 1. Purpose
 
-**Shown when:** the supplier (`SUP-001`) opens the ESG contribution reports screen from Green Profile (`S-F05-02`, via "Reports") to review verified collected used cooking oil (UCO) volume, converted $\text{CO}_2\text{e}$ emission reduction, and generate/download a PDF report.
+**Shown when:** the supplier (`SUP-00125`) opens the ESG contribution reports screen from Green Profile (`S-F05-02`, via "Reports") to review verified collected used cooking oil (UCO) volume, converted $\text{CO}_2\text{e}$ emission reduction, and generate/download a PDF report.
 
 **The user leaves this screen when:** the supplier taps Back (`#1`) or "Về hồ sơ xanh" (`#15`) to return to `S-F05-02`, opens an exported PDF file (`#13` or `#25`) in the system PDF viewer, or taps "Đặt lịch thu gom" (`#17`) in the empty state to schedule a pickup (`S-F01-03`).
 
@@ -55,7 +55,7 @@ All colours, fonts and corners come from the design tokens in [ui-conventions.md
 | 10 | Reporting period selector | Chip group | `report.period_options` ("Quý 4/2026", "Năm 2026", "Tất cả") (states 1, 4) | Yes | exactly one period selected |
 | 11 | File format & verified data row | Text row | static format "PDF chuẩn ESG / SAF" + `esg_summary.verified_count` ("18 lượt thu gom đã đối soát") (states 1, 4) | Yes | none |
 | 12 | Recent exported reports heading | Header | static: "BÁO CÁO ĐÃ XUẤT GẦN ĐÂY" (state 1) | No | none |
-| 13 | Exported report list item | List item | `exported_report.file_name`, `exported_report.exported_at`, `exported_report.uco_volume_l`, `exported_report.co2e_saved_kg`, badge `✓ PDF` (state 1; shared across Q3-2026 & Q2-2026) | No | none |
+| 13 | Exported report list item | List item | `exported_report.file_name`, `exported_report.exported_at`, `exported_report.uco_weight_kg`, `exported_report.co2e_saved_kg`, badge `✓ PDF` (state 1; shared across Q3-2026 & Q2-2026) | No | none |
 | 14 | Export / Retry report button | Primary button | dynamic label: "Tải báo cáo ESG (PDF)" (state 1), "Đang tải báo cáo PDF..." (state 3, disabled), "Thử lại xuất báo cáo" (state 4) | Yes | disabled in loading state (3) |
 | 15 | Back to green profile button | Button | static secondary button: "Về hồ sơ xanh" (states 1–5) | Yes | none |
 | 16 | Empty state card | Empty state | `CO2` badge icon + "Chưa có dữ liệu lập báo cáo ESG" + guidance text (state 2) | No | none |
@@ -63,7 +63,7 @@ All colours, fonts and corners come from the design tokens in [ui-conventions.md
 | 18 | Loading skeleton & status | Loading state | two placeholder cards + "Đang tổng hợp dữ liệu và khởi tạo tệp báo cáo PDF..." (state 3) | No | none |
 | 19 | Export error banner | Error banner | "Không thể xuất báo cáo ESG" + "Mất kết nối khi tổng hợp dữ liệu và tạo tệp PDF. Vui lòng kiểm tra mạng và thử lại." (state 4) | No | none |
 | 20 | Export success card | Success card | check icon + "Xuất báo cáo ESG thành công" + period, UCO weight and $\text{CO}_2\text{e}$ summary (state 5) | No | none |
-| 21 | Exported PDF file name row | Text row | `exported_report.file_name` (e.g. `SUP-001_ESG_Q4-2026.pdf`) (state 5) | No | none |
+| 21 | Exported PDF file name row | Text row | `exported_report.file_name` (e.g. `SUP-00125_ESG_Q4-2026.pdf`) (state 5) | No | none |
 | 22 | Exported PDF file size row | Text row | `exported_report.file_size` (e.g. `245 KB`) (state 5) | No | none |
 | 23 | Export timestamp row | Text row | `exported_report.exported_at` (`HH:mm · DD/MM/YYYY`) (state 5) | No | none |
 | 24 | Source data & saved status row | Status row | `exported_report.source_summary` ("18 lượt thu gom (842,5 kg)") + badge `✓ Đã lưu về máy` (state 5) | No | none |
@@ -73,8 +73,8 @@ All colours, fonts and corners come from the design tokens in [ui-conventions.md
 
 | State | What the user sees | Trigger |
 |---|---|---|
-| Default | Verified contribution summary card (`842,5 kg` UCO / `18 lượt`, `2.148,4 kg` $\text{CO}_2\text{e}$, badge `✓ Đã đối soát kho`), reporting period selector ("Quý 4/2026" selected), format row (`PDF chuẩn ESG / SAF`), two recent exported reports (`Q3-2026`, `Q2-2026`), and action buttons "Tải báo cáo ESG (PDF)" and "Về hồ sơ xanh". | Screen opened when the supplier has at least one verified/warehouse-received collection. |
-| Empty (no data) | Verified contribution card showing `0,0 kg` (`0 lượt`) with badge `Chưa có dữ liệu`, empty state card `CO2` ("Chưa có dữ liệu lập báo cáo ESG"), primary button "Đặt lịch thu gom", and secondary button "Về hồ sơ xanh". | Supplier has no verified/warehouse-received collections yet. |
+| Default | Verified contribution summary card (`842,5 kg` UCO / `18 lượt`, `2.148,4 kg` $\text{CO}_2\text{e}$, badge `✓ Đã đối soát kho`), reporting period selector ("Quý 4/2026" selected), format row (`PDF chuẩn ESG / SAF`), two recent exported reports (`Q3-2026`, `Q2-2026`), and action buttons "Tải báo cáo ESG (PDF)" and "Về hồ sơ xanh". | Screen opened when the supplier has at least one warehouse-verified collection eligible under BR-07. |
+| Empty (no data) | Verified contribution card showing `0,0 kg` (`0 lượt`) with badge `Chưa có dữ liệu`, empty state card `CO2` ("Chưa có dữ liệu lập báo cáo ESG"), primary button "Đặt lịch thu gom", and secondary button "Về hồ sơ xanh". | Supplier has no warehouse-verified collection eligible under BR-07s yet. |
 | Loading | Two grey skeleton placeholder cards, status line "Đang tổng hợp dữ liệu và khởi tạo tệp báo cáo PDF...", and disabled primary button "Đang tải báo cáo PDF...". | User taps "Tải báo cáo ESG (PDF)" (`#14`) or report data is being fetched. |
 | Error | Light-red alert banner at top ("Không thể xuất báo cáo ESG — Mất kết nối khi tổng hợp dữ liệu và tạo tệp PDF. Vui lòng kiểm tra mạng và thử lại."), selected period and provisional Q4/2026 figures preserved below, primary button changed to "Thử lại xuất báo cáo". | Network connection is lost or PDF generation fails during export. |
 | Success / confirmation | Green-bordered confirmation card ("Xuất báo cáo ESG thành công" with period, UCO weight, and $\text{CO}_2\text{e}$ summary), file details card (`Tên tệp`, `Dung lượng`, `Thời điểm xuất`, `Dữ liệu gốc`, `Trạng thái tệp: ✓ Đã lưu về máy`), and primary button "Mở tệp báo cáo PDF". | PDF report is generated and saved to the device successfully. |
@@ -89,15 +89,15 @@ All colours, fonts and corners come from the design tokens in [ui-conventions.md
 | 4 | Tải báo cáo ESG (PDF) (`#14`) | tap (default state) | Enters Loading state (`3`), compiles verified collection data and generates/saves PDF (`FR-05-08`, `FR-05-09`); transitions to Success (`5`) or Error (`4`) | stays (loading $\rightarrow$ success/error) |
 | 5 | Thử lại xuất báo cáo (`#14`) | tap (error state) | Retries compiling data and generating the PDF report | stays (loading $\rightarrow$ success/error) |
 | 6 | Đặt lịch thu gom (`#17`) | tap (empty state) | Opens the new UCO collection request form | S-F01-03 |
-| 7 | Mở tệp báo cáo PDF (`#25`) | tap (success state) | Opens the newly saved PDF file (`SUP-001_ESG_Q4-2026.pdf`) | System PDF Viewer |
+| 7 | Mở tệp báo cáo PDF (`#25`) | tap (success state) | Opens the newly saved PDF file (`SUP-00125_ESG_Q4-2026.pdf`) | System PDF Viewer |
 | 8 | Về hồ sơ xanh (`#15`) | tap (all states) | Returns to the supplier Green Profile overview | S-F05-02 |
 
 ## 6. Screen-level rules
 
 | Rule ID | Rule | Source |
 |---|---|---|
-| SR-001 | Only verified collections that have completed warehouse receiving/verification (`Received` / `Verified_At_Warehouse`, subject to lifecycle confirmation in W3 D-08) are aggregated into ESG contribution totals and exported PDF reports. | FR-05-08; W3 D-08 |
-| SR-002 | $\text{CO}_2\text{e}$ emission reduction is calculated using the Sustainable Aviation Fuel (SAF) conversion factor based on verified UCO volume/weight (prototype fixture: $1\text{ kg UCO} \approx 2,55\text{ kg CO}_2\text{e}$; final environmental calculation method pending confirmation in W3 C8). | FR-05-08; W3 EARS precision review |
+| SR-001 | Only warehouse-verified collections eligible under BR-07 are aggregated into ESG contribution totals and exported PDF reports. | FR-05-08; W3 D-08 |
+| SR-002 | Use only collections eligible under BR-07. Apply the approved conversion factor to verified UCO weight in kg. The mockup factor is a fixture until ReFeed approves the reporting method. | BR-07, FR-05-08 |
 | SR-003 | If PDF generation or download fails due to a network error, the selected reporting period and provisional figures are preserved so the user can retry immediately. | FR-05-08, FR-05-09 |
 | SR-004 | Error (`#19`) and success (`#20`) banners combine distinct icons (exclamation mark / check mark) with text labels, never relying on colour alone. | ui-conventions §5 |
 

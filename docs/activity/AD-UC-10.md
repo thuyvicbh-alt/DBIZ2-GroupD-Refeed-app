@@ -13,7 +13,7 @@
 | Success end state | The received quantity is recorded, verified against collection records, and status is updated to Received while keeping the signed transaction amount unchanged. |
 | Failure end state | N/A (Discrepancies log an internal alert for reconciliation without halting receiving). |
 | FRs covered | FR-04-01, FR-04-02, FR-04-03, FR-04-04, FR-04-05 |
-| Business rules applied | BR-04 |
+| Business rules applied | BR-06 for receiving and BR-07 for downstream eligibility. |
 | Version / status | v0.1 · Reviewed |
 | Author | Vu Quynh Tho |
 
@@ -54,9 +54,9 @@ Every action in the system lane cites a requirement. Every decision cites the ru
 |---|---|---|---|
 | s1 | Action | Record received quantity | FR-04-01 |
 | s2 | Action | Compare received quantity with collection record | FR-04-02 |
-| d1 | Decision | Difference exceeds tolerance limit? | FR-04-02, BR-04 |
-| s3 | Action | Log discrepancy alert for internal reconciliation | FR-04-03, BR-04 |
-| s4 | Action | Keep signed transaction amount unchanged | FR-04-04, BR-04 |
+| d1 | Decision | Difference exceeds tolerance limit? | FR-04-02, BR-06 |
+| s3 | Action | Log discrepancy alert for internal reconciliation | FR-04-03, BR-06 |
+| s4 | Action | Keep signed transaction amount unchanged | FR-04-04, BR-06 |
 | s5 | Action | Update collection status to Received | FR-04-05 |
 
 ## 3. Branches and acceptance tests
@@ -65,29 +65,27 @@ One row per outgoing branch of every decision. DBIZ3 turns each row into at leas
 
 | Branch | Given | When | Then |
 |---|---|---|---|
-| d1 [difference exceeds tolerance limit] | Collection volume is 100L, received volume is 85L (tolerance 5%) | Received quantity is entered and verified | System logs a discrepancy alert for reconciliation, keeps original signed amount unchanged, and updates status to Received |
-| d1 [within tolerance limit] | Collection volume is 100L, received volume is 99L (tolerance 5%) | Received quantity is entered and verified | System updates status to Received without logging a discrepancy alert, keeping original signed amount unchanged |
+| d1 [difference exceeds tolerance limit] | COL-00891 was signed for 32.5 kg and staff enter 28.0 kg. The fixture uses a configured tolerance of 2%. | Staff confirm receiving. | Record Received, keep the signed amount unchanged, and log a discrepancy. The collection stays ineligible under BR-07 while the alert is unresolved. |
+| d1 [within tolerance limit] | COL-00891 was signed for 32.5 kg and staff enter 32.3 kg with the same 2% fixture. | Staff confirm receiving. | Record Received and keep the signed amount unchanged. With no unresolved discrepancy, the collection qualifies under the current BR-07 rule. |
 
 ## 4. Object states used
 
 | Object | States that appear in this diagram | Full state list (all diagrams) |
 |---|---|---|
-| Collection | Received | Scheduled, Collected, Received, Reconciled |
-
-These state names become the allowed values of `collection.status` in the DBIZ3 data model. Keep the spelling identical everywhere.
+| Collection | `Received` | FR-04-05 records physical receipt. BR-07 also checks whether a discrepancy remains open before the collection counts as verified. |
 
 ## 5. Screens touched
 
 | Warehouse Staff action | Screen ID |
 |---|---|
-| Initiate warehouse receiving for collected UCO | SCR-WHS-01 |
-| Review verification and discrepancy result | SCR-WHS-02 |
+| Open receiving from the warehouse home and enter the received quantity | S-F00-03 → S-F04-01 |
+| Review the comparison, confirmation or discrepancy result | S-F04-01 |
 
 ## 6. Open questions
 
 | # | Question | Blocking? | Default applied |
 |---|---|---|---|
-| 1 | None | No | All conditions and rules are covered by BR-04-01 and FR-04-01 to FR-04-05. |
+| 1 | What tolerance and discrepancy resolution process will ReFeed approve? | Yes for final warehouse acceptance | Apply the configured tolerance. The examples use 2%. Under the current BR-07 design, an open discrepancy makes a Received collection ineligible for verified reporting and batching until it is resolved. |
 
 ## 7. Verification log
 

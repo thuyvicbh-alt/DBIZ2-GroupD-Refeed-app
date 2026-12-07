@@ -158,9 +158,9 @@ Use “none” for an empty group. Keep this review read-only.
   for thousands, such as `334.750 đ`. Actual UCO quantities show one decimal in kg, such as
   `32,5 kg`. Record examples include `SUP-00125`, `PK-00125`, `COL-00891`, `D018`, `B001`
   and `IMG-001`. Warehouse IDs use `WT-` followed by exactly five digits, as in `WT-01234`.
-- W2 and W5 document person-hours, rates and costing assumptions. W6 records the team's
-  historical workshop appraisal. Numeric business thresholds follow their owning rules and
-  the open questions in the design package.
+- W2 and W5 document effort, rates and build assumptions. W6 uses the current W5 build costs
+  and the workshop operating forecast. Numeric business thresholds follow their owning rules
+  and the decisions still open for acceptance.
 
 ## 7. State of this package
 
@@ -168,18 +168,17 @@ The DBIZ2 package includes requirements, analysis, architecture and external des
 DBIZ3 handover. The current scope and the remaining decisions are recorded below.
 
 - **Scope.** W0 lists 16 use cases across six features. W1 defines 86 functions and 125 work
-  items. W1 limits payout features to accumulated balance and related history. Actual transfers
-  take place outside the app, and W4 defers end-to-end supply-chain trace queries. The reference
-  to withdrawal under UC-13 in W0 BR-09 still needs reconciliation with W0 Table 1 and W1.
+  items. W1 limits payout features to accumulated balance and related history. Actual transfers take place outside the app. W4 defers the end-to-end supply-chain trace
+  query FR-04-11. UC-13 is Green Profile.
 - **Analysis.** UC-05 covers capacity-constrained dispatch, UC-08 covers electronic signature,
-  and UC-10 covers warehouse receiving. The Use Case Diagram and Usage Flow retain older
-  numbering in places. Use W0 for the current IDs and the activity index for review findings.
+  and UC-10 covers warehouse receiving. The Use Case Diagram, Activity Index and Usage Flow
+  use the 16-use-case inventory in W0.
 - **External design.** The Screen List identifies 23 active screens and four modal overlays.
   The route review and dispatch spec includes five state mockups, numbered views and a separate
   confirmation overlay.
-- **Handover.** W5 records capacity and dependency decisions that remain open. W6 uses an
-  earlier cost baseline and remains historical until its cash flows are recalculated.
-  Activity diagrams and Screen Specs record pending decisions under Open questions.
+- **Handover.** W5 records the 68.4 person-hour Must shortfall and the compliance-to-batch dependency.
+  W6 uses current W5 costs for the three scope scenarios. Activity diagrams and Screen Specs
+  carry the decisions still open for acceptance.
 
 ## 8. Reading order for people
 
@@ -194,7 +193,7 @@ DBIZ3 handover. The current scope and the remaining decisions are recorded below
 | 7 | L5 | [w0-scope.md](docs/function-list/w0-scope.md) | Current use cases, features, Won't-have scope, data groups and business rules |
 | 8 | L5 | [w1-function-list.md](docs/function-list/w1-function-list.md) | EARS criteria and work items for the current functions |
 | 9 | L5 | [w2-cost.md](docs/function-list/w2-cost.md), [w3-cross-review.md](docs/function-list/w3-cross-review.md), [w4-priorities.md](docs/function-list/w4-priorities.md), [w5-handover.md](docs/function-list/w5-handover.md) | Estimates, review findings, effective priorities and three handover scenarios |
-| 10 | L6 | [w6-cash-flow.md](docs/function-list/w6-cash-flow.md) | Historical cash flow, NPV, IRR and payback |
+| 10 | L6 | [w6-cash-flow.md](docs/function-list/w6-cash-flow.md) | Scenario cash flows, NPV, IRR and payback |
 | 11 | L7 | [activity-index.md](docs/activity/activity-index.md), [AD-UC-05.md](docs/activity/AD-UC-05.md), [AD-UC-08.md](docs/activity/AD-UC-08.md), [AD-UC-10.md](docs/activity/AD-UC-10.md) | Review findings, swimlanes, branches and linked FRs |
 | 12 | L8 | [usage-flow.md](docs/external-design/usage-flow.md) | Usage flows for Supplier, Driver / Collector, Warehouse Staff and ReFeed Staff |
 | 13 | L8 | [screen-list.md](docs/external-design/screen-list.md), [screen-transition.md](docs/external-design/screen-transition.md), [ui-conventions.md](docs/external-design/ui-conventions.md) | Screen inventory, navigation and shared design rules |

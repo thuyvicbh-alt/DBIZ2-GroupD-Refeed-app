@@ -8,7 +8,7 @@ diagram [AD-UC-15](../activity/AD-UC-15.md).
 
 | Field | Value |
 |---|---|
-| Use case | UC-15 Monitor operations, compliance status, trace UCO through supply chain |
+| Use case | UC-15 Monitor operations and compliance status |
 | Primary actor | ReFeed Staff |
 | Version / status | v1.0 · Built on the current W1 (`08e751f`) |
 | Inputs | [AD-UC-15](../activity/AD-UC-15.md) · [W1](../function-list/w1-function-list.md) FR-06-01, FR-06-04 · [S-F06-01](../external-design/screens/screen-spec-S-F06-01.md) · [S-F00-01](../external-design/screens/screen-spec-S-F00-01.md) |
@@ -20,7 +20,7 @@ diagram [AD-UC-15](../activity/AD-UC-15.md).
 ```mermaid
 sequenceDiagram
   actor RS as ReFeed Staff
-  participant A as ReFeed Staff App
+  participant A as Admin Portal
   participant O as Operations & Compliance Service
   participant D as ReFeed database
 

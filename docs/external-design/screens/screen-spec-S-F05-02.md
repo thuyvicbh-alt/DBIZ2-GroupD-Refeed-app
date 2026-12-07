@@ -5,7 +5,7 @@
 | Screen ID         | S-F05-02 |
 | Screen name       | Green Profile (Vietnamese title: "Hồ sơ xanh") |
 | Actor             | Supplier |
-| Priority          | Should (Screen List and W1; the effective priority of FR-05-07 in W4 is Could, open question 10) |
+| Priority | Could (W4 FR-05-07) |
 | Feature           | F-05 Supplier Value & ESG / Green Profile |
 | Use case          | UC-13 View Green Profile and UCO contribution history |
 | Activity diagrams | Not needed: read-only query (W0 UC-13) |
@@ -109,7 +109,7 @@ Target Screen IDs were checked against [screen-list.md](../screen-list.md) and [
 | Rule ID | Rule | Source |
 | ------- | ---- | ------ |
 | SR-001 | The supplier only sees the collections, weight and tier that belong to their own `supplier.id`. | FR-06-04 |
-| SR-002 | Only collections verified by the warehouse count toward the verified weight and the collection count; collections waiting for verification are listed with the chip "Đang chờ xác minh" but not counted. The tier is the value the system returns (open question 11). | FR-05-07; screen design |
+| SR-002 | Count only collections eligible under BR-07 in the verified weight and count. Show “Đang chờ xác minh” for other collections included in the history. | BR-07, FR-05-07 |
 | SR-003 | The screen is read-only and displays the values the system returns; it never calculates weight or tier itself. | FR-05-07 |
 | SR-004 | The history is sorted newest first and every row shows exactly one verification chip. | Screen design |
 | SR-005 | In the Empty state the primary button is "Yêu cầu thu gom" so the first booking can start from this screen. | Screen design |
@@ -142,7 +142,7 @@ FR IDs and the function names in quotes are copied from [w1-function-list.md](..
 
 | # | Question | Blocking? | Status and decision |
 | - | -------- | --------- | ------------------- |
-| 1 | Is the Green Profile S-F05-02 and the ESG reports S-F05-03? | No | Closed (source: Screen List, Screen Transition, screen-spec-S-F05-03.md). Yes. Next step: align usage-flow.md with this numbering. |
+| 1 | Is the Green Profile S-F05-02 and the ESG reports S-F05-03? | No | Closed. Screen List, Screen Transition and Usage Flow use S-F05-02 for Green Profile and S-F05-03 for ESG reports. |
 | 2 | Which step comes first for COL-00891: the supplier signature ("đang chờ bạn ký" on S-F05-01) or warehouse verification ("Đang chờ xác minh" here)? | No | Closed (source). Signature first (FR-04-01). Until the warehouse verifies it, the chip here stays "Đang chờ xác minh", including while the signature is pending; the wallet shows the signature action. |
 | 3 | What height should the Loading skeleton blocks use? | No | Closed (source: ui-conventions §3 Skeleton). Block heights match the loaded layout. Next step: apply this to the image. |
 | 4 | Should the screen support pull-to-refresh? | No | Closed for this spec: yes, pull down re-fetches and shows the Loading state. |
@@ -151,8 +151,8 @@ FR IDs and the function names in quotes are copied from [w1-function-list.md](..
 | 7 | In Empty, should waiting collections be listed? | No | Closed for this spec: the empty card stays; waiting collections appear after the first verified one. |
 | 8 | Does tapping a collection row open its receipt? | No | Closed (source: Screen Transition has no path from S-F05-02 to S-F03-02). Rows are display only. |
 | 9 | Should this screen show the bottom navigation, given that the tab "Xanh" leads here? | No | Closed for this spec: no tab bar, as in the mockups. Next step: the team aligns ui-conventions §3. |
-| 10 | Which priority applies: Should or Could? | No | Closed for this spec: the header follows the Screen List (Should). Next step: the Screen List owner aligns it with W4, which sets FR-05-07 to Could. |
-| 11 | "Verified" means signed volume in FR-05-04 (used for the tier) but warehouse-verified volume on this screen. Which does the Green Profile use? | No | Closed for this spec: weight and count are warehouse-verified, as the mockup says ("được kho xác minh"); the tier comes from the system (FR-05-05). After signing and before warehouse verification, the figures can differ from S-F05-01. The warehouse state that counts as verified is open (W3 D-08; W5 question 5) and needs team confirmation. |
+| 10 | Which priority applies to the Green Profile? | No | Closed. W4 sets FR-05-07 to Could. The Screen List uses the same effective priority. |
+| 11 | Which volume does the Green Profile show? | No | Use warehouse-verified weight under BR-07. The wallet and tier use signed volume under BR-08, so they can show different totals until warehouse verification. |
 
 ---
 

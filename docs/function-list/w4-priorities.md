@@ -115,9 +115,9 @@ Withdrawal is removed from W0/W1, rather than retained as Should or Won't. FR-05
 
 ## Review decisions and unresolved constraints
 
-- W3 D-01/D-02: W2 has exactly 125 current task rows and W4 exactly 86 current function rows. W5 seeds all 101 effective-Must tasks, including the literal W1 task ID `F-05-02-FE`. Its naming inconsistency is logged for the W1 owner.
+- W3 D-01/D-02: W2 has 125 task rows and W4 has 86 function rows. W5 seeds all 101 effective-Must tasks. The history-display task uses FR-05-02-FE consistently.
 - W3 D-03/D-04: full scope needs 534.4 p-h against 360 p-h, Must is 80.2%, and Could is 2.7%. A team/client scope or capacity decision is required before a delivery commitment. Estimates are not reduced to force the thresholds to pass.
-- W3 D-05: no withdrawal request, eligibility, deduction, result or banking integration is included. The obsolete withdrawal branch in AD-UC-12 is a source-reconciliation issue; it does not recreate removed W1 work. UC-13 now denotes Green Profile, UC-14 ESG, UC-15 monitoring and UC-16 audit/compliance.
+- W3 D-05: UC-12 covers payout balance and history. UC-13 denotes Green Profile, UC-14 ESG, UC-15 monitoring and UC-16 audit and compliance. ADR-003 keeps actual payouts external.
 - W3 D-06/D-08/D-09/D-10: remaining reference, warehouse-lifecycle, acceptance-rule and dependency gaps require their owners' decisions. Resolving a reference gap does not create a duplicate function.
 - FR-04-11 remains Won't for Release 1. Its 17.6 p-h and 4.880.000 VND are visible in all-task totals and excluded from the three release scenarios.
 - The Must-only seed is a costed subset for planning. W3 D-10 records that compliance outputs may need batch/traceability work currently classified Should; dependency closure remains required before calling it an executable release backlog.

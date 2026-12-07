@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | AD ID | AD-UC-15 |
-| Use case | UC-15 Monitor operations, compliance status, trace UCO through supply chain (Release 1 scope: operational & compliance monitoring; supply-chain trace `FR-04-11` is deferred `Won't` to Release 2) |
+| Use case | UC-15 Monitor operations and compliance status (Release 1 scope: operational & compliance monitoring; supply-chain trace `FR-04-11` is deferred `Won't` to Release 2) |
 | Feature | F-06 Operations, Audit & Compliance |
 | Primary actor | ReFeed Staff |
 | Lanes | ReFeed Staff · ReFeed System |
@@ -89,7 +89,7 @@ Reading notes:
 | Object | States in this diagram | Full state list (all diagrams) |
 |---|---|---|
 | Operational KPI Snapshot | `Loaded` (live); `Cached` (offline fallback); `Empty` (no shift activity) | UI/view-model snapshot states defined in `S-F06-01` §4 (`Default`, `Empty`, `Loading`, `Error`, `Success`). |
-| Pickup / Collection / Discrepancy Alert (aggregated counts) | Read-only aggregate counts (`Requested` pending dispatch, unsigned `Completed` handovers, `FR-04-03` discrepancy alerts) | `Requested`, `Driver Assigned`, `Arrived`, `Cancelled`, `Completed`, `Received`, `Verified_At_Warehouse` (mutated in `UC-03`–`UC-10`, read-only in `UC-15`). |
+| Pickup / Collection / Discrepancy Alert (aggregated counts) | Read-only aggregate counts (`Requested` pending dispatch, unsigned handover drafts, `FR-04-03` discrepancy alerts) | `Requested`, `Driver Assigned`, `Arrived`, `Cancelled`, `Completed`, `Received`. BR-07 governs warehouse verification. UC-15 reads these records without changing their states. |
 
 ## 5. Screens touched
 

@@ -113,9 +113,9 @@ Filled in during Lesson 8, from the Screen List.
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders (mermaid-cli 11.16.0) | Pass | | 28/11/2026 |
-| Every decision has guards on all outgoing flows | Pass | | 28/11/2026 |
-| Every system action cites an FR | Pass (6 of 6) | | 28/11/2026 |
-| Every FR of UC-01 appears in the diagram | Pass (FR-01-01 to FR-01-06) | | 28/11/2026 |
-| Each FR appears exactly once, with the exact W1 name | Pass | | 28/11/2026 |
-| Lane names match the Context Diagram | Pass | | 28/11/2026 |
+| Mermaid rendering | Rendered to valid SVG with Mermaid CLI 11.16.0 / Mermaid 11.17.2. | Automated check | 2026-12-07 |
+| Every decision has guards on all outgoing flows | Pass | — | 28/11/2026 |
+| Every system action cites an FR | Pass (6 of 6) | — | 28/11/2026 |
+| Every FR of UC-01 appears in the diagram | Pass (FR-01-01 to FR-01-06) | — | 28/11/2026 |
+| Each FR appears exactly once, with the exact W1 name | Pass | — | 28/11/2026 |
+| Lane names match the Context Diagram | Pass | — | 28/11/2026 |

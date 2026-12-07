@@ -95,10 +95,10 @@ Target Screen IDs come from the Screen List and the Screen Transition diagram; s
 | 3  | Đặt lịch thu gom (8) | tap | Opens the pickup request form | S-F01-03 |
 | 4  | Open requests card (9) | tap | Opens the open pickup request(s) | S-F01-04 |
 | 5  | Next collection card (10) | tap | Opens the upcoming collection | S-F01-05 |
-| 6  | UCO delivered card (11) | tap | Opens the supplier's Green Profile | S-F05-03 |
+| 6  | UCO delivered card (11) | tap | Opens the supplier's Green Profile | S-F05-02 |
 | 7  | Latest receipt card (12) | tap | Opens the receipt shown on the card (`COL-00836` before signing, `COL-00891` after) | S-F03-02 |
 | 8  | Tab "Trang chủ" (13) | tap | Nothing; already active | stays |
-| 9  | Tabs "Thu gom", "Ví của tôi", "Xanh", "Hồ sơ" (13) | tap | Switches to the selected area | "Thu gom" S-F01-03; "Ví của tôi" S-F05-01; "Xanh" S-F05-03; "Hồ sơ" S-F01-06 (Screen List; see open question 6) |
+| 9  | Tabs "Thu gom", "Ví của tôi", "Xanh", "Hồ sơ" (13) | tap | Switches to the selected area | "Thu gom" S-F01-03; "Ví của tôi" S-F05-01; "Xanh" S-F05-02; "Hồ sơ" S-F01-06 (Screen List; see open question 6) |
 | 10 | "Thử lại" in banner 14 (error) | tap | Re-fetches the home data | stays (loading, then default/empty or error state) |
 | 11 | "Xem biên nhận" in banner 14 (success) | tap | Opens the receipt of the signed transaction `COL-00891` | S-F03-02 |
 | 12 | Avatar (1), balance card (5), tier pill (6) | tap | Display only; the avatar opens the supplier account | stays; avatar: S-F01-06 |
@@ -125,7 +125,7 @@ FR IDs and names follow the [W1 Function List](../../function-list/w1-function-l
 | FR-05-01 | Shows the supplier's loyalty tier and accumulated payout balance (progress to the next tier is shown on S-F05-01, not here) |
 | FR-06-04 | Opens only for a role that has the supplier permission |
 
-**Related functions, entry only** (carried out on the target screen): FR-01-11 (pickup form, S-F01-03), FR-01-15 (existing pickup request, S-F01-04 / S-F01-05), FR-03-01 (draft awaiting signature, S-F03-01), FR-03-11 (receipt, S-F03-02), FR-05-07 (Green Profile, S-F05-03). The figures on cards 9 to 12 use the proposed data fields in section 3.
+**Related functions, entry only** (carried out on the target screen): FR-01-11 (pickup form, S-F01-03), FR-01-15 (existing pickup request, S-F01-04 / S-F01-05), FR-03-01 (draft awaiting signature, S-F03-01), FR-03-11 (receipt, S-F03-02), FR-05-07 (Green Profile, S-F05-02). The figures on cards 9 to 12 use the proposed data fields in section 3.
 
 ## 8. Responsive and accessibility notes
 

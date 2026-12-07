@@ -21,6 +21,8 @@
 
 ## 2. Mockup
 
+The design uses warehouse ID `WT-01234`. Existing mockup exports that show `WH-01` need to be refreshed from Figma.
+
 ![S-F04-01](img/S-F04-01-default.png)
 
 **Numbered:** each number is the # of the element inventory in section 3. Elements 17–26 appear only in their respective states (17-18 in empty, 19 in loading, 20-21 in error/warning, 22-26 in success), so each is numbered on that state's image. In the empty state the collection lookup card (4, 6-9), weight input card (10-14), and footer note (16) are replaced by the empty prompt card (17) while the footer button (15) is disabled. In the loading state the lookup result (6-9) and weight input card (10-14) are replaced by skeleton placeholders (19). In the success state the input cards are replaced by the confirmation card (22) and summary card (9, 23, 13, 24).
@@ -46,7 +48,7 @@ All colours, fonts and corners come from the design tokens in
 |---|---|---|---|---|---|
 | 1 | Back | Button | static | Yes | none |
 | 2 | Title | Header | static: "Nhận hàng tại kho" | Yes | |
-| 3 | Context line | Text | `warehouse.name` · `warehouse.id` | Yes | `WH-` + 2 digits |
+| 3 | Context line | Text | `warehouse.name` · `warehouse.id` | Yes | `WT-` + 5 digits |
 | 4 | Collection ID input | Text input | label "Mã thu gom"; value `collection.id` | Yes | `COL-` + 5 digits |
 | 5 | Quét mã / Quét mã QR | Button | static: "Quét mã" (inline in `#4` in Default/Loading/Error) / "Quét mã QR" (primary button in Empty) | Yes | opens QR scanner |
 | 6 | Lookup status badge | Badge | static: "✓ Đã tìm thấy" (`collection.status` = valid for receiving) | Yes | shown once `collection.id` is resolved |
@@ -75,7 +77,7 @@ All colours, fonts and corners come from the design tokens in
 
 | State | What the user sees | Trigger |
 |---|---|---|
-| Default | Header "Nhận hàng tại kho", "Kho Gia Lâm · WH-01"; lookup card with `COL-00891` and "Quét mã", green badge "✓ Đã tìm thấy", Nhà cung cấp `Quán Phở Hàng Bài · SUP-00125`, Tài xế `Tài xế D018 · 29C-123.45`, Khối lượng thu gom `32,5 kg`; green-tinted "Khối lượng nhận" card with input `32,3 kg`, status "✓ Khớp", Chênh lệch `-0,2 kg (0,6%)`, Dung sai cho phép `±2%`; enabled primary button "Xác nhận nhập kho" and note "Khối lượng được ghi vào lô sau khi lưu.". The mockup shows this state. | Collection ID found and entered received weight is within the ±2% tolerance (`FR-04-01`, `FR-04-02`) |
+| Default | Header "Nhận hàng tại kho", "Kho Gia Lâm · WT-01234"; lookup card with `COL-00891` and "Quét mã", green badge "✓ Đã tìm thấy", Nhà cung cấp `Quán Phở Hàng Bài · SUP-00125`, Tài xế `Tài xế D018 · 29C-123.45`, Khối lượng thu gom `32,5 kg`; green-tinted "Khối lượng nhận" card with input `32,3 kg`, status "✓ Khớp", Chênh lệch `-0,2 kg (0,6%)`, Dung sai cho phép `±2%`; enabled primary button "Xác nhận nhập kho" and note "Khối lượng được ghi vào lô sau khi lưu.". The mockup shows this state. | Collection ID found and entered received weight is within the ±2% tolerance (`FR-04-01`, `FR-04-02`) |
 | Empty (no data) | Header (`#1`–`#3`); card with QR icon "Chưa chọn mã thu gom" - "Quét mã QR hoặc nhập Collection_ID để bắt đầu nhận hàng." with primary button "Quét mã QR" and secondary button "Nhập mã"; disabled footer button "Xác nhận nhập kho" | Screen opened before scanning a QR code or entering a `Collection_ID` |
 | Loading | Header (`#1`-`#3`); lookup card showing `COL-00891` with grey skeleton lines below, second card with grey skeleton rows, caption "Đang tra cứu mã thu gom...", and disabled footer button "Xác nhận nhập kho" | Collection details are being queried from the server after scanning or entering `Collection_ID` |
 | Error / Warning | Red banner "Chênh lệch vượt mức cho phép - Nhận 28,0 kg, thấp hơn 32,5 kg đã thu. Kiểm tra lại cân hoặc ghi chú nguyên nhân."; lookup card kept; red-tinted "Khối lượng nhận" card with input `28,0 kg`, status "! Vượt mức chênh lệch cho phép", Chênh lệch `-4,5 kg (13,8%)`, Dung sai cho phép `±2%`; red primary button "Lưu & gửi cảnh báo" and secondary button "Kiểm tra lại" | Entered received weight deviates from collected weight by more than ±2% (`FR-04-02`, `FR-04-03`) |
@@ -100,11 +102,11 @@ All colours, fonts and corners come from the design tokens in
 
 | Rule ID | Rule | Source |
 |---|---|---|
-| SR-001 | Warehouse staff can receive collections assigned to their own `warehouse.id` (`WH-xx`) when permitted by their role. | `FR-06-04` |
+| SR-001 | Warehouse staff can receive collections assigned to their own `warehouse.id` (`WT-xxxxx`) when permitted by their role. | `FR-06-04` |
 | SR-002 | `collection.actual_quantity` (`#9`) is read-only from the signed handover (`FR-02-15`, `FR-03-06`) and cannot be modified at the warehouse. | `FR-04-01` |
-| SR-003 | Discrepancy (`#13`) is calculated automatically as `actual_weight - collected_quantity` (`FR-04-02`) and expressed in both `kg` (1 decimal) and `%` (1 decimal). | `FR-04-02` |
-| SR-004 | If `abs(discrepancy_pct) <= 2.0%`, the receiving card displays green status "✓ Khớp" and primary button "Xác nhận nhập kho". | `FR-04-02` |
-| SR-005 | If `abs(discrepancy_pct) > 2.0%`, the screen triggers the out-of-tolerance warning (`#20`), changes primary action to "Lưu & gửi cảnh báo" (`#15`), and logs a discrepancy alert for internal reconciliation without halting receiving (`FR-04-03`). | `FR-04-02`, `FR-04-03` |
+| SR-003 | Calculate discrepancy from received kg minus collected kg. Calculate discrepancy percentage against the collected quantity and compare using the unrounded value. Display both values to one decimal. | FR-04-02, BR-06 |
+| SR-004 | Compare the absolute discrepancy with the configured receiving tolerance. Values at or below the limit show “✓ Khớp”. The mockups use ±2% as a fixture. | FR-04-02, BR-06 |
+| SR-005 | Above the configured tolerance, show a warning. Confirming receipt records Received and logs a discrepancy without changing the signed amount. The collection awaits resolution before it qualifies under BR-07. | FR-04-03/04/05, BR-06/07 |
 | SR-006 | Saved received weight updates collection status to Received (`FR-04-05`) and is recorded into the warehouse's unbatched UCO pool for batch creation (`S-F04-02`), while keeping the supplier's signed transaction amount unchanged (`FR-04-04`). | `FR-04-04`, `FR-04-05` |
 | SR-007 | Statuses and warnings are shown with text and icon ("✓ Khớp", "! Vượt mức chênh lệch cho phép"), never by colour alone. | `ui-conventions.md` §5 |
 
@@ -117,7 +119,7 @@ All colours, fonts and corners come from the design tokens in
 | `FR-04-03` | Logs a discrepancy alert for internal reconciliation without halting receiving when the difference exceeds the tolerance limit |
 | `FR-04-04` | Preserves the supplier's signed transaction amount unchanged regardless of whether receiving is within or outside tolerance |
 | `FR-04-05` | Updates the collection status to `Received` once quantity comparison and any discrepancy alert are processed |
-| `FR-06-04` | Restricts warehouse receiving operations to authenticated warehouse staff with permission for their assigned warehouse (`WH-01`) |
+| `FR-06-04` | Restricts warehouse receiving operations to authenticated warehouse staff with permission for their assigned warehouse (`WT-01234`) |
 
 ## 8. Responsive and accessibility notes
 
@@ -133,7 +135,7 @@ All colours, fonts and corners come from the design tokens in
 |---|---|---|---|
 | 1 | [NEEDS CLARIFICATION: the warning banner `#20` says "Kiểm tra lại cân hoặc ghi chú nguyên nhân", yet there is no reason/note text field on the warning screen. Should an optional/required note input appear in State 4, or is the note entered in a confirmation modal after tapping "Lưu & gửi cảnh báo"?] | No | Open. Default: tapping "Lưu & gửi cảnh báo" opens a quick reason note prompt/modal before saving. |
 | 2 | [NEEDS CLARIFICATION: what happens if the warehouse staff enters a `Collection_ID` that does not exist, belongs to another warehouse, or has already been received?] | No | Open. Default: show an inline error message below `#4` ("Không tìm thấy mã thu gom hoặc đơn đã được nhập kho.") and keep `#15` disabled. |
-| 3 | [NEEDS CLARIFICATION: the warehouse home ("Warehouse main menu") has no Screen ID in the Screen List. Add one?] | No | Open. Default: "Về trang chủ" and Back go to the Warehouse main menu node. |
+| 3 | Where do the Back and home actions return? | No | Closed. Warehouse home is S-F00-03 in the Screen List and Screen Transition. |
 
 ---
 

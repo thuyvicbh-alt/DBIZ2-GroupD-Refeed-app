@@ -32,4 +32,4 @@ sequenceDiagram
   end
 ```
 
-The alt fragments here are outcomes decided inside the system (tolerance evaluation per BR-04), so they belong in a sequence diagram. The actor's initial action of submitting received batch data is shown in the activity diagram instead.
+BR-06 governs tolerance and preserves the signed amount in both outcomes. FR-04-05 records physical receipt. BR-07 checks for unresolved discrepancies before the collection qualifies for batching or verified reporting.

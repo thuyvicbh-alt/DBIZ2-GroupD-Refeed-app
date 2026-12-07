@@ -14,17 +14,20 @@ Lesson 4, analysis level. The driver submits the actual handover information and
 ```mermaid
 sequenceDiagram
   actor Dr as Driver
-  participant App as Field Staff App
-  participant B as Backend
-  participant D as Database
+  participant App as Operations App (Driver & Warehouse)
+  participant B as Transaction & Agreement Service
+  participant D as ReFeed database
 
-  Dr->>App: Input Actual_Quantity and handover time
-  opt Capture evidence for UCO condition
-    Dr->>App: Capture Photo_Evidence and Notes
+  Dr->>App: Open handover for the collection saved in UC-06
+  App->>B: Request handover for the assigned pickup
+  B->>D: Read saved quantity and evidence
+  D-->>B: Return the collection record
+  B-->>App: Return saved handover inputs
+  opt Add handover evidence
+    Dr->>App: Attach an additional photo
   end
-  App->>App: Auto-capture GPS and Timestamp (OS Level)
-  Dr->>App: Click Generate E-Agreement
-  App->>B: prepareTransaction(Pickup_ID, Quantity, GPS, Timestamp, Photo)
+  Dr->>App: Submit handover confirmation
+  App->>B: Submit collection reference, recorded handover time and supplied evidence
   B->>B: Validate actual quantity, handover time and evidence (FR-02-14)
   alt Handover information invalid
     B-->>App: Reject and prompt for correction (FR-02-18)
@@ -48,4 +51,4 @@ sequenceDiagram
 
 The existing combined sequence previously included supplier signing, document locking and pickup completion after draft generation. Those interactions now belong to SD-UC-08. UC-07 retains handover validation/storage, the existing price and bonus calculation, and draft generation; it does not complete the pickup or credit the payout balance.
 
-The system-validation `alt` corresponds to AD-UC-07 `d1`. Evidence requirements still follow AD-UC-07 and its existing open question; this edit does not define new photo/GPS limits.
+The validation alternative follows AD-UC-07 d1. The mandatory evidence rules remain open in AD-UC-07 section 6.

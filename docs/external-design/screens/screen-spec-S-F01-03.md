@@ -76,13 +76,13 @@ All colours, fonts and corners come from the design tokens in
 
 | # | Element | User action | System response | Goes to screen |
 |---|---|---|---|---|
-| 1 | Screen (on open) | open from Supplier home | Opens the pickup request form, loads the pickup point details saved on the profile (FR-01-02) and checks that the profile is complete (FR-01-03) | stays |
+| 1 | Screen (on open) | open from Supplier home | Opens the pickup request form with the Point-of-Origin details stored under FR-01-08. The system checks profile completeness on submission under FR-01-09. | stays |
 | 2 | Confirm-details checkbox | tap | Checks or unchecks the confirmation; the footer button is enabled only while the box is checked and the other required fields are filled | stays |
 | 3 | Sửa chi tiết điểm thu gom | tap | Opens the pickup point profile so the supplier can change the contact or the address | S-F01-02 |
 | 4 | Estimated volume, Time window | tap | Selects the tapped chip and clears the previous one | stays |
 | 5 | Pickup date | tap | Opens the date picker; the field error clears when a valid date is chosen | stays |
 | 6 | Notes | type | Opens the keyboard | stays |
-| 7 | Đặt lịch thu gom | tap | Disables the form and shows the loading state; checks the profile and validates the details (FR-01-03); creates the pickup request with status Requested and shows its request ID, or shows the error state | stays (loading, then success or error state) |
+| 7 | Đặt lịch thu gom | tap | Shows loading while the system checks profile completeness (FR-01-09) and validates the details (FR-01-11). Incomplete profiles or invalid details get corrective feedback (FR-01-10/12). Valid details create a Requested pickup and return its ID (FR-01-13/14). | stays (loading, then success or error state) |
 | 8 | Xem yêu cầu của tôi | tap (success state) | Opens the list of the supplier's pickup requests | S-F01-04 |
 | 9 | Banner link "Bổ sung hồ sơ" (profile-incomplete variant of the error banner) | tap (the whole banner) | Opens the pickup point profile so the supplier can add the missing GPS | S-F01-02 |
 | 10 | Back | tap | Returns without creating a request | S-F00-02 (Supplier home) |
@@ -91,20 +91,25 @@ All colours, fonts and corners come from the design tokens in
 
 | Rule ID | Rule | Source |
 |---|---|---|
-| SR-001 | A pickup request is accepted only when the supplier profile holds GPS and the compliance data given at registration. | FR-01-03; AD-UC-03 `d1` |
-| SR-002 | Estimated volume, pickup date and time window are required; the notes are optional. | FR-01-03 |
+| SR-001 | A pickup request is accepted only when the supplier profile holds GPS and the compliance data given at registration. | BR-02, FR-01-09/10 |
+| SR-002 | Estimated volume, pickup date and time window are required. Notes are optional. | FR-01-11 |
 | SR-003 | The pickup date and time window cannot be in the past. | AD-UC-03 open question 3 (default) |
-| SR-004 | The pickup point details are read from the profile and cannot be edited on this screen; they must be confirmed with the checkbox before the request is sent, and changes go through S-F01-02. | FR-01-02; FR-01-03 |
-| SR-005 | A new request is created with status Requested and receives an ID in the format `PK-` + 5 digits. | FR-01-03; ui-conventions §2 |
-| SR-006 | Invalid details are not saved; the entered values stay on the screen so the supplier can correct and resubmit. | AD-UC-03 `d2` [No] → `s4` → `m1` |
+| SR-004 | The form uses the saved Point-of-Origin details. The supplier confirms them here and edits them on S-F01-02. | FR-01-08, FR-01-11 |
+| SR-005 | A new request is created with status Requested and receives an ID in the format `PK-` + 5 digits. | FR-01-13/14, ui-conventions §2 |
+| SR-006 | Invalid details stay on the form for correction. No pickup is saved. | FR-01-12, AD-UC-03 `d2` [No] → `s4` → `m1` |
 | SR-007 | Errors and statuses are shown with text and icon, never by colour alone. | ui-conventions §5 |
 
 ## 7. Linked requirements
 
 | FR ID | What this screen does for it |
 |---|---|
-| FR-01-03 | Takes the pickup location, estimated volume, preferred time window and notes, checks the profile and the details, creates the request with status Requested and returns the request ID |
-| FR-01-02 | Shows the pickup point details saved on the profile and links back to S-F01-02 to change them |
+| FR-01-09 | Check the profile for GPS and compliance details on submission. |
+| FR-01-10 | Show the profile-incomplete message and link to S-F01-02. |
+| FR-01-11 | Validate the confirmed location, estimated volume and preferred time window. |
+| FR-01-12 | Show field feedback and retain entered values when details are invalid. |
+| FR-01-13 | Create the Requested pickup with the selected time window. |
+| FR-01-14 | Display the new pickup request ID. |
+| FR-01-17 | Reuses this form for the reschedule flow described in S-F01-05. |
 
 ## 8. Responsive and accessibility notes
 
@@ -121,7 +126,7 @@ All colours, fonts and corners come from the design tokens in
 | # | Question | Blocking? | Status |
 |---|---|---|---|
 | 1 | The profile-incomplete case (screen-transition.md `[profile incomplete] Complete profile` → S-F01-02, ui-conventions §4 message) has no state on this screen. | No | **Resolved (decision):** It is a variant of the Error state, not a sixth state. The same banner is shown with the ui-conventions §4 message "Hồ sơ Điểm phát sinh của bạn còn thiếu vị trí GPS. Bổ sung hồ sơ để đặt lịch thu gom." and a link "Bổ sung hồ sơ" to S-F01-02 (section 5, row 9). No request is created. |
-| 2 | The screen is reused in edit mode to reschedule an existing request (Screen List, FR-01-04, AD-UC-04); the mockups show only the create mode. | No | **Resolved (decision):** This spec covers the create mode only. Rescheduling is the same form pre-filled with the request's values, with its own title and button, and is specified together with S-F01-05, so it does not change anything on this screen. |
+| 2 | The screen is reused in edit mode to reschedule an existing request (FR-01-17 and AD-UC-04). | No | The mockups show create mode. Rescheduling uses the same form prefilled with the request's values, with the title and action specified in S-F01-05. |
 | 3 | Ranges and windows in the mockups use a hyphen ("30-50 kg", "08:00-10:00"); ui-conventions §2 uses an en dash ("30–50 kg", "08:00–10:00"). | No | **Resolved (decision):** The build follows ui-conventions §2 and uses the en dash. The hyphen in this spec only reflects the mockup images and does not change the stored values. |
 
 ---

@@ -13,7 +13,7 @@
 | Success end state | Current pickup status, scheduled time, assigned driver/vehicle (when available) and last-update timestamp are displayed, or an eligible `Requested` pickup is rescheduled/cancelled and synchronized with the central schedule and collector dispatch alerts. |
 | Failure end state(s) | Reschedule/cancellation is rejected because the driver is already dispatched; system displays the modification-lock error and retains the existing request and schedule. |
 | FRs covered | `FR-01-15`, `FR-01-16`, `FR-01-17`, `FR-01-18`, `FR-01-19`, `FR-01-20` |
-| Business rules applied | `BR-01-PICKUP-CANCELLATION` (W4 effective priority: `Should` for `FR-01-15`–`FR-01-19`; `Could` for `FR-01-20`) |
+| Business rules applied | `BR-03` (W4 effective priority: `Should` for `FR-01-15`–`FR-01-19`; `Could` for `FR-01-20`) |
 | Version / status | v1.1 · Aligned with W1 (`08e751f`) |
 | Author | Nguyen Quang Minh \| Group D |
 
@@ -37,7 +37,7 @@ swimlane-beta LR
     d2{"Is request modifiable?"}
     s3("Display modification error: driver already dispatched (FR-01-16)")
     s4("Update pickup request status & reschedule timeline (FR-01-17)")
-    o1["Pickup Request [Updated / Cancelled]"]
+    o1["Pickup Request [Requested / Cancelled]"]
     f1@{ shape: fork }
     s5("Update central pickup schedule & logs (FR-01-18)")
     j1@{ shape: join }
@@ -64,7 +64,7 @@ swimlane-beta LR
 Reading notes:
 
 - The Merge node (`m1`) consolidates the initial trigger (`start`) and the loopback branch (`d3 [YES]`) so that actor action `a1` receives a single incoming control flow.
-- Decision (`d2`) enforces `BR-01-PICKUP-CANCELLATION`: modifications or cancellations are permitted only while pickup status is `Requested` (`s4`). Once a driver is dispatched (`Driver_Assigned` or later), changes are rejected and routed to the lock error display (`s3`), retaining the existing schedule.
+- Decision (`d2`) enforces `BR-03`: modifications or cancellations are permitted only while pickup status is `Requested` (`s4`). Once a driver is dispatched (`Driver Assigned` or later), changes are rejected and routed to the lock error display (`s3`), retaining the existing schedule.
 - Fork (`f1`) and Join (`j1`) execute the central schedule/log update (`s5`, `FR-01-18`) in parallel with sending the dispatch-schedule update alert to UCO Collectors (`c1`, `FR-01-19`).
 
 ## 2. Node trace
@@ -84,8 +84,8 @@ Reading notes:
 
 | Branch | Given | When | Then |
 |---|---|---|---|
-| d1 [view status] | Pickup request `#REQ-101` is in `Driver_Assigned` status. | Supplier selects "View status" on `S-F01-05`. | System retrieves tracking, driver ETA, scheduled collection time, assigned driver/vehicle, and last-update timestamp (`s2`, `FR-01-20`) and displays them (`a2`). |
-| d2 [no / driver dispatched] | Pickup request `#REQ-101` has an assigned driver already dispatched (`Driver_Assigned`). | Supplier attempts to reschedule or cancel the request. | System blocks modification, displays the modification-lock error (`s3`, `FR-01-16`), and retains the existing request and schedule unchanged. |
+| d1 [view status] | Pickup request `#REQ-101` is in `Driver Assigned` status. | Supplier selects "View status" on `S-F01-05`. | System retrieves tracking, driver ETA, scheduled collection time, assigned driver/vehicle, and last-update timestamp (`s2`, `FR-01-20`) and displays them (`a2`). |
+| d2 [no / driver dispatched] | Pickup request `#REQ-101` has an assigned driver already dispatched (`Driver Assigned`). | Supplier attempts to reschedule or cancel the request. | System blocks modification, displays the modification-lock error (`s3`, `FR-01-16`), and retains the existing request and schedule unchanged. |
 | d2 [yes / status requested] | Pickup request `#REQ-102` is in `Requested` status (not yet dispatched). | Supplier submits a rescheduled time window (`S-F01-03`) or confirms cancellation modal (`S-F01-05`). | System updates the pickup status and appointment timeline (`s4`, `FR-01-17`), updates the central pickup schedule and logs (`s5`, `FR-01-18`) in parallel with sending a dispatch update alert to UCO Collectors (`c1`, `FR-01-19`), and displays confirmation (`a2`). |
 | d3 [YES] | Supplier has finished viewing or updating `#REQ-101` and wants to check `#REQ-102`. | Supplier returns to `S-F01-04` to manage another request. | Control flow loops back through merge node `m1` to select another request (`a1`). |
 | d3 [NO] | Supplier has finished managing all pickup requests. | Supplier navigates back to `S-F00-02` (Supplier home). | Activity terminates at `stop1`. |
@@ -94,7 +94,7 @@ Reading notes:
 
 | Object | States in this diagram | Full state list (all diagrams) |
 |---|---|---|
-| Pickup Request | `Updated`, `Cancelled` (checked against `Requested`, `Driver_Assigned`) | `Requested`, `Driver_Assigned`, `Arrived`, `Completed`, `Cancelled`, `Updated` |
+| Pickup Request | A rescheduled pickup stays Requested. A cancelled pickup becomes Cancelled. | Requested, Driver Assigned, Arrived, Completed, Cancelled |
 
 ## 5. Screens touched
 

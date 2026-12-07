@@ -145,11 +145,11 @@ The cancellation fixture (24/09/2026) and dispatch-lock fixture (25/09/2026) ill
 | # | Question | Blocking? | Status |
 |---|---|---|---|
 | 1 | [NEEDS CLARIFICATION: all five images highlight Trang chủ, although this detail belongs to Thu gom. Should the active tab be corrected?] | No for this draft; yes for final navigation styling | Open. Preserve the supplied images; expected implementation highlights Thu gom. |
-| 2 | Which wallet label is used? | No | Use Ví của tôi → S-F05-01, matching the current Supplier home and wallet. The modal mockup and shared conventions still use Tích lũy. |
+| 2 | Which wallet label is used? | No | Use Ví của tôi → S-F05-01, matching the current Supplier home and wallet. The modal mockup still uses Tích lũy. Its next export should use the shared label. |
 | 3 | [NEEDS CLARIFICATION: Default uses Điểm thu gom, while Error/Success use Điểm phát sinh (Point-of-Origin). Which location-card label should be shared across states?] | No for this draft | Open. Preserve the supplied wording; ui-conventions currently introduces the domain term as Điểm phát sinh (Point-of-Origin). |
 | 4 | Which mockup defines the cancellation modal? | No | The separate cancellation PNG provides the visual reference and the action labels in §5. |
 | 5 | Which screen is Supplier home? | No | Closed by Screen List and Transition. Trang chủ opens S-F00-02. |
-| 6 | [NEEDS CLARIFICATION: AD-UC-04 uses Updated after rescheduling, but the shared UI status catalogue omits it. Is it an event or a stored status?] | Yes for the implementation state model | Open. Default: keep Requested after an eligible reschedule and show the confirmed new appointment; do not add Updated to the UI catalogue in this spec alone. |
+| 6 | What status does a rescheduled pickup retain? | No | Closed for the design. An eligible reschedule keeps Requested and updates the appointment. A cancellation sets Cancelled. AD-UC-04 follows the same rule. |
 | 7 | What is the live tracking and ETA layout? | No for the pictured states | W4 ranks FR-01-20 Could. AD/SD-UC-04 define the View status path. The state images cover assignment and last update. The control and layout for the extension remain open. |
 | 8 | [NEEDS CLARIFICATION: is there a cancellation cutoff or penalty before driver dispatch?] | No for this draft | Open. Apply the Requested-only eligibility rule in BR-03. Any additional cutoff or penalty requires a business decision. |
 | 9 | [NEEDS CLARIFICATION: how long does the inline cancellation-confirmation banner remain visible?] | No | Open. Do not infer a four-second toast timeout; the Cancelled status and cancellation time remain after the banner is cleared. |

@@ -104,7 +104,7 @@ the suppliers and collections it came from.
 
 | # | Stakeholder | Problem or opportunity |
 |---|---|---|
-| P‑1 | UCO Suppliers, ReFeed Office | Pickups are arranged by phone or Zalo and scheduled by hand; the supplier does not know when the driver will come. |
+| P-1 | UCO Suppliers, ReFeed Office | Pickups are arranged by phone or Zalo and scheduled by hand; the supplier does not know when the driver will come. |
 | P-2 | ReFeed Office, UCO collectors / Drivers | Small suppliers are scattered across the city; dispatching each request by hand makes routes long and each small pickup expensive. |
 | P-3 | UCO Suppliers, ReFeed Office | The collected quantity, price and payment are recorded manually, so there is no signed record when the two sides disagree. |
 | P-4 | Warehouse | A difference between the quantity collected and the quantity received at the warehouse is noticed late or not at all. |
@@ -119,7 +119,7 @@ become system requirements in [the architecture](../architecture/architecture.md
 
 | ID | Stakeholder requirement | From |
 |---|---|---|
-| StR‑01 | UCO Suppliers shall be able to request a pickup and follow its status without calling ReFeed. | P-1 |
+| StR-01 | UCO Suppliers shall be able to request a pickup and follow its status without calling ReFeed. | P-1 |
 | StR-02 | The ReFeed Office shall be able to group pickup requests and send drivers on planned routes. | P-2 |
 | StR-03 | UCO Suppliers and the ReFeed Office shall be able to confirm the collected quantity and the amount of each handover in a signed record. | P-3 |
 | StR-04 | Warehouse staff shall be able to compare the received quantity with the collected quantity of each collection. | P-4 |

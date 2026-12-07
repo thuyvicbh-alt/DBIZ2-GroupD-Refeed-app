@@ -94,12 +94,12 @@ Filled in during Lesson 8, from the Screen List.
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders on mermaid.live (`swimlane-beta TB`) | Pass | | |
-| Every decision has guards on all outgoing flows | Pass (`d1`: `[Valid]`, `[Invalid]`) | | |
-| No action has two incoming flows; merge node used | Pass (`m1` merges `start1` and `d1 [Invalid]` before `a1`) | | |
-| Every fork has a matching join | N/A (no forks) | | |
-| Every action node cites a unique W1 Function ID | Pass (3 of 3 L3 items: `FR-01-07-FE`, `FR-01-07-BE`, `FR-01-08-BE`) | | |
-| Every FR of `UC-02` appears in the diagram | Pass (2 of 2 L2; 3 of 3 L3) | | |
-| Lane names match the Context Diagram & W1 | Pass (`Supplier · ReFeed System`) | | |
-| Related sequence diagram (`SD-UC-02`) uses the same names and FR IDs; its `alt` branches match `d1` | Pass (`SD-UC-02` v1.1) | | |
-| AI critic prompt run, findings resolved or logged | Pass, 1 finding → open question 1 (`FR-01-07` `EARS precise? = No`) | | |
+| Mermaid rendering | Rendered to valid SVG with Mermaid CLI 11.16.0 / Mermaid 11.17.2. | Automated check | 2026-12-07 |
+| Every decision has guards on all outgoing flows | Pass (`d1`: `[Valid]`, `[Invalid]`) | — | — |
+| No action has two incoming flows; merge node used | Pass (`m1` merges `start1` and `d1 [Invalid]` before `a1`) | — | — |
+| Every fork has a matching join | N/A (no forks) | — | — |
+| Every action node cites a unique W1 Function ID | Pass (3 of 3 L3 items: `FR-01-07-FE`, `FR-01-07-BE`, `FR-01-08-BE`) | — | — |
+| Every FR of `UC-02` appears in the diagram | Pass (2 of 2 L2; 3 of 3 L3) | — | — |
+| Lane names match the Context Diagram & W1 | Pass (`Supplier · ReFeed System`) | — | — |
+| Related sequence diagram (`SD-UC-02`) uses the same names and FR IDs; its `alt` branches match `d1` | Pass (`SD-UC-02` v1.1) | — | — |
+| AI critic prompt run, findings resolved or logged | Pass, 1 finding → open question 1 (`FR-01-07` `EARS precise? = No`) | — | — |
