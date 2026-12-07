@@ -2,7 +2,7 @@
 
 Lesson 4, analysis level: how the parts of ReFeed talk to each other when a signed-in supplier updates
 Point-of-Origin details (address, GPS coordinates, pinned location confirmation, and on-site contact) on
-[S-F01-02](../screens/S-F01-02.md). The lifelines are the elements of the
+[S-F01-02](../external-design/screens/screen-spec-S-F01-02.md). The lifelines are the elements of the
 [physical design](../architecture/architecture.md). The supplier's actions (capture or correct profile
 fields) are shown in the activity diagram [AD-UC-02](../activity/AD-UC-02.md). This sequence shows
 the system's internal messages and results.
@@ -12,7 +12,7 @@ the system's internal messages and results.
 | Use case | UC-02 Manage Point-of-Origin and compliance profile |
 | Primary actor | Supplier |
 | Version / status | v1.1 · Aligned with current W1, AD-UC-02 & S-F01-02 |
-| Inputs | [AD-UC-02](../activity/AD-UC-02.md) · [W1](../function-list/w1-function-list.md) FR-01-07 to FR-01-08 · Screen Spec [S-F01-02](../screens/S-F01-02.md) |
+| Inputs | [AD-UC-02](../activity/AD-UC-02.md) · [W1](../function-list/w1-function-list.md) FR-01-07 to FR-01-08 · Screen Spec [S-F01-02](../external-design/screens/screen-spec-S-F01-02.md) |
 | FRs | FR-01-07, FR-01-08 (each appears once) |
 | Preconditions | The supplier has an `Active` registered account with a unique `Supplier_ID` and initial compliance data (`UC-01` / `FR-01-01`, `FR-01-02`), and opens `S-F01-02`. |
 | Success end state | Point-of-Origin details (`address`, `gps`, `location_confirmed`, `contact_name`, `contact_phone`) are validated and stored against `Supplier_ID`, and `S-F01-02` displays the `"Đủ điều kiện đặt lịch thu gom"` pill and `"Đã lưu thông tin"` toast so the supplier can request pickups (`UC-03`). |

@@ -4,7 +4,7 @@
 
 Lesson 5 (block W1). L2 = one system action derived from W0 scope, CVCA stakeholder requirements, and system architecture. L3 = one work item in one layer (FE, BE, INT), sized S = 4 h, M = 8 h, L = 16 h. Initial priority is set here; the effective priority comes from [W4](w4-priorities.md).
 
-Sources swept: [W0](w0-scope-updated.md), [CVCA](cvca.md), and [Architecture](../architecture/architecture.md). Actor actions contribute FE work; decisions, start/end, object, merge, fork and join nodes do not add functions.
+Sources swept: [W0](w0-scope.md), [CVCA](../context/cvca.md), and [Architecture](../architecture/architecture.md). Actor actions contribute FE work; decisions, start/end, object, merge, fork and join nodes do not add functions.
 
 ## L2 functions
 

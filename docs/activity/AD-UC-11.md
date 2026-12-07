@@ -15,7 +15,7 @@
 | FRs covered | `FR-04-06`, `FR-04-07`, `FR-04-08`, `FR-04-09`, `FR-04-10` (excludes deferred `FR-04-11`) |
 | Business rules applied | `BR-04-MASS-BALANCE` (W4 effective priority: `Should` for `FR-04-06`–`FR-04-10`; `Won't` for `FR-04-11`) |
 | Version / status | v1.1 · Aligned with W1 (`08e751f`) |
-| Author | Nguyen Quang Minh | Group D |
+| Author | Nguyen Quang Minh \| Group D |
 
 ## 1. Diagram
 

@@ -15,7 +15,7 @@
 | FRs covered | `FR-01-15`, `FR-01-16`, `FR-01-17`, `FR-01-18`, `FR-01-19`, `FR-01-20` |
 | Business rules applied | `BR-01-PICKUP-CANCELLATION` (W4 effective priority: `Should` for `FR-01-15`–`FR-01-19`; `Could` for `FR-01-20`) |
 | Version / status | v1.1 · Aligned with W1 (`08e751f`) |
-| Author | Nguyen Quang Minh | Group D |
+| Author | Nguyen Quang Minh \| Group D |
 
 ## 1. Diagram
 

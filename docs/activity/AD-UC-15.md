@@ -7,7 +7,7 @@
 | Feature | F-06 Operations, Audit & Compliance |
 | Primary actor | ReFeed Staff |
 | Lanes | ReFeed Staff · ReFeed System |
-| Inputs (L3-L5) | Context Diagram v1.0 · Use Case Diagram v1.0 · Screen List & Screen Transition (`§4 ReFeed Staff`) · Screen Specs [`S-F06-01`](../screens/screen-spec-S-F06-01.md), [`S-F00-01`](../screens/screen-spec-S-F00-01.md), [`S-F02-01`](../screens/screen-spec-S-F02-01.md), [`S-F06-02`](../screens/screen-spec-S-F06-02.md) · W1 rows `FR-06-01`, `FR-06-04` |
+| Inputs (L3-L5) | Context Diagram v1.0 · Use Case Diagram v1.0 · Screen List & Screen Transition (`§4 ReFeed Staff`) · Screen Specs [`S-F06-01`](../external-design/screens/screen-spec-S-F06-01.md), [`S-F00-01`](../external-design/screens/screen-spec-S-F00-01.md), [`S-F02-01`](../external-design/screens/screen-spec-S-F02-01.md), [`S-F06-02`](../external-design/screens/screen-spec-S-F06-02.md) · W1 rows `FR-06-01`, `FR-06-04` |
 | Trigger | An authenticated ReFeed Staff member opens the Operations and Compliance Monitoring staff home (`S-F06-01`) after signing in (`S-F00-01`) or returning from a sub-screen (`S-F02-01`, `S-F06-02`). |
 | Preconditions | 1. The user has signed in via `S-F00-01` with an active session.<br>2. Operational and compliance records (suppliers, pickups, collections, transactions, and discrepancy alerts) exist in the system, or an empty shift state is ready to render. |
 | Success end state | Role permission (`FR-06-04`) is verified, operational KPIs and compliance status summaries (`FR-06-01`) are displayed on `S-F06-01` (or cached metrics are preserved with an offline warning if refresh fails), and the staff member inspects overlays, refreshes metrics, or proceeds to `S-F02-01` (`UC-05`), `S-F06-02` (`UC-16`), or signs out to `S-F00-01`. |
@@ -15,7 +15,7 @@
 | FRs covered | `FR-06-01`, `FR-06-04` (W4 effective priority: `Must` for role check `FR-06-04` and staff home navigation shell `S-F06-01`; `Should` for consolidated KPI view `FR-06-01`; `Won't` for deferred supply-chain trace `FR-04-11`) |
 | Business rules applied | Role-based access restriction (`FR-06-04`, `S-F06-01` `SR-001`), 24-hour overdue pending-dispatch highlighting (`SR-002`), warehouse receiving discrepancy alert surfacing from `FR-04-03` (`SR-003`), and offline cached-snapshot preservation (`SR-004`). |
 | Version / status | v1.0 · Aligned with `S-F06-01`, `AD-UC-06`/`AD-UC-10`, and W1 (`08e751f`) |
-| Author | Nguyen Quang Minh | Group D |
+| Author | Nguyen Quang Minh \| Group D |
 
 ## 1. Diagram
 

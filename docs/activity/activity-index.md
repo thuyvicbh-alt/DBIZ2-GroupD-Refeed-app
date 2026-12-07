@@ -34,7 +34,7 @@ A Must use case needs a diagram if it has a decision, crosses lanes, or starts o
 | UC-10 | Receive and verify collected UCO at warehouse | F-04 | Must | [AD-UC-10](AD-UC-10.md) | Reviewed | The tolerance check can trigger a discrepancy alert. |
 | UC-11 | Manage UCO batch and mass-balance records | F-04 | Should / Won't | [AD-UC-11](AD-UC-11.md) | Placeholder | W0 requests the batch-maintenance diagram. End-to-end trace query is deferred under `FR-04-03`. |
 | UC-12 | Manage loyalty status and accumulated payout balance | F-05 | Must | [AD-UC-12](AD-UC-12.md) | Reviewed · scope check open | Signed transactions update balance and volume, with a conditional tier upgrade. Withdrawal scope is tracked in row 8 above. |
-| UC-13 | Withdraw accumulated payout balance | F-05 | Should | [AD-UC-13](AD-UC-13.md) | Draft · release scope open | W0 requests the diagram for withdrawal eligibility and tracking. Transfer execution is external. |
+| UC-13 | Withdraw accumulated payout balance | F-05 | Should | AD-UC-13 | Draft · release scope open | W0 requests the diagram for withdrawal eligibility and tracking. Transfer execution is external. |
 | UC-14 | View Green Profile and UCO contribution history | F-05 | Could | Not needed | — | Read-only contribution history. |
 | UC-15 | Access ESG / environmental contribution reports | F-05 | Should | Not needed | — | One report request from verified collection data. |
 | UC-16 | Monitor operations, compliance status, trace UCO through supply chain | F-06 | Should for monitoring | Not needed | — | Monitoring is a query. W1 traces the separate deferred end-to-end trace FR to UC-11. |

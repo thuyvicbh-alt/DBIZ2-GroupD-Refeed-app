@@ -77,7 +77,7 @@ One sequence diagram per use case, at analysis level: the lifelines are the elem
 | UC-10 Receive and verify collected UCO at warehouse | [SD-UC-10](SD-UC-10.md) | Done |
 | UC-11 Manage UCO batch and mass-balance records | [SD-UC-11](SD-UC-11.md) | Done |
 | UC-12 Manage loyalty status and payout balance | [SD-UC-12](SD-UC-12.md) | Done |
-| UC-13 Withdraw accumulated payout balance | [SD-UC-13](SD-UC-13.md) | Done |
+| UC-13 Withdraw accumulated payout balance | SD-UC-13 | Done |
 | UC-14 to UC-17 | SD-UC-14 to SD-UC-17 | Not drawn |
 
 ## Change log
