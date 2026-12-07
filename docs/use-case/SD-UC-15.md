@@ -9,13 +9,9 @@ diagram [AD-UC-15](../activity/AD-UC-15.md).
 | Field | Value |
 |---|---|
 | Use case | UC-15 Monitor operations and compliance status |
-| Primary actor | ReFeed Staff |
-| Version / status | v1.0 · Built on the current W1 (`08e751f`) |
-| Inputs | [AD-UC-15](../activity/AD-UC-15.md) · [W1](../function-list/w1-function-list.md) FR-06-01, FR-06-04 · [S-F06-01](../external-design/screens/screen-spec-S-F06-01.md) · [S-F00-01](../external-design/screens/screen-spec-S-F00-01.md) |
-| FRs | FR-06-01, FR-06-04 (each appears once) |
-| Preconditions | The user is signed in via `S-F00-01` with an active session. Operational and compliance records exist in the system (or an empty shift state is ready to render). |
-| Success end state | ReFeed Staff role permission is verified, operational KPIs and compliance status summaries are retrieved and displayed on `S-F06-01`, and the staff member inspects overlays or proceeds to `S-F02-01`, `S-F06-02`, or signs out to `S-F00-01`. |
-| Other results | Access is denied and redirected to `S-F00-01` when the account lacks the `ReFeed Staff` role. If live refresh fails due to network loss, `S-F06-01` preserves the cached KPI snapshot with an offline warning (`SR-004`). Supply-chain trace (`FR-04-11`) is deferred `Won't` to Release 2. |
+| Version | v1.0 · Built on the current W1 (`08e751f`) |
+| FRs | FR-06-01, FR-06-04 |
+
 
 ```mermaid
 sequenceDiagram
