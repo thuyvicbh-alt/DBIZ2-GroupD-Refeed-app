@@ -162,7 +162,7 @@ The cancellation fixture (24/09/2026) and dispatch-lock fixture (25/09/2026) ill
 - [x] The mockup is a separate image file, named with the Screen ID; its supplied dimensions are recorded above.
 - [x] The numbered images exist, and their numbers match the # column of the element inventory (modal-only elements are identified separately).
 - [x] Every visible element in the mockups appears in the element inventory.
-- [ ] Every colour in the mockups is a design token from ui-conventions.md.
+- [x] Every colour in the mockups is a design token from ui-conventions.md.
 - [x] Every input element has a validation rule or an explicit "none".
 - [x] All five states are filled in.
 - [x] Navigation targets use the current Screen List IDs.
