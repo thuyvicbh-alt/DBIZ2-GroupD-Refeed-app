@@ -28,11 +28,10 @@ flowchart LR
     UC10(["UC-10 Receive and verify collected UCO at warehouse"])
     UC11(["UC-11 Manage UCO batch and mass-balance records"])
     UC12(["UC-12 Manage loyalty status & payout balance"])
-    UC13(["UC-13 Withdraw accumulated payout balance"])
-    UC14(["UC-14 View Green Profile & contribution history"])
-    UC15(["UC-15 Access ESG / environmental reports"])
-    UC16(["UC-16 Monitor ops, trace UCO through supply chain"])
-    UC17(["UC-17 Review audit trail & generate compliance reports"])
+    UC13(["UC-13 View Green Profile & contribution history"])
+    UC14(["UC-14 Access ESG / environmental reports"])
+    UC15(["UC-15 Monitor ops, trace UCO through supply chain"])
+    UC16(["UC-16 Review audit trail & generate compliance reports"])
   end
 
   SUP --- UC01
@@ -54,7 +53,6 @@ flowchart LR
 
   RS --- UC05
   RS --- UC16
-  RS --- UC17
 ```
 
 The full use case inventory, with features and login rules, is documented in W0 Table 1 of the system scope file (`W0_Scope`).
