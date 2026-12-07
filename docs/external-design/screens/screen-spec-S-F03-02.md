@@ -7,7 +7,7 @@
 | Actor | Supplier |
 | Priority | Must |
 | Feature | F-03 UCO Transaction |
-| Activity diagrams | UC-09 remains a read/download interaction; its signing predecessor is [AD-UC-08](../../activity/AD-UC-08.md) / [SD-UC-08](../../use-case/SD-UC-08.md). Current receipt functions are FR-03-11–FR-03-14. |
+| Activity diagrams | UC-09 remains a read/download interaction; its signing predecessor is [AD-UC-08] / [SD-UC-08]. Current receipt functions are FR-03-11–FR-03-14. |
 | Mockup images | `img/S-F03-02-default.png` (default), `img/S-F03-02-default-numbered.png`, four state images and four numbered state images (section 2) |
 | Frame width | 390px phone frame (exported at 3x, 1470 × 2832 pixels including the device frame) |
 | Figma frame | Frames "S-F03-02 / 1" to "S-F03-02 / 5", page "4 màn × 5 trạng thái" in the ReFeed Figma file |
