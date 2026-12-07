@@ -45,7 +45,9 @@ In the Loading image, the number on a grey block names the element the block hol
 | Empty   | [`img/S-F00-02-empty.png`](img/S-F00-02-empty.png) (new supplier, no collection yet) |
 | Loading | [`img/S-F00-02-loading.png`](img/S-F00-02-loading.png) |
 | Error   | [`img/S-F00-02-error.png`](img/S-F00-02-error.png) (network lost, showing cached data from 09:12) |
-| Success | [`img/S-F00-02-success.png`](img/S-F00-02-success.png) (just signed COL-00891, balance updated) |
+| Success | [`img/S-F00-02-success.png`](img/S-F00-02-success.png) (COL-00891 signed and UC-12 credit confirmed) |
+
+The Success export shows confirmed credit. The signed variant with an unconfirmed balance update is described in section 4.
 
 Colours, fonts and corners follow the design tokens in [ui-conventions.md](../ui-conventions.md#6-design-tokens).
 
@@ -68,7 +70,7 @@ Data field names are proposed; align them with the data dictionary.
 | 11 | UCO delivered card | Summary card | icon + label "UCO đã giao"; `uco.delivered_weight` + " kg"; subtext `uco.collection_count` + " lần thu gom" (example: "25,5 kg", "1 lần thu gom"); chevron | No | 1 decimal + " kg"; integer count; hidden in the empty state |
 | 12 | Latest receipt card | Summary card | icon + label "Biên nhận gần nhất"; `receipt.amount` + " đ"; subtext `collection.id` (example: "262.650 đ", "COL-00836"); chevron | No | `COL-` + 5 digits; hidden in the empty state |
 | 13 | Bottom navigation | Tab bar | tabs "Trang chủ" (active, bold, green), "Thu gom", "Ví của tôi", "Xanh", "Hồ sơ" | Yes | each tab at least 44 × 56 px |
-| 14 | Status banner | Warning banner (error) / success banner (success) | error: triangle icon, "Không tải được số liệu mới nhất", "Mất kết nối mạng. Đang hiển thị dữ liệu lúc " + `cache.last_synced_at` + ".", link "Thử lại"; success: check icon, "Đã ký giao dịch " + `collection.id`, "+" + `collection.amount` + " đ đã được cộng vào số dư tích lũy.", link "Xem biên nhận" | No | error: when the fetch fails, time as `HH:mm`; success: right after the supplier signs |
+| 14 | Status banner | Warning banner (error) / success banner (confirmed signing) | error: triangle icon, "Không tải được số liệu mới nhất", "Mất kết nối mạng. Đang hiển thị dữ liệu lúc " + `cache.last_synced_at` + ".", link "Thử lại"; confirmed signing: check icon, "Đã ký giao dịch " + `collection.id`, link "Xem biên nhận". Body: show "Chưa xác nhận được cập nhật số dư" until UC-12 confirms credit, then show the confirmed amount as "+[amount] đ đã được cộng vào số dư tích lũy." | No | error: when the fetch fails, time as `HH:mm`; success: after the signing result is confirmed |
 | 15 | Empty collection card | Empty state card | truck icon; "Bạn chưa có lần thu gom nào"; "Đặt lịch thu gom đầu tiên để bắt đầu tích lũy. Số dư và hạng thành viên tăng sau mỗi lần thu gom bạn ký xác nhận." | No | shown only when the supplier has no collection yet |
 | 16 | Loading text | Text | static: "Đang tải trang chủ..." | No | shown only in the loading state |
 
@@ -80,7 +82,7 @@ Data field names are proposed; align them with the data dictionary.
 | Empty (no data) | Header without bell count; balance card "0 đ" with pill "Hạng 1 · 0 kg đã xác thực"; button "Đặt lịch thu gom"; white card with truck icon "Bạn chưa có lần thu gom nào" and its explanation in place of the four cards; no banner; bottom bar stays. | The supplier has no collection yet |
 | Loading | Header (1–4, bell without count) and bottom bar (13) visible. Six grey skeleton blocks in the loaded layout: one large (balance card 5), one full-width (button 8), four in a 2 × 2 grid (cards 9–12). Below them, centred text "Đang tải trang chủ..." (16). No banner, no figures. | Initial screen load, or "Thử lại" tapped, while fetching the home data |
 | Error | Amber banner at the top: triangle icon, "Không tải được số liệu mới nhất", "Mất kết nối mạng. Đang hiển thị dữ liệu lúc 09:12.", link "Thử lại"; balance card "262.650 đ" with pill "Hạng 1 · 25,5 kg đã xác thực", button and four cards ("25,5 kg · 1 lần thu gom", "262.650 đ · COL-00836") show the last cached data; bell keeps count "1". The screen shows banner 14 only (see open question 2). | Network connection lost or API timeout when fetching the home data |
-| Success / confirmation | Time 9:45. Green banner at the top: check icon, "Đã ký giao dịch COL-00891", "+334.750 đ đã được cộng vào số dư tích lũy.", link "Xem biên nhận"; balance "597.400 đ" with pill "Hạng 2 · 58 kg đã xác thực"; "UCO đã giao" becomes "58 kg · 2 lần thu gom"; "Biên nhận gần nhất" becomes "334.750 đ · COL-00891"; the bell count and the pending banner are gone. | Returned to home immediately after the supplier signed the transaction |
+| Success / confirmation | Green banner "Đã ký giao dịch COL-00891" with "Xem biên nhận". Remove COL-00891 from the transactions awaiting signature and show its signed receipt in "Biên nhận gần nhất". While UC-12 credit is unconfirmed, show "Chưa xác nhận được cập nhật số dư" and keep the last confirmed balance, verified weight and tier. After UC-12 confirms credit, show "+334.750 đ đã được cộng vào số dư tích lũy." and the returned balance "597.400 đ" and tier "Hạng 2 · 58 kg đã xác thực". The credited mockup also shows "UCO đã giao" as "58 kg · 2 lần thu gom". | Returned to home after signing is confirmed. The balance message depends on the UC-12 result. |
 
 **Sample data check:** balance 262.650 + 334.750 = 597.400 đ; verified weight 25,5 + 32,5 = 58,0 kg; collections 1 + 1 = 2.
 
@@ -108,8 +110,8 @@ Target Screen IDs come from the Screen List and the Screen Transition diagram; s
 | Rule ID | Rule | Source |
 | ------- | ---- | ------ |
 | SR-001 | The supplier only sees balance, tier, requests, collections and receipts that belong to their own `supplier.id`. | FR-06-04 |
-| SR-002 | Balance, verified weight and tier change only after a transaction is signed; the screen never calculates them itself. | FR-05-03, FR-05-04, FR-05-05 |
-| SR-003 | The pending transaction banner (7) stays above the button until the transaction is signed; after signing, the success banner (14) is shown at the top. | Screen design |
+| SR-002 | Display the last confirmed balance, verified weight and tier returned by UC-12. Update those values from the confirmed UC-12 result. | FR-05-03, FR-05-04, FR-05-05 |
+| SR-003 | Remove a transaction from banner 7 once signing is confirmed. Banner 14 confirms the signature and keeps the receipt available while credit is checked. Show the credited amount only after UC-12 confirms it. | [AD-UC-08](../../activity/AD-UC-08.md), [SD-UC-08](../../use-case/SD-UC-08.md), BR-08 |
 | SR-004 | In the Empty state, "Đặt lịch thu gom" stays active so the first booking can be made from home. Profile completeness is checked on submit (S-F01-03). | Screen design; FR-01-09 |
 | SR-005 | If fetching fresh data fails, the app shows the last cached data with its sync time (`HH:mm`) in the error banner; it never replaces real figures with zeros. | Offline resilience convention |
 | SR-006 | While loading, skeleton blocks keep the layout of the loaded screen, show one line of loading text, and cannot be tapped. | ui-conventions §3 (Skeleton) |

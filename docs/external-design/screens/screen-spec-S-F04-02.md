@@ -7,7 +7,7 @@
 | Actor | Warehouse Staff |
 | Priority | Should (W4 FR-04-06–FR-04-10) |
 | Feature | F-04 Warehouse Receiving & Mass Balance |
-| Activity diagrams | AD-UC-04 / AD-UC-05 (actions "Manage active UCO batch", "Verify mass balance", "Update or create batch") |
+| Activity diagrams | [AD-UC-11](../../activity/AD-UC-11.md), [SD-UC-11](../../use-case/SD-UC-11.md) |
 | Mockup images | `img/S-F04-02-default.png` (default), `img/S-F04-02-default-numbered.png`, four state images and four numbered state images (section 2) |
 | Frame width | 390px phone frame (exported at 3x, 1470 × 2832 pixels including the device frame) |
 | Figma frame | Frames "S-F04-02 / 1" to "S-F04-02 / 5", page "4 màn × 5 trạng thái" in the ReFeed Figma file |
@@ -39,6 +39,8 @@ The design uses warehouse ID `WT-01234`. Existing mockup exports that show `WH-0
 | Error | [`img/S-F04-02-error.png`](img/S-F04-02-error.png) (saving batch failed because the network connection was lost) |
 | Success | [`img/S-F04-02-success.png`](img/S-F04-02-success.png) |
 
+The Default export shows an existing batch. See section 5 for collection selection and batch setup. The selection control is open in section 9.
+
 All colours, fonts and corners come from the design tokens in
 [ui-conventions.md](../ui-conventions.md#6-design-tokens).
 
@@ -57,13 +59,13 @@ All colours, fonts and corners come from the design tokens in
 | 9 | Remaining stock highlight | Highlight row | "Khối lượng tồn" · `mass_balance.remaining_stock_kg` | Yes | `total_inbound_kg - total_outbound_kg`, 1 decimal + " kg" |
 | 10 | Mass-balance status | Status indicator | "✓ Khớp số liệu" (`mass_balance.is_reconciled` = true) | Yes | text + icon status |
 | 11 | Collection list title | Subheader | static: "Danh sách lượt thu gom" | Yes | |
-| 12 | Collection list item | List row | `collection.id` · `collection.date_short` (`DD/MM`) · `receiving.actual_weight` + " kg" | Yes | 1 decimal + " kg" |
-| 13 | Primary action button | Primary button | static: "Cập nhật" (Default/Empty/Loading) / "Thử lại" (Error) | Yes | disabled in Empty and Loading states |
+| 12 | Collection list item | List row | `collection.id` · `collection.date_short` (`DD/MM`) · `receiving.actual_weight` + " kg". During batch setup, staff selects eligible unbatched collections explicitly. | Yes | 1 decimal + " kg". Eligibility follows SR-003. |
+| 13 | Primary action button | Primary button | "Cập nhật" (Default/Empty/Loading) or "Thử lại" (confirmed network save failure) | Yes | disabled in Empty and Loading states |
 | 14 | Tạo mới | Secondary button | static label (footer button in Default; card CTA button in Empty) | No | shown in Default and Empty states |
 | 15 | Empty message | Card | batch icon, title "Chưa có lô hàng", body "Lô được tạo từ các lượt thu gom đã nhận tại kho.", button `#14` ("Tạo mới") | No | shown only when no active batch exists |
 | 16 | Loading placeholder | Skeleton cards & text | skeleton metric & list cards with caption "Đang tải dữ liệu lô hàng..." | No | shown only while fetching batch data |
-| 17 | Message area | Banner | static: "Không lưu được lô hàng - Mất kết nối mạng, dữ liệu lô hàng chưa được lưu." | No | shown only when saving batch fails |
-| 18 | Hủy thay đổi | Secondary button | static label | No | shown only in Error state |
+| 17 | Message area | Banner | Show the collection or batch parameter that needs correction. For a confirmed network save failure, show "Không lưu được lô hàng - Mất kết nối mạng, dữ liệu lô hàng chưa được lưu." | No | shown on validation or save failure |
+| 18 | Hủy thay đổi | Secondary button | static label | No | shown after a confirmed network save failure |
 | 19 | Success card | Summary card | green check mark, title "Đã cập nhật lô " + `batch.code`, subtitle `collection.id` + " - +" + `receiving.actual_weight` + " kg đã được thêm vào lô." | No | shown only after batch save succeeds |
 | 20 | Updated batch total | Text | "Tổng lô " + `batch.code` · `batch.current_weight_kg` | No | 1 decimal + " kg"; shown in Success state |
 | 21 | Updated timestamp | Text | "Cập nhật lúc" · `batch.updated_at` | No | `HH:mm · dd/MM/yyyy`; shown in Success state |
@@ -77,20 +79,21 @@ All colours, fonts and corners come from the design tokens in
 | Default | Header "Quản lý lô hàng", "Kho Gia Lâm · WT-01234"; green card "LÔ HIỆN TẠI · B001" (`232,3 kg`, "Sức chứa 500 kg") beside "LẦN THU GOM" (`3`, "trong lô"); "Đối soát số lượng" card (Tổng nhập kho `232,3 kg`, Đã xuất / xử lý `0,0 kg`, Khối lượng tồn `232,3 kg`, badge "✓ Khớp số liệu"); "Danh sách lượt thu gom" card (`COL-00891 · 25/09` `32,3 kg`, `COL-00890 · 24/09` `48,0 kg`, `COL-00889 · 23/09` `152,0 kg`); enabled "Cập nhật" and "Tạo mới" buttons. The mockup shows this state. | Active batch exists and mass balance is reconciled (`FR-04-08`, `FR-04-09`) |
 | Empty (no data) | Header (`#1`–`#3`); empty card with batch icon "Chưa có lô hàng" - "Lô được tạo từ các lượt thu gom đã nhận tại kho." and primary button "Tạo mới"; disabled "Cập nhật" button in footer | No active batch exists yet for this warehouse |
 | Loading | Header (`#1`-`#3`); two top skeleton metric cards, two lower skeleton list cards, caption "Đang tải dữ liệu lô hàng...", and disabled "Cập nhật" button in footer | Batch and mass-balance records are being fetched |
-| Error | Red banner "Không lưu được lô hàng - Mất kết nối mạng, dữ liệu lô hàng chưa được lưu."; active batch card (`B001`, `232,3 kg`), collection count (`3`, "trong lô này"), mass-balance card, and collection list preserved; primary button relabeled "Thử lại" and secondary button "Hủy thay đổi" | Saving/updating the batch failed due to network disconnection, or collection inputs/batch parameters are invalid (`FR-04-07`) |
+| Error | Keep the selected collections, entered parameters and any existing batch summary visible. Show the validation feedback and allow correction. For a confirmed network save failure, show "Không lưu được lô hàng - Mất kết nối mạng, dữ liệu lô hàng chưa được lưu." with "Thử lại" and "Hủy thay đổi". | Invalid collection inputs or batch parameters (`FR-04-07`), or a confirmed network save failure |
 | Success / confirmation | Time 10:31; check mark, "Đã cập nhật lô B001" - "COL-00891 - +32,3 kg đã được thêm vào lô."; summary card (Tổng lô B001 `232,3 kg`, Đối soát khối lượng "✓ Khớp số liệu", Cập nhật lúc `11:07 · 25/09/2026`); buttons "Về trang chủ" and "Tiếp tục nhập kho" | Batch changes saved, mass-balance metrics computed and updated (`FR-04-08`, `FR-04-09`) |
 
 ## 5. Interactions and navigation
 
 | # | Element | User action | System response | Goes to screen |
 |---|---|---|---|---|
-| 1 | Cập nhật (`#13`, default) | tap | Validates inputs (`FR-04-06`), links collections, computes mass-balance metrics (`FR-04-08`), and updates batch balance (`FR-04-09`), or shows the error state (`FR-04-07`) | stays (loading, then success or error state) |
-| 2 | Tạo mới (`#14`, default or empty) | tap | Validates batch parameters (`FR-04-06`), initializes a new UCO batch record, and computes initial mass-balance metrics (`FR-04-08`) | stays (active batch view for the newly created batch) |
-| 3 | Thử lại (`#13`, error) | tap | Retries saving the batch update (`FR-04-08`, `FR-04-09`) | stays (loading, then success or error state) |
-| 4 | Hủy thay đổi (`#18`, error) | tap | Discards unsaved batch changes and restores the last saved batch state | stays (default state) |
+| 1 | Cập nhật (`#13`, default) | tap | Submits the selected collections and entered parameters for the active batch. On valid input, saves the links and updates the mass balance (`FR-04-06`, `FR-04-08`, `FR-04-09`). On invalid input, keeps the selection available for correction (`FR-04-07`). | stays (loading, then success or error state) |
+| 2 | Tạo mới (`#14`, default or empty) | tap | Opens batch setup on this screen. Staff selects eligible collections and enters batch parameters before submitting. | stays (batch setup) |
+| 3 | Thử lại (`#13`, network error) | tap | Retries the failed save with the same selection and parameters. | stays (loading, then success or error state) |
+| 4 | Hủy thay đổi (`#18`, network error) | tap | Discards unsaved changes and restores the last saved view | stays (default or empty state) |
 | 5 | Về trang chủ (`#22`, success) | tap | Returns to the warehouse staff home screen | `S-F00-03` |
 | 6 | Tiếp tục nhập kho (`#23`, success) | tap | Opens warehouse receiving to scan or enter the next collection | `S-F04-01` |
 | 7 | Back (`#1`) | tap | Returns to the warehouse home screen without saving pending changes | `S-F00-03` |
+| 8 | Batch setup | select collections, enter parameters and submit | Validates the selected collection IDs and batch parameters (`FR-04-06`). On valid input, creates the batch, links those collections and computes the mass balance (`FR-04-08`, `FR-04-09`). On invalid input, shows correction feedback and keeps the selection (`FR-04-07`). | stays (loading, then success or error state) |
 
 ## 6. Screen-level rules
 
@@ -98,7 +101,7 @@ All colours, fonts and corners come from the design tokens in
 |---|---|---|
 | SR-001 | Warehouse staff can manage batches and mass balance only for their assigned `warehouse.id` (`WT-xxxxx`) when permitted by their role. | `FR-06-04` |
 | SR-002 | Mass balance follows `remaining_stock_kg = total_inbound_kg - total_outbound_kg`; the status badge "✓ Khớp số liệu" reflects consistency between recorded collections, batch totals, and remaining stock. | `FR-04-08`, `FR-04-09` |
-| SR-003 | Apply BR-07 before saving a batch. Accept only Received collections with no unresolved discrepancy. Validate duplicate inputs, invalid volume and the configured capacity. The 500 kg limit is the mockup fixture. | BR-07, FR-04-06/07 |
+| SR-003 | Receiving leaves each collection in the unbatched pool until staff selects it and saves a batch successfully. Under BR-07, accept only `Received` collections with no unresolved discrepancy. Reject duplicate inputs and invalid volumes. Apply the capacity limit when configured. The mockup uses 500 kg as an example. | BR-07, FR-04-06/07, S-F04-01 SR-006 |
 | SR-004 | "Cập nhật" (`#13`) is disabled in Empty and Loading states. | `ui-conventions.md` §4 |
 | SR-005 | If saving or validation fails (Error state), the batch metrics, mass-balance figures, and collection list stay visible so unsaved state is not lost before retrying or cancelling. | `FR-04-07` (error state) |
 | SR-006 | Statuses ("✓ Khớp số liệu") and alerts ("Không lưu được lô hàng") use text and icon, never colour alone. | `ui-conventions.md` §5 |
@@ -126,7 +129,7 @@ All colours, fonts and corners come from the design tokens in
 | # | Question | Blocking? | Status |
 |---|---|---|---|
 | 1 | [NEEDS CLARIFICATION: in the mockups, "LẦN THU GOM" subtitle changes from "trong lô" in Default to "trong lô này" in Error, and "Đối soát số lượng" in Default becomes "Đối soát khối lượng" in Success. Unify these labels?] | No | Open. Default: use the Default state labels where applicable. |
-| 2 | [NEEDS CLARIFICATION: how does a warehouse staff member select which received collections are grouped into a batch or close a full batch (`500 kg`) to start a new batch ID?] | No | Open. Default: newly received collections in the warehouse are assigned to the active open batch until closed or a new batch is created. |
+| 2 | [NEEDS CLARIFICATION: Which control should staff use to select collections, and how does staff close a full batch before starting the next one?] | No | Open for the control and closure details. Staff explicitly selects eligible unbatched collections and enters batch parameters. ReFeed links the selection after validation and a successful save. |
 
 ---
 
