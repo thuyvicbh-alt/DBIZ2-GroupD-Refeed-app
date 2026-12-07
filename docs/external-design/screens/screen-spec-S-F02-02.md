@@ -162,7 +162,7 @@ The driver's next use case begins when they open the dispatch notification and s
 - [x] The mockup is a separate image file, named with the Screen ID; its supplied dimensions are recorded above.
 - [x] The numbered images exist, and their numbers match the # column of the element inventory (modal-only elements are identified separately).
 - [x] Every visible element in the mockups appears in the element inventory.
-- [ ] Every colour in the mockups is a design token from ui-conventions.md.
+- [x] Every colour in the mockups is a design token from ui-conventions.md.
 - [x] Every input element has a validation rule or an explicit "none".
 - [x] All five states are filled in.
 - [x] Every navigation target is a Screen ID that exists in the Screen List.
