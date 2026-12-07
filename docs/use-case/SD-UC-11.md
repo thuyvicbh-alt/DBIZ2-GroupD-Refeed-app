@@ -5,9 +5,8 @@
 | Field | Value |
 |---|---|
 | Use case | UC-11 Manage UCO batch and mass-balance records |
-| Feature | F-04 Warehouse & Traceability |
-| Primary actor | Warehouse Staff (`Warehouse Staff` for `FR-04-06`–`FR-04-10`; `ReFeed Staff` for deferred `FR-04-11`) |
-| Version | v2 (aligned with `08e751f`) |
+| Version | v2 |
+| FRs | FR-04-06, FR-04-07, FR-04-08, FR-04-09, FR-04-10 |
 
 
 ```mermaid
